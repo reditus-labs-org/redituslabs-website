@@ -1,6 +1,6 @@
 @font-face {
   font-family: Manrope;
-  src: url('/assets/manrope-latin-wght-normal.woff2') format('woff2');
+  src: url('/assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
@@ -17,6 +17,6 @@
   --orange: #ff581b;
   --line: #b2b4a747;
   --body: #586b74;
-  --gutter: max(5vw, calc((100vw - 1320px) / 2));
+  --gutter: clamp(24px, 5vw, 96px);
   scroll-padding-top: 28px;
 }

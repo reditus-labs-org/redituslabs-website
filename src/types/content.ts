@@ -6,8 +6,7 @@ export interface NavItem {
 export interface ServiceItem {
   titleLines: string[];
   description: string;
-  atlasX: number;
-  atlasY: number;
+  imageSrc: string;
 }
 
 export interface ProcessStep {

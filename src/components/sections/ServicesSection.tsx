@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { SERVICES } from '../../data/landingData';
-import { AtlasArt } from '../common/AtlasArt';
+import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
@@ -17,13 +17,10 @@ export function ServicesSection() {
           return (
             <article key={titleLabel} className="service-item reveal">
               <div className="service-heading">
-                <AtlasArt
-                  name="service-art"
-                  x={service.atlasX}
-                  y={service.atlasY}
-                  w={158}
-                  h={139}
-                  label={`${titleLabel} collage`}
+                <ArtworkImage
+                  src={service.imageSrc}
+                  alt={`${titleLabel} collage`}
+                  className="service-art"
                 />
                 <h3>
                   {service.titleLines.map((line, index) => (
@@ -47,13 +44,10 @@ export function ServicesSection() {
             you commit to building.
           </p>
         </div>
-        <AtlasArt
-          name="research-art"
-          x={17}
-          y={837}
-          w={253}
-          h={143}
-          label="An abstract mountain collage"
+        <ArtworkImage
+          src="./assets/services/services-research.png"
+          alt="An abstract mountain collage"
+          className="research-art"
         />
       </article>
       <Folio number="04" label="Services" note={'Ideas \u00a0 products \u00a0 systems \u00a0 real impact'} />

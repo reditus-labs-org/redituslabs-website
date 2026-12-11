@@ -3,7 +3,7 @@ import { CONTACT_EMAIL } from '../../data/landingData';
 import { submitInquiry } from '../../services/contactService';
 import type { FormSubmissionState } from '../../types/content';
 import { ArrowIcon } from '../common/ArrowIcon';
-import { AtlasArt } from '../common/AtlasArt';
+import { ArtworkImage } from '../common/ArtworkImage';
 import { SectionMarker } from '../common/SectionMarker';
 import { Footer } from '../layout/Footer';
 
@@ -115,13 +115,10 @@ export function ContactSection() {
             {status.text}
           </p>
         </form>
-        <AtlasArt
-          name="contact-art"
-          x={1024}
-          y={512}
-          w={512}
-          h={512}
-          label="A mountain peak silhouetted against an orange sun"
+        <ArtworkImage
+          src="./assets/contact/contact-peak.png"
+          alt="A mountain peak silhouetted against an orange sun"
+          className="contact-art"
         />
       </div>
       <Footer />

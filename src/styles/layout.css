@@ -9,10 +9,6 @@
   display: block;
   width: 47px;
   height: 58px;
-  background-image: url('/assets/brand-board.png');
-  background-size: 6400% 3531.034%;
-  background-position: 2.2487% 2.01005%;
-  background-repeat: no-repeat;
 }
 
 .brand-word {
@@ -26,9 +22,6 @@
 }
 
 .brand-vector {
-  background: none !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
   color: inherit;
 }
 
@@ -37,16 +30,11 @@
   align-items: center;
   gap: 32px;
   border-bottom: 1px solid var(--line);
-  max-width: 1320px;
-  margin: auto;
+  width: 100%;
+  margin: 0;
   height: 92px;
   position: relative;
   z-index: 10;
-}
-
-.site-header .brand-symbol {
-  filter: grayscale(1) contrast(3);
-  mix-blend-mode: multiply;
 }
 
 .site-header nav {
@@ -149,11 +137,6 @@
   margin: 0 calc(-1 * var(--gutter));
   padding: 42px var(--gutter);
   min-height: 175px;
-}
-
-.site-footer .brand-symbol {
-  filter: invert(1) grayscale(1);
-  mix-blend-mode: screen;
 }
 
 .site-footer .brand-word {

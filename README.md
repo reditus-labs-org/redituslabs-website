@@ -8,7 +8,7 @@ A full-width, continuous landing page built with React, TypeScript (`.tsx`), Vit
 - `src/main.tsx` — Entry spine mounting `<App />` and importing `./style.css`
 - `src/App.tsx` — Application root component
 - `src/pages/HomePage.tsx` — Landing page composition and motion lifecycle hook
-- `src/components/common/` — Reusable UI primitives (`ArrowIcon.tsx`, `AtlasArt.tsx`, `BrandMark.tsx`, `Folio.tsx`, `SectionMarker.tsx`)
+- `src/components/common/` — Reusable UI primitives (`ArrowIcon.tsx`, `ArtworkImage.tsx`, `BrandMark.tsx`, `Folio.tsx`, `SectionMarker.tsx`)
 - `src/components/layout/` — Site chrome (`Header.tsx`, `Footer.tsx`)
 - `src/components/sections/` — Page sections (`HeroSection.tsx`, `AboutSection.tsx`, `MissionSection.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`, `ContactSection.tsx`)
 - `src/data/landingData.ts` — Structured navigation, capabilities, mission, principles, services, and process content
@@ -16,6 +16,7 @@ A full-width, continuous landing page built with React, TypeScript (`.tsx`), Vit
 - `src/lib/` — Animation and WebGL orchestration (`motion.ts`, `heroWebgl.ts`)
 - `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `layout.css`, `sections.css`, `responsive.css`) imported via the `src/style.css` spine
 - `src/types/content.ts` — Shared TypeScript interfaces
+- `public/assets/` — Dedicated per-section high-resolution images, vector brand mark, and fonts (`brand/`, `fonts/`, `hero/`, `about/`, `mission/`, `services/`, `process/`, `contact/`)
 - `apps-script/Code.gs` — Bound Google Apps Script handler for inquiry storage and email notification
 
 ## Run

@@ -1,44 +1,14 @@
-interface BrandMarkProps {
-  idPrefix?: string;
-}
-
-export function BrandMark({ idPrefix = 'logo' }: BrandMarkProps) {
-  const invertId = `${idPrefix}-invert`;
-  const maskId = `${idPrefix}-cut`;
-
+export function BrandMark() {
   return (
     <>
-      <svg className="brand-symbol brand-vector" viewBox="34 20 24 29" aria-hidden="true">
-        <defs>
-          <filter id={invertId}>
-            <feColorMatrix
-              type="matrix"
-              values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0"
-            />
-            <feComponentTransfer>
-              <feFuncR type="discrete" tableValues="0 0 1 1" />
-              <feFuncG type="discrete" tableValues="0 0 1 1" />
-              <feFuncB type="discrete" tableValues="0 0 1 1" />
-            </feComponentTransfer>
-          </filter>
-          <mask
-            id={maskId}
-            x="0"
-            y="0"
-            width="1536"
-            height="1024"
-            maskUnits="userSpaceOnUse"
-            style={{ maskType: 'luminance' }}
-          >
-            <image
-              href="./assets/brand-board.png"
-              width="1536"
-              height="1024"
-              filter={`url(#${invertId})`}
-            />
-          </mask>
-        </defs>
-        <rect x="34" y="20" width="24" height="29" fill="currentColor" mask={`url(#${maskId})`} />
+      <svg
+        className="brand-symbol brand-vector"
+        viewBox="34 20 24 29"
+        aria-hidden="true"
+        fill="currentColor"
+      >
+        <path d="M47.8 20.5C49.6 25.4 49.6 30.1 46.2 34.4C43.2 38.2 40.3 41.2 39.6 45.7C36.0 44.3 34.4 40.5 35.6 36.2C37.0 31.3 43.4 27.6 47.8 20.5Z" />
+        <circle cx="51.6" cy="40.8" r="4.6" />
       </svg>
       <span className="brand-word">
         Reditus<span>labs</span>

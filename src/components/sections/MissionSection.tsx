@@ -1,5 +1,5 @@
 import { MISSION_STATEMENTS, PRINCIPLES } from '../../data/landingData';
-import { AtlasArt } from '../common/AtlasArt';
+import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
@@ -31,13 +31,10 @@ export function MissionSection() {
             impact.
           </p>
         </div>
-        <AtlasArt
-          name="mission-art"
-          x={1024}
-          y={0}
-          w={512}
-          h={512}
-          label="An eye rendered as an engineering collage"
+        <ArtworkImage
+          src="./assets/mission/mission-eye.png"
+          alt="An eye rendered as an engineering collage"
+          className="mission-art"
         />
       </div>
       <div className="principles-grid reveal">

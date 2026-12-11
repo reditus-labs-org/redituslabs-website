@@ -1,5 +1,4 @@
 import { CAPABILITIES } from '../../data/landingData';
-import { AtlasArt } from '../common/AtlasArt';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
@@ -39,7 +38,11 @@ export function AboutSection() {
         >
           {COLLAGE_PIECES.map((piece) => (
             <div key={piece} className={`collage-piece collage-piece-${piece}`} aria-hidden="true">
-              <AtlasArt name="collage-texture" x={512} y={0} w={512} h={512} label="" />
+              <img
+                src="./assets/about/about-collage.png"
+                alt=""
+                className="collage-texture"
+              />
             </div>
           ))}
         </div>

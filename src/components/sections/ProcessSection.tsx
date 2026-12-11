@@ -1,5 +1,5 @@
 import { PROCESS_STEPS } from '../../data/landingData';
-import { AtlasArt } from '../common/AtlasArt';
+import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
@@ -36,13 +36,10 @@ export function ProcessSection() {
         </div>
         <div className="road-wrap">
           <div className="road-scene">
-            <AtlasArt
-              name="process-art"
-              x={512}
-              y={512}
-              w={512}
-              h={512}
-              label="One explorer centered on a winding mountain road"
+            <ArtworkImage
+              src="./assets/process/process-road.png"
+              alt="One explorer centered on a winding mountain road"
+              className="process-art"
             />
             <svg className="journey-overlay" viewBox="0 0 512 512" aria-hidden="true">
               <defs>

@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="site-footer">
       <div>
         <a href="#home" className="brand" aria-label="Redituslabs home">
-          <BrandMark idPrefix="footer-logo" />
+          <BrandMark />
         </a>
         <p>Creative engineering. Real impact.</p>
       </div>

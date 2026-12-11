@@ -6,7 +6,7 @@ export function Header() {
   return (
     <header className="site-header">
       <a href="#home" aria-label="Redituslabs home" className="brand">
-        <BrandMark idPrefix="logo" />
+        <BrandMark />
       </a>
       <button
         id="menu-toggle"

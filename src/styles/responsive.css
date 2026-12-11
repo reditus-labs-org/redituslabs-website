@@ -1,29 +1,70 @@
 @media (min-width: 1700px) {
+  .hero {
+    max-height: 1800px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(84px, 6.2vw, 148px);
+    max-width: min(920px, 46vw);
+  }
+
+  .hero-copy > p {
+    font-size: clamp(20px, 1.45vw, 32px);
+    max-width: min(680px, 34vw);
+  }
+
   .hero-sun {
-    right: 18%;
+    right: 10%;
+    top: 15%;
+    width: min(29vw, 46.5svh);
   }
 
   .mountain-summit {
-    right: 10%;
-    width: 700px;
-    bottom: 10%;
+    right: 3%;
+    bottom: 14%;
+    width: min(46vw, 74svh);
   }
 
   .mountain-back {
-    right: 0;
-    width: 65%;
-    bottom: -18%;
+    right: -6%;
+    bottom: -12%;
+    width: min(74vw, 115svh);
   }
 
   .mountain-front {
-    right: 0;
-    width: 66%;
-    bottom: -45%;
+    right: -4%;
+    bottom: -40%;
+    width: min(74vw, 115svh);
+  }
+
+  .hero:after {
+    background: linear-gradient(90deg, var(--paper) 0%, #f5f1e5ee 22%, #f5f1e599 35%, #f5f1e500 50%);
+  }
+
+  .about-layout {
+    max-width: min(100%, 1720px);
+  }
+
+  .mission-grid {
+    max-width: min(100%, 1680px);
+  }
+
+  .process-stage {
+    max-height: 1200px;
   }
 
   .process-stage > .road-wrap {
-    right: -45px;
-    width: 760px;
+    right: calc(-1 * var(--gutter));
+    width: min(56vw, 1080px);
+  }
+
+  .contact form {
+    max-width: 680px;
+  }
+
+  .contact-art {
+    max-height: 820px;
+    width: 58%;
   }
 }
 
@@ -674,7 +715,7 @@
   .research-art {
     height: auto;
     max-width: 330px;
-    aspect-ratio: 253 / 143;
+    aspect-ratio: 16 / 9;
     justify-self: end;
   }
 

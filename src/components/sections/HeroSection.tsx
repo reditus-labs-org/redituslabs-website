@@ -8,9 +8,21 @@ export function HeroSection() {
       <Header />
       <div className="hero-art" data-hero-art="" aria-hidden="true">
         <div className="hero-sun" />
-        <div className="mountain-layer mountain-back" />
-        <div className="mountain-layer mountain-summit" />
-        <div className="mountain-layer mountain-front" />
+        <img
+          src="./assets/hero/mountain-back.png"
+          alt=""
+          className="mountain-layer mountain-back"
+        />
+        <img
+          src="./assets/hero/mountain-summit.png"
+          alt=""
+          className="mountain-layer mountain-summit"
+        />
+        <img
+          src="./assets/hero/mountain-front.png"
+          alt=""
+          className="mountain-layer mountain-front"
+        />
         <canvas id="hero-webgl" aria-hidden="true" />
       </div>
       <div className="hero-copy reveal">

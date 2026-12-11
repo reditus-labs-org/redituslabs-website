@@ -59,43 +59,37 @@ export const SERVICES: ServiceItem[] = [
     titleLines: ['AI & Intelligent', 'Systems'],
     description:
       'Custom AI features, assistants, and decision-support tools, built to fit your workflows and data instead of bolted on as a gimmick.',
-    atlasX: 17,
-    atlasY: 548,
+    imageSrc: './assets/services/service-ai.png',
   },
   {
     titleLines: ['SaaS & Product', 'Engineering'],
     description:
       'From first prototype to production platform. We shape the product, build the architecture, and scale it as your users grow.',
-    atlasX: 170,
-    atlasY: 548,
+    imageSrc: './assets/services/service-saas.png',
   },
   {
     titleLines: ['Web & Applications'],
     description:
       'Fast, accessible websites and applications across web and mobile, built on maintainable foundations.',
-    atlasX: 327,
-    atlasY: 548,
+    imageSrc: './assets/services/service-web.png',
   },
   {
     titleLines: ['Automation &', 'Integrations'],
     description:
       'We connect your tools, remove repetitive work, and turn manual processes into reliable, automated systems.',
-    atlasX: 17,
-    atlasY: 694,
+    imageSrc: './assets/services/service-automation.png',
   },
   {
     titleLines: ['Software', 'Engineering'],
     description:
       'Clean, tested, well-documented code. Backend services, APIs, and infrastructure our team can own and extend.',
-    atlasX: 172,
-    atlasY: 694,
+    imageSrc: './assets/services/service-software.png',
   },
   {
     titleLines: ['UI/UX & Digital', 'Experiences'],
     description:
       'Research-led interface and interaction design that makes complex products feel simple.',
-    atlasX: 328,
-    atlasY: 694,
+    imageSrc: './assets/services/service-uiux.png',
   },
 ];
 
