@@ -67,7 +67,10 @@ export async function initHeroWebGL(
       pointer.lerp(targetPointer, 0.08);
       dirty = true;
     }
-    if (dirty) { renderer.render(scene, camera); dirty = false; }
+    if (dirty) {
+      renderer.render(scene, camera);
+      dirty = false;
+    }
   };
   const resize = () => {
     const { width, height } = canvas.getBoundingClientRect();
@@ -85,10 +88,19 @@ export async function initHeroWebGL(
   const pointerMove = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
     const bounds = surface.getBoundingClientRect();
-    targetPointer.set((event.clientX-bounds.left)/Math.max(bounds.width,1)-.5,(event.clientY-bounds.top)/Math.max(bounds.height,1)-.5);
+    targetPointer.set(
+      (event.clientX - bounds.left) / Math.max(bounds.width, 1) - 0.5,
+      (event.clientY - bounds.top) / Math.max(bounds.height, 1) - 0.5,
+    );
   };
-  const reset = () => { targetPointer.set(0, 0); };
-  const lost = (event: Event) => { event.preventDefault(); contextLost = true; canvas.hidden = true; };
+  const reset = () => {
+    targetPointer.set(0, 0);
+  };
+  const lost = (event: Event) => {
+    event.preventDefault();
+    contextLost = true;
+    canvas.hidden = true;
+  };
   observer.observe(canvas);
   resizeObserver.observe(canvas);
   surface.addEventListener('pointermove', pointerMove, { passive: true });

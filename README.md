@@ -1,6 +1,22 @@
-# Reditus Labs � continuous landing page
+# Reditus Labs — continuous landing page
 
-A full-width, continuous landing page using the approved cream, petrol teal and Terminal orange identity. Sections: Hero, About, Mission, Capabilities, Process, Contact and footer. There is one header in the hero and no enclosing section cards.
+A full-width, continuous landing page built with React, TypeScript (`.tsx`), Vite, Tailwind CSS, GSAP, Lenis, and Three.js using the approved cream, petrol teal, and Terminal orange identity. Sections: Hero, About, Mission, Capabilities, Process, Contact, and Footer. There is one header in the hero and no enclosing section cards.
+
+## Project Structure
+
+- `index.html` — Minimal HTML shell loading `/src/main.tsx`
+- `src/main.tsx` — Entry spine mounting `<App />` and importing `./style.css`
+- `src/App.tsx` — Application root component
+- `src/pages/HomePage.tsx` — Landing page composition and motion lifecycle hook
+- `src/components/common/` — Reusable UI primitives (`ArrowIcon.tsx`, `AtlasArt.tsx`, `BrandMark.tsx`, `Folio.tsx`, `SectionMarker.tsx`)
+- `src/components/layout/` — Site chrome (`Header.tsx`, `Footer.tsx`)
+- `src/components/sections/` — Page sections (`HeroSection.tsx`, `AboutSection.tsx`, `MissionSection.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`, `ContactSection.tsx`)
+- `src/data/landingData.ts` — Structured navigation, capabilities, mission, principles, services, and process content
+- `src/services/contactService.ts` — Contact form API client (`VITE_CONTACT_ENDPOINT`)
+- `src/lib/` — Animation and WebGL orchestration (`motion.ts`, `heroWebgl.ts`)
+- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `layout.css`, `sections.css`, `responsive.css`) imported via the `src/style.css` spine
+- `src/types/content.ts` — Shared TypeScript interfaces
+- `apps-script/Code.gs` — Bound Google Apps Script handler for inquiry storage and email notification
 
 ## Run
 
@@ -11,7 +27,13 @@ npm ci
 npm run dev
 ```
 
-Production: `npm run build`. Deploy the contents of `dist/` to a static host.
+Production: `npm run build` outputs an organized static bundle into `dist/`:
+- `dist/index.html`
+- `dist/css/` — Bundled stylesheets
+- `dist/js/` — Application and lazy WebGL chunks
+- `dist/assets/` — Static images and fonts
+
+Deploy the contents of `dist/` to a static host.
 
 ## Subject motion
 
@@ -21,7 +43,7 @@ Lenis is synchronized with GSAP. SplitText animates headline lines. Three.js add
 
 ## Contact
 
-The form validates the fields and opens a prefilled email draft to **redtiduslabs@gmail.com**, the address supplied. Visitors send through their email application. A direct email link is also provided. No automatic mail service or submission database is configured.
+The form validates the client's name, email, and project details, then submits them directly in-page via `POST` to the configured Google Apps Script Web App endpoint (`VITE_CONTACT_ENDPOINT`, defaulting to the deployed Reditus Labs endpoint) without navigating away or opening an email client. The bound script in `apps-script/Code.gs` stores each inquiry (`Timestamp`, `Name`, `Email`, `Project Details`) in a private, restricted Google Sheet owned exclusively by **redituslabs@gmail.com** (without placing any spreadsheet link or ID on the website) and immediately sends an email notification to **redituslabs@gmail.com** with `Reply-To` set to the client's address. A direct **redituslabs@gmail.com** email link is also provided.
 
 ## Checks and preview
 

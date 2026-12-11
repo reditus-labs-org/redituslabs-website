@@ -1,0 +1,22 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/manrope-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  font-family: Manrope, Arial, sans-serif;
+  color: #08151d;
+  background: var(--paper);
+  font-synthesis: none;
+  --paper: #f5f1e5;
+  --teal: #005466;
+  --dark-teal: #00343d;
+  --orange: #ff581b;
+  --line: #b2b4a747;
+  --body: #586b74;
+  --gutter: max(5vw, calc((100vw - 1320px) / 2));
+  scroll-padding-top: 28px;
+}
