@@ -9,6 +9,8 @@
   display: block;
   width: 47px;
   height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand-word {
@@ -142,6 +144,10 @@
 .site-footer .brand-word {
   font-size: 32px;
   font-weight: 550;
+}
+
+.site-footer .brand-symbol {
+  filter: brightness(0) invert(1);
 }
 
 .site-footer .brand-word > span {

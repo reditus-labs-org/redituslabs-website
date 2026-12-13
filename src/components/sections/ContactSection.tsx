@@ -1,126 +1,167 @@
-import { useRef, useState, type FormEvent } from 'react';
-import { CONTACT_EMAIL } from '../../data/landingData';
-import { submitInquiry } from '../../services/contactService';
-import type { FormSubmissionState } from '../../types/content';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon } from '../common/ArrowIcon';
-import { ArtworkImage } from '../common/ArtworkImage';
 import { SectionMarker } from '../common/SectionMarker';
+import { BookCallModal } from '../contact/BookCallModal';
+import { SendInquiryModal } from '../contact/SendInquiryModal';
 import { Footer } from '../layout/Footer';
 
-interface StatusMessage {
-  state: FormSubmissionState;
-  text: string;
+const TOOLTIP_DURATION_MS = 5000;
+
+type ActiveModal = 'none' | 'inquiry' | 'booking';
+
+interface TooltipState {
+  visible: boolean;
+  target: 'inquiry' | 'booking';
+  message: string;
 }
 
 export function ContactSection() {
-  const formRef = useRef<HTMLFormElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const emailRef = useRef<HTMLInputElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const tooltipTimerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<StatusMessage>({ state: 'idle', text: '' });
+  const [activeModal, setActiveModal] = useState<ActiveModal>('none');
+  const [tooltip, setTooltip] = useState<TooltipState>({
+    visible: false,
+    target: 'inquiry',
+    message: '',
+  });
 
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (isSubmitting) return;
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      if (tooltipTimerRef.current !== null) {
+        window.clearTimeout(tooltipTimerRef.current);
+      }
+    };
+  }, []);
 
-    const form = formRef.current;
-    const nameInput = nameRef.current;
-    const emailInput = emailRef.current;
-    const messageInput = messageRef.current;
-    if (!form || !nameInput || !emailInput || !messageInput) return;
-
-    nameInput.value = nameInput.value.trim();
-    emailInput.value = emailInput.value.trim();
-    messageInput.value = messageInput.value.trim();
-
-    if (!form.reportValidity()) return;
-
-    setIsSubmitting(true);
-    setStatus({ state: 'pending', text: 'Sending your inquiry…' });
-
-    try {
-      await submitInquiry({
-        name: nameInput.value,
-        email: emailInput.value,
-        message: messageInput.value,
-      });
-      form.reset();
-      setStatus({
-        state: 'success',
-        text: 'Thank you — your project inquiry has been sent. We will get back to you soon.',
-      });
-    } catch {
-      setStatus({
-        state: 'error',
-        text: `Unable to send your inquiry right now. Please try again or email ${CONTACT_EMAIL} directly.`,
-      });
-    } finally {
-      setIsSubmitting(false);
+  const triggerTooltip = (target: 'inquiry' | 'booking', message: string) => {
+    if (tooltipTimerRef.current !== null) {
+      window.clearTimeout(tooltipTimerRef.current);
+      tooltipTimerRef.current = null;
     }
+    setTooltip({ visible: true, target, message });
+    tooltipTimerRef.current = window.setTimeout(() => {
+      tooltipTimerRef.current = null;
+      if (mountedRef.current) {
+        setTooltip((prev) => ({ ...prev, visible: false }));
+      }
+    }, TOOLTIP_DURATION_MS);
   };
 
   return (
     <section id="contact" className="paper contact" aria-labelledby="contact-heading">
-      <SectionMarker number="06" label="Contact" />
-      <h2 id="contact-heading" className="reveal">
-        Great things start
-        <br />
-        with a conversation.
-      </h2>
-      <div className="orange-stroke" aria-hidden="true" />
-      <p className="contact-intro reveal">
-        Tell us what you have in mind. Let’s build what comes next.
-      </p>
-      <div className="contact-body">
-        <form ref={formRef} id="project-form" className="reveal" onSubmit={handleSubmit}>
-          <label>
-            Your name
-            <input ref={nameRef} name="name" autoComplete="name" maxLength={200} required />
-          </label>
-          <label>
-            Email address
-            <input
-              ref={emailRef}
-              name="email"
-              type="email"
-              autoComplete="email"
-              maxLength={254}
-              required
-            />
-          </label>
-          <label>
-            Tell us about your project
-            <textarea ref={messageRef} name="message" rows={3} maxLength={5000} required />
-          </label>
-          <button
-            type="submit"
-            className="button"
-            disabled={isSubmitting}
-            aria-busy={isSubmitting || undefined}
-          >
-            {isSubmitting ? 'Sending…' : <>Send inquiry <ArrowIcon /></>}
-          </button>
-          <p className="form-note">Sends directly to our team — no email app needed.</p>
-          <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>
-          <p
-            id="form-status"
-            role="status"
-            aria-live="polite"
-            data-state={status.state === 'idle' ? undefined : status.state}
-          >
-            {status.text}
-          </p>
-        </form>
-        <ArtworkImage
-          src="./assets/contact/contact-peak.png"
-          alt="A mountain peak silhouetted against an orange sun"
-          className="contact-art"
+      <div className="contact-bg" aria-hidden="true">
+        <div className="contact-sun" />
+        <img
+          src="./assets/hero/mountain-back.png"
+          alt=""
+          className="contact-mountain contact-mountain--back"
         />
+        <img
+          src="./assets/hero/mountain-summit.png"
+          alt=""
+          className="contact-mountain contact-mountain--summit"
+        />
+        <img
+          src="./assets/hero/mountain-front.png"
+          alt=""
+          className="contact-mountain contact-mountain--front"
+        />
+        <div className="contact-scrim" />
       </div>
+
+      <div className="contact-stage">
+        <div className="contact-center reveal">
+          <SectionMarker number="06" label="Contact" />
+          <h2 id="contact-heading">
+            Great things start
+            <br />
+            <span>with a conversation.</span>
+          </h2>
+          <div className="orange-stroke contact-stroke" aria-hidden="true" />
+
+          <div className="contact-cta-group">
+            <div className="submit-tooltip-anchor">
+              {tooltip.visible && tooltip.target === 'inquiry' && (
+                <div
+                  id="inquiry-tooltip"
+                  className="inquiry-tooltip"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span className="inquiry-tooltip-badge" aria-hidden="true">
+                    ✓
+                  </span>
+                  <p>{tooltip.message}</p>
+                  <span className="inquiry-tooltip-track" aria-hidden="true">
+                    <span className="inquiry-tooltip-timer" />
+                  </span>
+                </div>
+              )}
+              <button
+                type="button"
+                id="open-inquiry-btn"
+                className="button"
+                onClick={() => setActiveModal('inquiry')}
+              >
+                Send inquiry <ArrowIcon />
+              </button>
+            </div>
+
+            <div className="submit-tooltip-anchor">
+              {tooltip.visible && tooltip.target === 'booking' && (
+                <div
+                  id="booking-tooltip"
+                  className="inquiry-tooltip inquiry-tooltip--right"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span className="inquiry-tooltip-badge" aria-hidden="true">
+                    ✓
+                  </span>
+                  <p>{tooltip.message}</p>
+                  <span className="inquiry-tooltip-track" aria-hidden="true">
+                    <span className="inquiry-tooltip-timer" />
+                  </span>
+                </div>
+              )}
+              <button
+                type="button"
+                id="open-booking-btn"
+                className="button button-outline"
+                onClick={() => setActiveModal('booking')}
+              >
+                Book a call <ArrowIcon />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <SendInquiryModal
+        isOpen={activeModal === 'inquiry'}
+        onClose={() => setActiveModal('none')}
+        onSubmitted={() =>
+          triggerTooltip(
+            'inquiry',
+            'Your requirements were collected and the sales team will contact you shortly.',
+          )
+        }
+      />
+
+      <BookCallModal
+        isOpen={activeModal === 'booking'}
+        onClose={() => setActiveModal('none')}
+        onScheduled={(summary) =>
+          triggerTooltip(
+            'booking',
+            `Your call (${summary}) is confirmed and our sales team will connect with you shortly.`,
+          )
+        }
+      />
+
       <Footer />
     </section>
   );

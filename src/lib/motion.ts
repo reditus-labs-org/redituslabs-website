@@ -35,9 +35,13 @@ export function initMotion(root: HTMLElement = document.body): () => void {
     event.preventDefault();
     if (window.location.hash !== hash) history.pushState(null, '', hash);
     // A pinned element's live rectangle no longer identifies its document start.
-    const pin = ScrollTrigger.getAll().find((trigger) => trigger.pin === target);
+    const pin = ScrollTrigger.getAll().find(
+      (trigger) =>
+        trigger.pin === target ||
+        (trigger.pin instanceof Node && target.contains(trigger.pin)),
+    );
     lenis.scrollTo(pin ? Math.max(0, pin.start) : target, {
-      offset: -12,
+      offset: pin ? 0 : -12,
       duration: 1.15,
       onComplete: () => {
         if (!signal.aborted) target.focus({ preventScroll: true });
@@ -107,7 +111,157 @@ export function initMotion(root: HTMLElement = document.body): () => void {
         });
       });
     }
+
+    let clearServicesSkew: (() => void) | undefined;
+    const services = root.querySelector<HTMLElement>('#services');
+    const servicesStage = services?.querySelector<HTMLElement>('[data-services-stage]');
+    const servicesViewport = services?.querySelector<HTMLElement>('[data-services-viewport]');
+    const servicesTrack = services?.querySelector<HTMLElement>('[data-services-track]');
+    const serviceCards = servicesTrack
+      ? [...servicesTrack.querySelectorAll<HTMLElement>('[data-service-card]')]
+      : [];
+    const servicesCounter = services?.querySelector<HTMLElement>('[data-services-counter]');
+    const servicesStatus = services?.querySelector<HTMLElement>('[data-services-status]');
+    const servicesProgressBar = services?.querySelector<HTMLElement>('[data-services-progress]');
+    const servicesLocal = new AbortController();
+
+    if (services && servicesStage && servicesViewport && servicesTrack && serviceCards.length > 0) {
+      const cardShells = [...servicesTrack.querySelectorAll<HTMLElement>('.service-card-shell')];
+      const getHorizontalDistance = () =>
+        Math.max(0, servicesTrack.scrollWidth - servicesViewport.clientWidth);
+      const getPinDistance = () =>
+        Math.max(Math.round(window.innerHeight * 1.15), Math.round(getHorizontalDistance() * 1.15));
+
+      let activeCardIndex = -1;
+      const totalCardsLabel = String(serviceCards.length).padStart(2, '0');
+      const setSkew = cardShells.map((shell) =>
+        gsap.quickTo(shell, 'skewX', { duration: 0.45, ease: 'power3.out' }),
+      );
+      let skewResetCall: gsap.core.Tween | undefined;
+      let skewActive = false;
+
+      clearServicesSkew = () => {
+        skewResetCall?.kill();
+        setSkew.forEach((fn) => fn(0));
+        skewActive = false;
+      };
+
+      const horizontalTween = gsap.to(servicesTrack, {
+        x: () => -getHorizontalDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: servicesStage,
+          start: 'top top',
+          end: () => `+=${getPinDistance()}`,
+          pin: servicesStage,
+          pinSpacing: true,
+          scrub: 0.6,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          refreshPriority: 2,
+          onUpdate: (self) => {
+            const progress = self.progress;
+            if (servicesProgressBar) {
+              servicesProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+            }
+            const nextIndex = Math.min(
+              serviceCards.length - 1,
+              Math.floor(progress * (serviceCards.length - 0.001)),
+            );
+            if (nextIndex !== activeCardIndex) {
+              activeCardIndex = nextIndex;
+              serviceCards.forEach((card, idx) => {
+                card.classList.toggle('is-active', idx === nextIndex);
+              });
+              if (servicesCounter) {
+                servicesCounter.textContent = `${String(nextIndex + 1).padStart(2, '0')} / ${totalCardsLabel}`;
+              }
+            }
+            if (servicesStatus) {
+              servicesStatus.textContent =
+                progress > 0.94 ? 'Releasing to Process ↓' : 'Scroll horizontally →';
+            }
+
+            const skew = gsap.utils.clamp(-1.35, 1.35, self.getVelocity() / 1200);
+            if (Math.abs(skew) > 0.03) {
+              skewActive = true;
+              setSkew.forEach((fn) => fn(skew));
+              skewResetCall?.kill();
+              skewResetCall = gsap.delayedCall(0.14, () => {
+                skewActive = false;
+                setSkew.forEach((fn) => fn(0));
+              });
+            } else if (skewActive) {
+              skewActive = false;
+              setSkew.forEach((fn) => fn(0));
+            }
+          },
+          onLeave: clearServicesSkew,
+          onLeaveBack: clearServicesSkew,
+        },
+      });
+
+      serviceCards.forEach((card, index) => {
+        const art = card.querySelector<HTMLElement>('.service-art, .research-art');
+        if (art) {
+          gsap.fromTo(
+            art,
+            { xPercent: -7, scale: 1.06 },
+            {
+              xPercent: 7,
+              scale: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                containerAnimation: horizontalTween,
+                start: 'left right',
+                end: 'right left',
+                scrub: true,
+              },
+            },
+          );
+        }
+        if (index >= 2) {
+          const shell = card.querySelector<HTMLElement>('.service-card-shell');
+          if (shell) {
+            gsap.fromTo(
+              shell,
+              { scale: 0.96, opacity: 0.72 },
+              {
+                scale: 1,
+                opacity: 1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: card,
+                  containerAnimation: horizontalTween,
+                  start: 'left 96%',
+                  end: 'left 68%',
+                  scrub: true,
+                },
+              },
+            );
+          }
+        }
+      });
+
+      const handleFocusCard = (event: FocusEvent) => {
+        const card = (event.target as Element | null)?.closest<HTMLElement>('[data-service-card]');
+        if (!card || !horizontalTween.scrollTrigger || !lenis) return;
+        const idx = serviceCards.indexOf(card);
+        if (idx < 0 || serviceCards.length <= 1) return;
+        const st = horizontalTween.scrollTrigger;
+        const ratio = idx / (serviceCards.length - 1);
+        const targetScroll = st.start + (st.end - st.start) * ratio;
+        lenis.scrollTo(targetScroll, { duration: 0.65 });
+      };
+      servicesTrack.addEventListener('focusin', handleFocusCard, {
+        signal: servicesLocal.signal,
+      });
+    }
+
     return () => {
+      servicesLocal.abort();
+      clearServicesSkew?.();
       textSplits.forEach((split) => {
         split.kill();
         split.revert();
@@ -135,6 +289,7 @@ export function initMotion(root: HTMLElement = document.body): () => void {
           scrub: 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 3,
         },
       });
       const layers: Array<[string, number, number]> = [
@@ -192,19 +347,6 @@ export function initMotion(root: HTMLElement = document.body): () => void {
         },
       );
     });
-    root.querySelectorAll<HTMLElement>('.service-art').forEach((art, index) => {
-      gsap.from(art, {
-        rotation: index % 2 === 0 ? -9 : 8,
-        y: 28,
-        scale: 0.88,
-        clipPath: index % 2 === 0 ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)',
-        transformOrigin: '50% 70%',
-        duration: 0.9,
-        ease: 'power3.out',
-        clearProps: 'transform,clipPath',
-        scrollTrigger: { trigger: art, start: 'top 92%', once: true },
-      });
-    });
 
     const process = root.querySelector<HTMLElement>('#process');
     const processStage = root.querySelector<HTMLElement>('.process-stage') ?? process;
@@ -222,6 +364,7 @@ export function initMotion(root: HTMLElement = document.body): () => void {
           scrub: 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
           onUpdate: (self) => {
             const next = Math.min(steps.length - 1, Math.floor(self.progress * steps.length));
             if (next === currentStep) return;
@@ -297,13 +440,13 @@ export function initMotion(root: HTMLElement = document.body): () => void {
       });
     }
 
-    root.querySelectorAll<HTMLElement>('.contact-art').forEach((art) => {
-      gsap.from(art, {
-        y: 70,
-        scale: 1.045,
-        transformOrigin: 'right bottom',
+    root.querySelectorAll<HTMLElement>('.contact-mountain').forEach((mountain, index) => {
+      gsap.from(mountain, {
+        y: 26 + index * 18,
+        scale: 1.03,
+        transformOrigin: 'center bottom',
         ease: 'power2.out',
-        scrollTrigger: { trigger: art, start: 'top 95%', end: 'center 62%', scrub: 0.65 },
+        scrollTrigger: { trigger: '#contact', start: 'top 90%', end: 'center 55%', scrub: 0.65 },
       });
     });
 
@@ -358,8 +501,12 @@ export function initMotion(root: HTMLElement = document.body): () => void {
   );
   root.querySelectorAll('section[id]').forEach((section) => sectionObserver.observe(section));
   const refresh = () => {
-    if (!signal.aborted) ScrollTrigger.refresh();
+    if (signal.aborted) return;
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
   };
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
   document.fonts.ready.then(refresh);
   root.addEventListener('load', refresh, { signal, capture: true });
   return () => {

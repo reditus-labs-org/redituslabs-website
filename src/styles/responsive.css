@@ -8,7 +8,7 @@
     max-width: min(920px, 46vw);
   }
 
-  .hero-copy > p {
+  .hero-copy>p {
     font-size: clamp(20px, 1.45vw, 32px);
     max-width: min(680px, 34vw);
   }
@@ -54,18 +54,13 @@
     max-height: 1200px;
   }
 
-  .process-stage > .road-wrap {
+  .process-stage>.road-wrap {
     right: calc(-1 * var(--gutter));
     width: min(56vw, 1080px);
   }
 
-  .contact form {
-    max-width: 680px;
-  }
-
-  .contact-art {
-    max-height: 820px;
-    width: 58%;
+  .contact-mountain--front {
+    width: min(68vw, 1080px);
   }
 }
 
@@ -113,7 +108,7 @@
     font-size: 26px;
   }
 
-  .principles-grid article + article {
+  .principles-grid article+article {
     padding-left: 18px;
   }
 
@@ -125,15 +120,19 @@
     font-size: 15px;
   }
 
-  .service-art {
-    width: 42%;
+  .service-item {
+    flex: 0 0 clamp(290px, 42vw, 370px);
+  }
+
+  .research.service-card--research {
+    flex: 0 0 clamp(340px, 52vw, 450px);
   }
 
   .site-footer .brand-word {
     font-size: 28px;
   }
 
-  .site-footer > div:first-child > p {
+  .site-footer>div:first-child>p {
     font-size: 14px;
   }
 
@@ -146,7 +145,7 @@
     font-size: 12px;
   }
 
-  .footer-links > div {
+  .footer-links>div {
     font-size: 12px;
   }
 
@@ -171,7 +170,7 @@
     max-width: 580px;
   }
 
-  .hero-copy > p {
+  .hero-copy>p {
     font-size: 18px;
     max-width: 380px;
   }
@@ -215,7 +214,7 @@
     max-width: 77%;
   }
 
-  .about-intro > p {
+  .about-intro>p {
     font-size: 19px;
     max-width: 650px;
   }
@@ -253,16 +252,16 @@
     grid-template-columns: 49% 51%;
   }
 
-  .process-stage > h2 {
+  .process-stage>h2 {
     font-size: 52px;
   }
 
-  .process-stage > .road-wrap {
+  .process-stage>.road-wrap {
     width: 66vw;
     right: -12vw;
   }
 
-  .process-stage > .process-grid {
+  .process-stage>.process-grid {
     padding-right: 10px;
     gap: 24px 18px;
   }
@@ -275,8 +274,8 @@
     font-size: 14px;
   }
 
-  .contact-art {
-    width: 65%;
+  .contact-mountain--summit {
+    width: clamp(390px, 50vw, 560px);
   }
 }
 
@@ -395,7 +394,7 @@
     letter-spacing: -.073em;
   }
 
-  .hero-copy > p {
+  .hero-copy>p {
     font-size: 16px;
     max-width: 390px;
     margin-top: 23px;
@@ -518,7 +517,7 @@
     max-width: 100%;
   }
 
-  .about-intro > p {
+  .about-intro>p {
     font-size: 17px;
     line-height: 1.5;
     margin-top: 23px;
@@ -589,7 +588,7 @@
     max-width: none;
   }
 
-  .mission-grid article + article {
+  .mission-grid article+article {
     padding: 24px 0 0;
     border-left: 0;
     border-top: 1px solid var(--line);
@@ -628,7 +627,7 @@
     padding-bottom: 14px;
   }
 
-  .principles-grid article + article {
+  .principles-grid article+article {
     padding-left: 0;
     border-left: 0;
   }
@@ -647,82 +646,81 @@
     margin-top: 8px !important;
   }
 
-  .services {
-    padding-top: 56px;
-    padding-bottom: 66px;
+  .paper.services {
+    padding: 0;
+    overflow: visible;
   }
 
-  .services h2 {
-    margin-bottom: 25px;
+  .services-stage {
+    padding: 58px 0 22px;
   }
 
-  .services-grid {
-    grid-template-columns: 1fr 1fr;
+  .services-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 
-  .service-item,
-  .service-item:nth-child(3n+2),
-  .service-item:nth-child(3n+3) {
-    padding: 14px 16px 21px 0;
-    border-left: 0;
+  .services-header h2 {
+    font-size: clamp(36px, 9.5vw, 56px);
   }
 
-  .service-item:nth-child(even) {
-    border-left: 1px solid var(--line);
-    padding-left: 17px;
-    padding-right: 0;
+  .services-telemetry {
+    width: 100%;
+    padding-bottom: 0;
   }
 
-  .service-heading {
-    display: block;
-    min-height: 0;
+  .services-track {
+    gap: 18px;
+  }
+
+  .service-item {
+    flex: 0 0 min(80vw, 336px);
+  }
+
+  .service-card--slot-1,
+  .service-card--slot-3,
+  .service-card--slot-5 {
+    --card-stagger: -8px;
+  }
+
+  .service-card--slot-2,
+  .service-card--slot-4,
+  .service-card--slot-6 {
+    --card-stagger: 8px;
+  }
+
+  .service-card--slot-7 {
+    --card-stagger: 0px;
+  }
+
+  .service-card-shell {
+    height: clamp(300px, 47svh, 390px);
+    padding: 18px;
+    gap: 12px;
   }
 
   .service-art {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 158 / 139;
-    max-width: 155px;
-    object-position: left center;
+    max-height: clamp(86px, 16svh, 132px);
+    max-width: 150px;
   }
 
-  .service-heading h3 {
-    font-size: 17px;
-    line-height: 1.25;
-    margin-top: 10px;
-    min-height: 43px;
-    letter-spacing: -.5px;
+  .service-item h3 {
+    font-size: 19px;
   }
 
   .service-item p {
     font-size: 14px;
-    line-height: 1.5;
-    max-width: 100%;
-    margin-top: 10px;
+    line-height: 1.45;
   }
 
-  .research {
-    grid-template-columns: 1fr;
-    gap: 7px;
-    padding: 28px 0 4px;
-  }
-
-  .research h3 {
-    font-size: 21px;
-    line-height: 1.25;
-  }
-
-  .research p {
-    font-size: 15px;
-    line-height: 1.5;
-    margin-top: 10px;
+  .research.service-card--research {
+    flex: 0 0 min(85vw, 370px);
   }
 
   .research-art {
-    height: auto;
-    max-width: 330px;
-    aspect-ratio: 16 / 9;
-    justify-self: end;
+    max-height: clamp(92px, 17svh, 140px);
+    max-width: 240px;
   }
 
   .process {
@@ -739,7 +737,7 @@
     overflow: visible;
   }
 
-  .process-stage > h2 {
+  .process-stage>h2 {
     font-size: clamp(43px, 9.4vw, 70px);
     max-width: 100%;
     margin-top: 0;
@@ -749,7 +747,7 @@
     display: none;
   }
 
-  .process-stage > .process-grid {
+  .process-stage>.process-grid {
     grid-template-columns: 1fr 1fr;
     gap: 29px 23px;
     padding: 0;
@@ -774,7 +772,7 @@
     padding-right: 0;
   }
 
-  .process-stage > .road-wrap {
+  .process-stage>.road-wrap {
     position: relative;
     top: auto;
     right: auto;
@@ -807,80 +805,78 @@
   }
 
   .contact {
-    padding-top: 62px;
+    padding-top: 0;
     padding-bottom: 0;
   }
 
+  .contact-stage {
+    min-height: clamp(540px, 78svh, 740px);
+    padding: 58px 0;
+  }
+
   .contact h2 {
-    font-size: clamp(39px, 8.6vw, 64px);
-    line-height: 1.025;
+    font-size: clamp(38px, 8.8vw, 62px);
+    line-height: 1.04;
   }
 
-  .contact-intro {
-    font-size: 16px;
-    line-height: 1.5;
-    max-width: 95%;
-    margin-top: 21px;
+  .contact-mountain--back {
+    left: -18%;
+    width: 136%;
+    bottom: 6%;
   }
 
-  .contact-body {
-    min-height: 790px;
-    padding-top: 32px;
+  .contact-mountain--summit {
+    right: -14%;
+    bottom: -4%;
+    width: 82%;
   }
 
-  .contact form {
-    width: 100%;
-    max-width: none;
-    padding: 0;
-    gap: 22px;
+  .contact-mountain--front {
+    left: -24%;
+    bottom: -16%;
+    width: 118%;
   }
 
-  .contact label {
-    font-size: 14px;
+  .contact-cta-group {
+    margin-top: 26px;
+    gap: 12px;
   }
 
-  .contact input,
-  .contact textarea {
-    font-size: 16px;
-    padding: 6px 0;
+  .submit-tooltip-anchor {
+    position: static;
   }
 
-  .contact textarea {
-    padding: 10px;
-    min-height: 102px;
+  .inquiry-tooltip,
+  .inquiry-tooltip--right {
+    left: 50%;
+    right: auto;
+    bottom: calc(100% + 14px);
+    width: min(350px, calc(100vw - var(--gutter) * 2));
+    transform: translateX(-50%);
+    animation: tooltipRevealCompact .24s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  .contact form .button {
-    font-size: 13px;
-    padding: 14px 18px;
+  .inquiry-tooltip:after,
+  .inquiry-tooltip--right:after {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) rotate(45deg);
   }
 
-  .contact-art {
-    width: calc(100% + 50px);
-    height: auto;
-    max-height: none;
-    aspect-ratio: 1;
-    right: -25px;
-    bottom: 0;
-    object-position: right bottom;
+  @keyframes tooltipRevealCompact {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   }
 
-  .form-note {
-    font-size: 11px;
-    max-width: 300px;
-    line-height: 1.4;
-  }
-
-  .contact-email {
-    font-size: 12px;
-    min-height: 30px;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  #form-status {
-    font-size: 13px;
-    max-width: 300px;
+  .booking-channel-options,
+  .time-slots-grid {
+    grid-template-columns: 1fr;
   }
 
   .site-footer {
@@ -900,7 +896,7 @@
     font-size: 26px;
   }
 
-  .site-footer > div:first-child > p {
+  .site-footer>div:first-child>p {
     font-size: 13px;
     margin-top: 8px;
   }
@@ -917,7 +913,7 @@
     gap: 14px;
   }
 
-  .footer-links > div {
+  .footer-links>div {
     font-size: 11px;
   }
 
@@ -995,7 +991,7 @@
     font-size: 44px;
   }
 
-  .hero-copy > p {
+  .hero-copy>p {
     font-size: 15px;
     max-width: 90%;
   }
@@ -1018,21 +1014,24 @@
     margin-right: -20px;
   }
 
-  .service-heading h3 {
-    font-size: 15px;
+  .service-item h3 {
+    font-size: 17px;
   }
 
   .service-item p {
     font-size: 13px;
   }
 
-  .contact h2 {
-    font-size: 36px;
+  .service-item {
+    flex: 0 0 min(82vw, 276px);
   }
 
-  .contact-art {
-    width: calc(100% + 40px);
-    right: -20px;
+  .research.service-card--research {
+    flex: 0 0 min(85vw, 290px);
+  }
+
+  .contact h2 {
+    font-size: 35px;
   }
 
   .site-footer {
@@ -1048,6 +1047,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *:before,
   *:after {
@@ -1059,5 +1059,46 @@
 
   .journey-overlay {
     display: none;
+  }
+
+  .services-stage {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 56px var(--gutter);
+    gap: 28px;
+  }
+
+  .services-header {
+    padding-inline: 0;
+  }
+
+  .services-telemetry {
+    display: none;
+  }
+
+  .services-viewport {
+    width: 100%;
+    margin-inline: 0;
+    overflow: visible;
+  }
+
+  .services-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    width: 100%;
+    padding-inline: 0;
+    gap: 20px;
+  }
+
+  .service-item,
+  .research.service-card--research {
+    --card-stagger: 0px;
+    flex: none;
+    transform: none;
+  }
+
+  .service-card-shell {
+    height: auto;
   }
 }
