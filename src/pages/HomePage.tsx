@@ -7,7 +7,11 @@ import { ProcessSection } from '../components/sections/ProcessSection';
 import { ServicesSection } from '../components/sections/ServicesSection';
 import { initMotion } from '../lib/motion';
 
-export function HomePage() {
+interface HomePageProps {
+  targetSection?: string;
+}
+
+export function HomePage({ targetSection }: HomePageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -15,6 +19,21 @@ export function HomePage() {
     if (!root) return;
     return initMotion(root);
   }, []);
+
+  useEffect(() => {
+    if (!targetSection) return;
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => {
+        const target = document.getElementById(targetSection);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+    };
+  }, [targetSection]);
 
   return (
     <div ref={rootRef}>

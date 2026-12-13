@@ -1,4 +1,5 @@
 import { CAPABILITIES } from '../../data/landingData';
+import { ArrowIcon } from '../common/ArrowIcon';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
@@ -50,9 +51,14 @@ export function AboutSection() {
           <h3>What we do.</h3>
           <ol>
             {CAPABILITIES.map((capability, index) => (
-              <li key={capability}>
-                <span className="mono">0{index + 1}</span>
-                {capability}
+              <li key={capability.slug}>
+                <a href={`#/about/${capability.slug}`} className="capability-link">
+                  <span className="mono">0{index + 1}</span>
+                  <span>{capability.title}</span>
+                  <span className="capability-arrow">
+                    <ArrowIcon />
+                  </span>
+                </a>
               </li>
             ))}
           </ol>

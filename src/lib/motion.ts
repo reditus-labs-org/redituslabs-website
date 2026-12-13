@@ -12,35 +12,13 @@ export function initMotion(root: HTMLElement = document.body): () => void {
   const media = gsap.matchMedia();
   const ownedTabIndexes = new Set<HTMLElement>();
   let lenis: Lenis | undefined;
-  const menu = root.querySelector<HTMLButtonElement>('#menu-toggle');
-  const nav = root.querySelector<HTMLElement>('#main-nav');
-  const desktopNav = window.matchMedia('(min-width: 768px)');
 
-  const setMenu = (open: boolean) => {
-    menu?.setAttribute('aria-expanded', String(open));
-    menu?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav?.classList.toggle('is-open', open);
-    document.body.classList.toggle('menu-open', open);
-  };
-  menu?.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'), { signal });
-  desktopNav.addEventListener('change', () => {
-    if (desktopNav.matches) setMenu(false);
-  }, { signal });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
-      setMenu(false);
-      menu.focus();
-    }
-  }, { signal });
-  document.addEventListener('click', (event) => {
-    if (event.target instanceof Element && !event.target.closest('#main-nav, #menu-toggle')) setMenu(false);
-  }, { signal });
   root.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const hash = anchor.getAttribute('href');
-    if (!hash || hash === '#') return;
+    if (!hash || hash === '#' || hash.startsWith('#/')) return;
     let id: string;
     try {
       id = decodeURIComponent(hash.slice(1));
@@ -53,7 +31,6 @@ export function initMotion(root: HTMLElement = document.body): () => void {
       target.setAttribute('tabindex', '-1');
       ownedTabIndexes.add(target);
     }
-    setMenu(false);
     if (!lenis) return;
     event.preventDefault();
     if (window.location.hash !== hash) history.pushState(null, '', hash);
@@ -394,6 +371,5 @@ export function initMotion(root: HTMLElement = document.body): () => void {
       link.classList.remove('is-active');
       link.removeAttribute('aria-current');
     });
-    setMenu(false);
   };
 }

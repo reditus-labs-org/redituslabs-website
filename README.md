@@ -8,13 +8,16 @@ A full-width, continuous landing page built with React, TypeScript (`.tsx`), Vit
 - `src/main.tsx` — Entry spine mounting `<App />` and importing `./style.css`
 - `src/App.tsx` — Application root component
 - `src/pages/HomePage.tsx` — Landing page composition and motion lifecycle hook
+- `src/pages/AboutProofPage.tsx` — Dedicated About Proof page (`#/about/:slug`) showcasing proof for capabilities `01`–`04`
+- `src/pages/BlogPage.tsx` — Dedicated Lab Journal & article reader page (`#/blog`, `#/blog/:slug`)
+- `src/pages/SaasProjectsPage.tsx` — Dedicated SaaS & Product Engineering portfolio page (`#/projects/saas`)
 - `src/components/common/` — Reusable UI primitives (`ArrowIcon.tsx`, `ArtworkImage.tsx`, `BrandMark.tsx`, `Folio.tsx`, `SectionMarker.tsx`)
-- `src/components/layout/` — Site chrome (`Header.tsx`, `Footer.tsx`)
+- `src/components/layout/` — Site chrome (`Header.tsx`, `Footer.tsx`, `SubpageLayout.tsx`)
 - `src/components/sections/` — Page sections (`HeroSection.tsx`, `AboutSection.tsx`, `MissionSection.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`, `ContactSection.tsx`)
-- `src/data/landingData.ts` — Structured navigation, capabilities, mission, principles, services, and process content
+- `src/data/` — Structured landing, proof, blog, and SaaS project content (`landingData.ts`, `aboutProofData.ts`, `blogData.ts`, `projectsData.ts`)
 - `src/services/contactService.ts` — Contact form API client (`VITE_CONTACT_ENDPOINT`)
-- `src/lib/` — Animation and WebGL orchestration (`motion.ts`, `heroWebgl.ts`)
-- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `layout.css`, `sections.css`, `responsive.css`) imported via the `src/style.css` spine
+- `src/lib/` — Hash routing, animation, and WebGL orchestration (`router.ts`, `motion.ts`, `heroWebgl.ts`)
+- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `layout.css`, `sections.css`, `subpages.css`, `responsive.css`) imported via the `src/style.css` spine
 - `src/types/content.ts` — Shared TypeScript interfaces
 - `public/assets/` — Dedicated per-section high-resolution images, vector brand mark, and fonts (`brand/`, `fonts/`, `hero/`, `about/`, `mission/`, `services/`, `process/`, `contact/`)
 - `apps-script/Code.gs` — Bound Google Apps Script handler for inquiry storage and email notification

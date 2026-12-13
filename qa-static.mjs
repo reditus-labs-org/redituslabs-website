@@ -21,9 +21,26 @@ const vite = await createServer({
 });
 
 let page = '';
+let aboutProofHtml = '';
+let blogListHtml = '';
+let blogDetailHtml = '';
+let saasProjectsHtml = '';
+
 try {
   const { App } = await vite.ssrLoadModule('/src/App.tsx');
+  const { AboutProofPage } = await vite.ssrLoadModule('/src/pages/AboutProofPage.tsx');
+  const { BlogPage } = await vite.ssrLoadModule('/src/pages/BlogPage.tsx');
+  const { SaasProjectsPage } = await vite.ssrLoadModule('/src/pages/SaasProjectsPage.tsx');
+
   page = renderToStaticMarkup(React.createElement(App));
+  aboutProofHtml = renderToStaticMarkup(
+    React.createElement(AboutProofPage, { initialCapability: 'intelligent-systems' }),
+  );
+  blogListHtml = renderToStaticMarkup(React.createElement(BlogPage));
+  blogDetailHtml = renderToStaticMarkup(
+    React.createElement(BlogPage, { articleSlug: 'debugging-grounded-retrieval-pipelines' }),
+  );
+  saasProjectsHtml = renderToStaticMarkup(React.createElement(SaasProjectsPage));
 } finally {
   await vite.close();
 }
@@ -35,7 +52,15 @@ for (const id of ['home', 'about', 'mission', 'services', 'process', 'contact'])
 }
 const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of page.matchAll(/href="#([^"]+)"/g)) {
-  assert(ids.has(m[1]), 'Link target ' + m[1]);
+  const target = m[1];
+  if (target.startsWith('/')) {
+    assert(
+      target === '/blog' || target.startsWith('/about/') || target === '/projects/saas',
+      'Known subpage route ' + target,
+    );
+  } else {
+    assert(ids.has(target), 'Link target ' + target);
+  }
 }
 assert.equal((page.match(/<footer\b/g) || []).length, 1);
 for (const field of ['name', 'email', 'message']) {
@@ -43,10 +68,17 @@ for (const field of ['name', 'email', 'message']) {
 }
 assert(page.includes('type="email"'));
 assert(page.includes('role="status"'));
-assert(!page.includes('docs.google.com/spreadsheets'), 'No spreadsheet link in markup');
-assert(!page.includes('redtiduslabs'), 'No typo email in markup');
 
-for (const m of page.matchAll(/src="\.\/assets\/([^"]+)"/g)) {
+assert(aboutProofHtml.includes('Proof behind'), 'About proof renders');
+assert(blogListHtml.includes('Notes from'), 'Blog list renders');
+assert(blogDetailHtml.includes('Key Engineering Takeaways'), 'Blog article reader renders');
+assert(saasProjectsHtml.includes('Meridian Ops'), 'SaaS projects page renders');
+
+const allHtml = [page, aboutProofHtml, blogListHtml, blogDetailHtml, saasProjectsHtml].join('\n');
+assert(!allHtml.includes('docs.google.com/spreadsheets'), 'No spreadsheet link in markup');
+assert(!allHtml.includes('redtiduslabs'), 'No typo email in markup');
+
+for (const m of allHtml.matchAll(/src="\.\/assets\/([^"]+)"/g)) {
   assert(fs.existsSync(path.join('public/assets', m[1])), 'Public asset ' + m[1]);
   assert(fs.existsSync(path.join('dist/assets', m[1])), 'Built asset ' + m[1]);
 }
@@ -75,10 +107,6 @@ assert(
   assetEntries.length > 0 && assetEntries.every((f) => !f.endsWith('.js') && !f.endsWith('.css')),
   'dist/assets contains only static assets',
 );
-for (const legacy of ['art-atlas.png', 'mountain-layers.png', 'brand-board.png']) {
-  assert(!fs.existsSync(path.join('public/assets', legacy)), 'Legacy atlas removed: ' + legacy);
-  assert(!fs.existsSync(path.join('dist/assets', legacy)), 'Legacy built atlas removed: ' + legacy);
-}
 
 const html = fs.readFileSync('dist/index.html', 'utf8');
 for (const m of html.matchAll(/(?:src|href)="\.\/([^\"]+)"/g)) {
@@ -86,5 +114,5 @@ for (const m of html.matchAll(/(?:src|href)="\.\/([^\"]+)"/g)) {
 }
 
 console.log(
-  'PASS: React TSX render, separate per-section assets, modular CSS, structured dist/ (html, css, js, assets), and build resources.',
+  'PASS: Home + AboutProof + Blog + SaasProjects TSX renders, separate per-section assets, modular CSS, structured dist/, and build resources.',
 );

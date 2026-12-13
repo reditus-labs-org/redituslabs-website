@@ -96,37 +96,32 @@
 
 .mountain-back {
   z-index: 1;
-  width: 70%;
-  right: -10%;
-  bottom: -12%;
-  opacity: .86;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 17%, #000 100%);
+  left: -3%;
+  right: auto;
+  width: max(106vw, 100svh);
+  bottom: calc(37svh - 0.511 * max(106vw, 100svh));
+  opacity: .95;
+  mask-image: linear-gradient(180deg, #000 0%, #000 88%, transparent 100%);
 }
 
 .mountain-summit {
   z-index: 2;
-  width: clamp(520px, 46vw, 700px);
+  width: clamp(520px, min(46vw, 74svh), 740px);
   right: 3%;
   bottom: 14%;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 94%, transparent 100%);
 }
 
 .mountain-front {
   z-index: 3;
-  width: 72%;
-  right: -5%;
-  bottom: -40%;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 15%, #000 95%, transparent 100%);
+  width: clamp(780px, min(78vw, 118svh), 1240px);
+  right: -4%;
+  bottom: -36%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 96%, transparent 100%);
 }
 
 .hero:after {
-  content: '';
-  position: absolute;
-  inset: 92px 0 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--paper) 0%, #f5f1e5fa 30%, #f5f1e5c4 42%, #f5f1e500 57%);
-  mask-image: linear-gradient(#000 0%, #000 57%, transparent 91%);
+  display: none;
 }
 
 .hero-copy {
@@ -306,12 +301,37 @@
 }
 
 .capabilities li {
-  display: flex;
-  align-items: baseline;
-  gap: 32px;
   color: var(--body);
   font-size: 20px;
   font-weight: 350;
+}
+
+.capability-link {
+  display: flex;
+  align-items: baseline;
+  gap: 32px;
+  width: 100%;
+  padding: 4px 0;
+  border-bottom: 1px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+
+.capability-link:hover {
+  color: var(--teal);
+  border-bottom-color: var(--line);
+}
+
+.capability-arrow {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--teal);
+  opacity: .55;
+  transition: transform .2s, opacity .2s;
+}
+
+.capability-link:hover .capability-arrow {
+  opacity: 1;
+  transform: translate(3px, -2px);
 }
 
 .capabilities li .mono {
@@ -407,8 +427,32 @@
 }
 
 .service-item {
+  display: block;
   padding: 22px 24px 30px 0;
   border-bottom: 1px solid var(--line);
+}
+
+.service-item-link {
+  transition: background-color .2s;
+}
+
+.service-item-link:hover {
+  background-color: #ece6d580;
+}
+
+.service-item-link:hover h3 {
+  color: var(--teal);
+}
+
+.service-link-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--teal);
+  border-bottom: 1px solid #9daca9;
+  padding-bottom: 3px;
 }
 
 .service-item:nth-child(3n+2),

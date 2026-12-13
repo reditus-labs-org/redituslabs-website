@@ -1,4 +1,5 @@
 import type {
+  CapabilityItem,
   MissionStatement,
   NavItem,
   PrincipleItem,
@@ -12,14 +13,15 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '#about', label: 'The Lab' },
   { href: '#services', label: 'Capabilities' },
   { href: '#process', label: 'Process' },
+  { href: '#/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
 
-export const CAPABILITIES: string[] = [
-  'Intelligent systems',
-  'Digital products',
-  'Software engineering',
-  'Interface design',
+export const CAPABILITIES: CapabilityItem[] = [
+  { slug: 'intelligent-systems', title: 'Intelligent systems' },
+  { slug: 'digital-products', title: 'Digital products' },
+  { slug: 'software-engineering', title: 'Software engineering' },
+  { slug: 'interface-design', title: 'Interface design' },
 ];
 
 export const MISSION_STATEMENTS: MissionStatement[] = [
@@ -66,6 +68,8 @@ export const SERVICES: ServiceItem[] = [
     description:
       'From first prototype to production platform. We shape the product, build the architecture, and scale it as your users grow.',
     imageSrc: './assets/services/service-saas.png',
+    href: '#/projects/saas',
+    ctaLabel: 'View projects',
   },
   {
     titleLines: ['Web & Applications'],

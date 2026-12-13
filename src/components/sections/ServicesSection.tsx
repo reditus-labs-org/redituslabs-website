@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { SERVICES } from '../../data/landingData';
+import { ArrowIcon } from '../common/ArrowIcon';
 import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
@@ -14,8 +15,8 @@ export function ServicesSection() {
       <div className="services-grid">
         {SERVICES.map((service) => {
           const titleLabel = service.titleLines.join(' ');
-          return (
-            <article key={titleLabel} className="service-item reveal">
+          const content = (
+            <>
               <div className="service-heading">
                 <ArtworkImage
                   src={service.imageSrc}
@@ -32,6 +33,29 @@ export function ServicesSection() {
                 </h3>
               </div>
               <p>{service.description}</p>
+              {service.ctaLabel && (
+                <span className="mono service-link-cue">
+                  {service.ctaLabel} <ArrowIcon />
+                </span>
+              )}
+            </>
+          );
+
+          if (service.href) {
+            return (
+              <a
+                key={titleLabel}
+                href={service.href}
+                className="service-item service-item-link reveal"
+              >
+                {content}
+              </a>
+            );
+          }
+
+          return (
+            <article key={titleLabel} className="service-item reveal">
+              {content}
             </article>
           );
         })}

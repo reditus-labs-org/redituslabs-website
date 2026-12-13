@@ -26,19 +26,20 @@
   }
 
   .mountain-back {
-    right: -6%;
-    bottom: -12%;
-    width: min(74vw, 115svh);
+    left: -3%;
+    right: auto;
+    width: max(106vw, 100svh);
+    bottom: calc(37svh - 0.511 * max(106vw, 100svh));
   }
 
   .mountain-front {
     right: -4%;
-    bottom: -40%;
-    width: min(74vw, 115svh);
+    bottom: -36%;
+    width: min(78vw, 118svh);
   }
 
   .hero:after {
-    background: linear-gradient(90deg, var(--paper) 0%, #f5f1e5ee 22%, #f5f1e599 35%, #f5f1e500 50%);
+    display: none;
   }
 
   .about-layout {
@@ -188,9 +189,10 @@
   }
 
   .mountain-back {
-    width: 88%;
-    right: -25%;
-    bottom: -2%;
+    left: -4%;
+    right: auto;
+    width: max(108vw, 100svh);
+    bottom: calc(40svh - 0.511 * max(108vw, 100svh));
   }
 
   .mountain-front {
@@ -427,8 +429,9 @@
   }
 
   .mountain-back {
+    left: -22%;
     width: 144%;
-    right: -31%;
+    right: auto;
     bottom: -10%;
   }
 
@@ -548,9 +551,12 @@
     margin-bottom: 24px;
   }
 
+  .capability-link {
+    gap: 25px;
+  }
+
   .capabilities li {
     font-size: 17px;
-    gap: 25px;
   }
 
   .capabilities ol {
@@ -913,6 +919,39 @@
 
   .footer-links > div {
     font-size: 11px;
+  }
+
+  .subpage-shell {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .subpage-hero,
+  .proof-header,
+  .proof-cases-grid,
+  .metrics-strip,
+  .blog-grid,
+  .project-card-top,
+  .project-details {
+    grid-template-columns: 1fr;
+  }
+
+  .subpage-hero-art,
+  .proof-art,
+  .project-art {
+    justify-self: start;
+    max-width: 190px;
+  }
+
+  .featured-post,
+  .project-card,
+  .subpage-cta-band {
+    padding: 22px;
+  }
+
+  .subpage-cta-band {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
