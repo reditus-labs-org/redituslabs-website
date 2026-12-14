@@ -534,30 +534,27 @@
   background: var(--dark-teal);
 }
 
-/* ---------- Mobile & Tablet Horizontal Scroll Experience (<= 1023px) ---------- */
+/* ---------- Mobile & Tablet GSAP Horizontal Scroll Experience (<= 1023px) ---------- */
 @media (max-width: 1023px) {
   .cs-stage {
-    height: auto;
-    min-height: 620px;
-    max-height: none;
-    padding-top: 18px;
-    padding-bottom: 16px;
+    height: 100svh;
+    min-height: 580px;
+    max-height: 920px;
+    padding-top: clamp(16px, 2.5vh, 28px);
+    padding-bottom: 12px;
+    overflow: hidden;
   }
 
   .cs-viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-    min-height: 540px;
+    overflow: hidden;
+    min-height: 0;
     padding-left: var(--gutter);
   }
 
   .cs-col {
-    flex: 0 0 80vw;
+    flex: 0 0 84vw;
     min-width: 270px;
-    min-height: 540px;
-    scroll-snap-align: start;
+    height: 100%;
   }
 
   .cs-col-numeral-wrap {

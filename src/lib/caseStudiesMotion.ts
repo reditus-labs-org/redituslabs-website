@@ -53,7 +53,7 @@ export function initCaseStudiesMotion(root: HTMLElement): () => void {
     }
   }, root);
 
-  media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+  media.add('(prefers-reduced-motion: no-preference)', () => {
     const stage = root.querySelector<HTMLElement>('#case-studies-stage');
     const viewport = root.querySelector<HTMLElement>('.cs-viewport');
     const track = root.querySelector<HTMLElement>('.cs-columns-track');

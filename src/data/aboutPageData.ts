@@ -18,7 +18,7 @@ export interface TeamMemberSlot {
 
 export const ABOUT_HERO_IMAGE = {
   src: './assets/about/about-hero-studio.jpg',
-  alt: 'Dark precision-engineered architectural workspace at Reditus Labs',
+  alt: 'Alpine skier wearing black helmet and mirrored amber goggles overlooking snowy peaks',
 };
 
 export const ABOUT_EDITORIAL_CONTENT = {
