@@ -8,7 +8,6 @@ const COLLAGE_PIECES = [0, 1, 2, 3];
 export function AboutSection() {
   return (
     <section id="about" className="paper about" aria-labelledby="about-heading">
-      <SectionMarker number="02" label="About" />
       <div className="about-intro reveal">
         <h2 id="about-heading">
           A creative

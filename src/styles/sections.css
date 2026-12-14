@@ -154,38 +154,6 @@
   margin-top: 24px;
 }
 
-.hero-invite {
-  position: absolute;
-  z-index: 5;
-  right: var(--gutter);
-  bottom: 42px;
-  max-width: 360px;
-  padding: 18px 22px;
-  border: 0;
-  border-radius: 0;
-  background: #f5f1e5e8;
-  backdrop-filter: blur(4px);
-}
-
-.hero-invite h2 {
-  font-size: 25px;
-  font-weight: 500;
-  letter-spacing: -1.3px;
-  line-height: 1.15;
-}
-
-.hero-invite p {
-  font-family: 'Courier New', monospace;
-  font-size: 11px;
-  margin: 8px 0 13px;
-  letter-spacing: .1px;
-}
-
-.hero-invite .button {
-  font-size: 14px;
-  padding: 14px 23px;
-}
-
 /* 02 About */
 .about {
   padding-top: 104px;
@@ -286,10 +254,10 @@
 }
 
 .capabilities h3 {
-  font-size: 40px;
-  font-weight: 450;
-  letter-spacing: -2px;
-  margin-bottom: 26px;
+  font-size: clamp(44px, 4vw, 60px);
+  font-weight: 500;
+  letter-spacing: -2.2px;
+  margin-bottom: 30px;
 }
 
 .capabilities ol {
@@ -297,21 +265,23 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 28px;
+  gap: clamp(22px, 2.3vw, 32px);
 }
 
 .capabilities li {
   color: var(--body);
-  font-size: 20px;
-  font-weight: 350;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 450;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
 }
 
 .capability-link {
   display: flex;
   align-items: baseline;
-  gap: 32px;
+  gap: clamp(18px, 2.2vw, 30px);
   width: 100%;
-  padding: 4px 0;
+  padding: 8px 0;
   border-bottom: 1px solid transparent;
   transition: color .2s, border-color .2s;
 }
@@ -323,7 +293,7 @@
 
 .capability-arrow {
   margin-left: auto;
-  font-size: 16px;
+  font-size: clamp(20px, 1.7vw, 26px);
   color: var(--teal);
   opacity: .55;
   transition: transform .2s, opacity .2s;
@@ -336,7 +306,7 @@
 
 .capabilities li .mono {
   font-weight: 700;
-  font-size: 14px;
+  font-size: clamp(15px, 1.3vw, 18px);
   color: #071f2d;
   letter-spacing: 0;
 }
@@ -443,46 +413,6 @@
   margin-top: 8px;
   font-size: clamp(42px, 5vw, 76px);
   line-height: 1.02;
-}
-
-.services-telemetry {
-  width: min(320px, 34vw);
-  flex-shrink: 0;
-  padding-bottom: 6px;
-}
-
-.services-telemetry-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.services-telemetry-meta .mono {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-}
-
-.services-telemetry-cue {
-  color: var(--teal);
-}
-
-.services-progress-track {
-  position: relative;
-  width: 100%;
-  height: 2px;
-  background: #8ea3a655;
-  overflow: hidden;
-}
-
-.services-progress-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--orange);
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
 }
 
 .services-viewport {
@@ -852,7 +782,7 @@
   filter: drop-shadow(0 1px 3px #002f3b33);
 }
 
-/* 06 Contact */
+/*  Contact */
 .contact {
   position: relative;
   padding-top: 0;
@@ -932,13 +862,13 @@
 .contact-stage {
   position: relative;
   z-index: 5;
-  min-height: clamp(620px, 84svh, 880px);
+  min-height: clamp(460px, 62svh, 660px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(72px, 9svh, 118px) 0;
+  padding: clamp(72px, 9svh, 108px) 0 clamp(32px, 4svh, 52px);
 }
 
 .contact-center {
@@ -972,6 +902,19 @@
   margin-top: 36px;
 }
 
+.contact-cta-group .button:not(.button-outline) {
+  background: var(--dark-teal);
+  color: #fff;
+  border: 1.5px solid var(--dark-teal);
+}
+
+.contact-cta-group .button:not(.button-outline):hover,
+.contact-cta-group .button:not(.button-outline):focus-visible {
+  background: #ffffff;
+  color: var(--dark-teal);
+  border-color: var(--dark-teal);
+}
+
 .button-outline {
   background: #f5f1e5eb;
   color: var(--dark-teal);
@@ -979,7 +922,8 @@
   box-shadow: none;
 }
 
-.button-outline:hover {
+.button-outline:hover,
+.button-outline:focus-visible {
   background: var(--dark-teal);
   color: #fff;
   border-color: var(--dark-teal);
@@ -1100,7 +1044,7 @@
   }
 }
 
-/* Contact Modals (Send Inquiry & Book a Call) */
+/* Contact Modals (Contact US & Book a Call) */
 .contact-modal-backdrop[hidden] {
   display: none;
 }

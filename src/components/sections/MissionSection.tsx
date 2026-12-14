@@ -6,7 +6,6 @@ import { SectionMarker } from '../common/SectionMarker';
 export function MissionSection() {
   return (
     <section id="mission" className="paper mission" aria-labelledby="mission-heading">
-      <SectionMarker number="03" label="Mission" />
       <h2 id="mission-heading" className="reveal">
         Purpose drives
         <br />

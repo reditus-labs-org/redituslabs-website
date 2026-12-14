@@ -6,31 +6,16 @@ import { Folio } from '../common/Folio';
 import { SectionMarker } from '../common/SectionMarker';
 
 export function ServicesSection() {
-  const totalCards = SERVICES.length + 1;
-  const totalLabel = String(totalCards).padStart(2, '0');
+  const researchCardNumber = String(SERVICES.length + 1).padStart(2, '0');
 
   return (
     <section id="services" className="paper services" aria-labelledby="services-heading">
       <div className="services-stage" data-services-stage="">
         <div className="services-header">
           <div className="services-header-copy">
-            <SectionMarker number="04" label="Services" />
             <h2 id="services-heading" className="reveal">
               What we <span>build.</span>
             </h2>
-          </div>
-          <div className="services-telemetry" aria-hidden="true">
-            <div className="services-telemetry-meta">
-              <span className="mono" data-services-counter="">
-                01 / {totalLabel}
-              </span>
-              <span className="mono services-telemetry-cue" data-services-status="">
-                Scroll horizontally →
-              </span>
-            </div>
-            <div className="services-progress-track">
-              <span className="services-progress-fill" data-services-progress="" />
-            </div>
           </div>
         </div>
 
@@ -99,11 +84,11 @@ export function ServicesSection() {
 
             <article
               className="service-item research service-card--research service-card--slot-7"
-              data-service-card={totalLabel}
+              data-service-card={researchCardNumber}
             >
               <div className="service-card-shell service-card-shell--research">
                 <div className="service-card-meta">
-                  <span className="mono service-card-index">{totalLabel}</span>
+                  <span className="mono service-card-index">{researchCardNumber}</span>
                   <span className="mono service-card-tag">Lab R&amp;D</span>
                 </div>
                 <div className="research-card-layout">

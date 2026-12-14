@@ -13,7 +13,8 @@ export function initMotion(root: HTMLElement = document.body): () => void {
   const ownedTabIndexes = new Set<HTMLElement>();
   let lenis: Lenis | undefined;
 
-  root.addEventListener('click', (event) => {
+  // Listen on document so portal-rendered navigation menus still drive pin-aware Lenis scrolling.
+  document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;

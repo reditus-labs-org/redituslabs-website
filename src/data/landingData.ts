@@ -5,16 +5,25 @@ import type {
   PrincipleItem,
   ProcessStep,
   ServiceItem,
+  SocialLink,
 } from '../types/content';
 
 export const CONTACT_EMAIL = 'redituslabs@gmail.com';
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: '#about', label: 'The Lab' },
+  { href: '#home', label: 'Home' },
+  { href: '#/about', label: 'About Us' },
   { href: '#services', label: 'Capabilities' },
   { href: '#process', label: 'Process' },
+  { href: '#/case-studies', label: 'Case Studies' },
   { href: '#/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
+];
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/redituslabs/' },
+  { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/redituslabs/' },
+  { platform: 'x', label: 'X', href: 'https://x.com/redituslabs' },
 ];
 
 export const CAPABILITIES: CapabilityItem[] = [

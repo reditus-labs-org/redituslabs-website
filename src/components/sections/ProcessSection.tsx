@@ -7,7 +7,6 @@ export function ProcessSection() {
   return (
     <section id="process" className="paper process" aria-labelledby="process-heading">
       <div className="process-stage">
-        <SectionMarker number="05" label="Process" />
         <h2 id="process-heading" className="reveal">
           From a question.
           <br />
