@@ -9,9 +9,10 @@
   flex-direction: column;
   justify-content: space-between;
   z-index: 10;
+  font-family: var(--font-sans);
 }
 
-/* 1. Full-bleed Background Architectural Visual */
+/* 1. Full-bleed Background Architectural Visual & Video */
 .hero-editorial-bg-wrap {
   position: absolute;
   top: 0;
@@ -21,6 +22,16 @@
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  background-color: #0c1015;
+}
+
+.hero-editorial-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  will-change: transform, opacity;
 }
 
 .hero-editorial-bg-picture {
@@ -38,13 +49,30 @@
 }
 
 @media (max-aspect-ratio: 1/1) {
-  .hero-editorial-bg-img {
-    object-position: center top;
+  .hero-editorial-bg-img,
+  .hero-editorial-bg-video {
+    object-position: center center;
   }
 }
 
 .hero-editorial-ambient-overlay {
-  display: none;
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      ellipse at 70% 30%,
+      rgba(12, 16, 21, 0.1) 0%,
+      rgba(12, 16, 21, 0.5) 60%,
+      rgba(12, 16, 21, 0.85) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(12, 16, 21, 0.45) 0%,
+      rgba(12, 16, 21, 0.15) 30%,
+      rgba(12, 16, 21, 0.5) 70%,
+      rgba(12, 16, 21, 0.95) 100%
+    );
+  pointer-events: none;
 }
 
 /* 2. Main Stage & Composition */
@@ -72,29 +100,50 @@
 }
 
 .hero-editorial-eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-family: var(--font-display);
+  font-variation-settings: 'wght' var(--wght-light);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 2.2rem;
-  font-weight: 500;
+  font-weight: 300;
 }
 
-/* Editorial Serif Headline */
+/* Editorial Headline with Mixed Weights & Sizes */
 .hero-editorial-headline {
-  font-family: 'Newsreader', 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-size: clamp(3.8rem, 5.8vw, 5.4rem);
-  line-height: 1.05;
-  letter-spacing: -0.015em;
+  font-family: var(--font-display);
+  font-feature-settings: "dlig" 1, "liga" 1, "calt" 1;
   margin-bottom: 2.2rem;
+  line-height: 1.06;
+}
+
+.hero-editorial-headline .line-light {
+  font-weight: var(--fw-light);
+  font-variation-settings: 'wght' var(--wght-light);
+  font-size: clamp(2.8rem, 4.8vw, 4.4rem);
+  letter-spacing: 0.03em;
+  opacity: 0.95;
+}
+
+.hero-editorial-headline .line-medium {
+  font-weight: var(--fw-medium);
+  font-variation-settings: 'wght' var(--wght-medium);
+  font-size: clamp(3.2rem, 5.4vw, 5.0rem);
+  letter-spacing: 0.01em;
+}
+
+.hero-editorial-headline .line-black {
+  font-weight: var(--fw-black);
+  font-variation-settings: 'wght' var(--wght-black);
+  font-size: clamp(3.6rem, 6.2vw, 5.6rem);
+  letter-spacing: -0.02em;
 }
 
 .serif-line-wrap {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.12em;
 }
 
 .serif-line {
@@ -113,10 +162,11 @@
 
 /* Supporting Body Text */
 .hero-editorial-body {
-  font-family: var(--font-sans);
-  font-size: clamp(0.85rem, 1.1vw, 0.94rem);
+  font-family: var(--font-display);
+  font-variation-settings: 'wght' var(--wght-regular);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   line-height: 1.68;
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.75);
   margin-bottom: 2.6rem;
   font-weight: 400;
   max-width: 440px;
@@ -217,12 +267,29 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
   color: rgba(255, 255, 255, 0.75);
   text-transform: uppercase;
+}
+
+.pillar-motto-stack .text-light {
+  font-weight: var(--fw-light);
+  font-variation-settings: 'wght' var(--wght-light);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pillar-motto-stack .text-medium {
+  font-weight: var(--fw-medium);
+  font-variation-settings: 'wght' var(--wght-medium);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.pillar-motto-stack .text-bold {
+  font-weight: var(--fw-bold);
+  font-variation-settings: 'wght' var(--wght-bold);
+  color: #ffffff;
 }
 
 .pillar-accent-note {
@@ -230,8 +297,8 @@
   right: clamp(2.5rem, 5.5vw, 4.5rem);
   bottom: clamp(3rem, 7.5vh, 5.5rem);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.22em;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.45);
   line-height: 1.65;
   text-transform: uppercase;
@@ -278,8 +345,8 @@
 
 .editorial-scroll-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
   color: rgba(255, 255, 255, 0.45);
   text-transform: uppercase;
 }

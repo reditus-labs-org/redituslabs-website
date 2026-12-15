@@ -1,4 +1,4 @@
-﻿export interface EditorialItem { slug: string; title: string; category: string; image: string; intro: string; sections: [string, string][]; tags?: string[]; }
+export interface EditorialItem { slug: string; title: string; category: string; image: string; intro: string; sections: [string, string][]; tags?: string[]; }
 const img = (name: string) => '/assets/images/' + name + '.jpg';
 export const services: EditorialItem[] = [
   { slug: '01', title: 'Product Engineering', category: 'WHAT WE BUILD', image: img('approach_pavilion'), intro: 'From the first useful prototype to a product people rely on.', sections: [['Start with the user', 'Define the problem, map the experience and validate the smallest useful version before expanding the scope.'], ['Build for the whole journey', 'Design and engineer web applications, mobile experiences and SaaS platforms with accessible interfaces, clear APIs and a maintainable codebase.'], ['Deliver with confidence', 'Bring testing, observability and release planning into the work from the beginning.']] },

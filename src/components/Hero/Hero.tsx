@@ -18,9 +18,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
   const ctaRef = useRef<HTMLDivElement>(null);
   const pillarRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const bgImgRef = useRef<HTMLImageElement>(null);
+  const bgMediaRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (bgMediaRef.current) {
+      bgMediaRef.current.play().catch(() => {});
+    }
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
@@ -31,9 +35,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
         defaults: { ease: 'power3.out' },
       });
 
-      // Background image settles subtly
+      // Background video settles subtly
       tl.fromTo(
-        bgImgRef.current,
+        bgMediaRef.current,
         { scale: 1.05, opacity: 0 },
         { scale: 1.0, opacity: 1, duration: 1.4, ease: 'power2.out' }
       )
@@ -90,8 +94,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
         }
 
         // Background visual slowly scales
-        if (bgImgRef.current) {
-          gsap.to(bgImgRef.current, {
+        if (bgMediaRef.current) {
+          gsap.to(bgMediaRef.current, {
             scale: 1.04,
             y: 20,
             ease: 'none',
@@ -130,17 +134,21 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
 
   return (
     <section id="hero" ref={sectionRef} className="hero-editorial-section">
-      {/* Full-bleed Cinematic Architectural Visual */}
+      {/* Full-bleed Cinematic Background Video Loop */}
       <div className="hero-editorial-bg-wrap">
-        <picture className="hero-editorial-bg-picture">
-          <source media="(min-aspect-ratio: 1/1)" srcSet="/assets/images/hero_landscape_pc.png" />
-          <img
-            ref={bgImgRef}
-            src="/assets/images/hero_reference_visual.png"
-            alt="REDITUS monumental brutalist architectural portal opening at dawn with distant mountains and reflective terrace"
-            className="hero-editorial-bg-img"
-          />
-        </picture>
+        <video
+          ref={bgMediaRef}
+          className="hero-editorial-bg-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          poster="/assets/images/hero_landscape_pc.png"
+        >
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-editorial-ambient-overlay" />
       </div>
 
       {/* Main Viewport Content Frame */}
@@ -153,13 +161,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
 
           <h1 ref={headlineRef} className="hero-editorial-headline">
             <span className="serif-line-wrap">
-              <span ref={line1Ref} className="serif-line white-text">From</span>
+              <span ref={line1Ref} className="serif-line line-light white-text">From</span>
             </span>
             <span className="serif-line-wrap">
-              <span ref={line2Ref} className="serif-line white-text">ideas to</span>
+              <span ref={line2Ref} className="serif-line line-medium white-text">ideas to</span>
             </span>
             <span className="serif-line-wrap">
-              <span ref={line3Ref} className="serif-line champagne-text">possibilities.</span>
+              <span ref={line3Ref} className="serif-line line-black champagne-text">possibilities.</span>
             </span>
           </h1>
 
@@ -205,9 +213,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
           <div className="pillar-block">
             <div className="pillar-hairline top-hairline" />
             <div className="pillar-motto-stack">
-              <span>RETURN.</span>
-              <span>REIMAGINE.</span>
-              <span>REALIZE.</span>
+              <span className="text-light">RETURN.</span>
+              <span className="text-medium">REIMAGINE.</span>
+              <span className="text-bold">REALIZE.</span>
             </div>
             <div className="pillar-hairline bottom-hairline" />
           </div>
@@ -215,8 +223,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConversation, onNavigate }) =>
 
         {/* Lower Right Secondary Editorial Note */}
         <div className="pillar-accent-note">
-          SAME PROBLEMS.<br />
-          HIGHER POSSIBILITIES.
+          <span className="text-light">SAME PROBLEMS.</span><br />
+          <span className="text-medium">HIGHER POSSIBILITIES.</span>
         </div>
       </div>
 

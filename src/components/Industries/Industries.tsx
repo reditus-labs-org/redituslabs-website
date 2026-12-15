@@ -18,8 +18,8 @@ export const Industries: React.FC = () => {
       <div className="container">
         <div className="industries-header">
           <div>
-            <h1 className="industries-title">Industries</h1>
-            <div className="industries-subline">DIFFERENT WORLDS. SAME POSSIBILITIES.</div>
+            <h1 className="industries-title"><span className="text-light">Select </span><span className="text-black">Industries</span></h1>
+            <div className="industries-subline"><span className="text-light">DIFFERENT WORLDS.</span> <span className="text-medium">SAME POSSIBILITIES.</span></div>
           </div>
 
           <a href="#all-industries" className="industries-view-all">
@@ -35,7 +35,7 @@ export const Industries: React.FC = () => {
 
           <div ref={containerRef} className="industries-grid">
             {industries.map((ind, idx) => (
-              <a key={ind.slug} href={`#industry/${ind.slug}`} className="industry-vertical-card">
+              <a key={ind.slug} href={`#industry/${ind.slug}`} className={`industry-vertical-card industry-card-${ind.slug}`}>
                 <img src={ind.image} {...responsiveImage(ind.image, "(max-width: 768px) 42vw, (max-width: 1440px) 20vw, 260px")} alt={ind.title} className="industry-card-img" />
                 <div className="industry-card-gradient" />
                 <div className="industry-card-label">
