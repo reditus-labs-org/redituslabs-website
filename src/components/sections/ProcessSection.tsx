@@ -35,7 +35,7 @@ export function ProcessSection() {
         <div className="road-wrap">
           <div className="road-scene">
             <ArtworkImage
-              src="./assets/process/process-road.webp"
+              src="/assets/process/process-road.webp"
               alt="One explorer centered on a winding mountain road"
               className="process-art"
             />

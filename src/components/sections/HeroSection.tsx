@@ -8,7 +8,7 @@ export function HeroSection() {
       <div className="hero-art" data-hero-art="" aria-hidden="true">
         <div className="hero-sun" />
         <img
-          src="./assets/shared/mountain-back.webp"
+          src="/assets/shared/mountain-back.webp"
           alt=""
           width={1448}
           height={1448}
@@ -16,7 +16,7 @@ export function HeroSection() {
           className="mountain-layer mountain-back"
         />
         <img
-          src="./assets/hero/mountain-summit.webp"
+          src="/assets/hero/mountain-summit.webp"
           alt=""
           width={1448}
           height={1448}
@@ -25,7 +25,7 @@ export function HeroSection() {
           className="mountain-layer mountain-summit"
         />
         <img
-          src="./assets/shared/mountain-front.webp"
+          src="/assets/shared/mountain-front.webp"
           alt=""
           width={1448}
           height={1448}
@@ -48,7 +48,7 @@ export function HeroSection() {
           <br className="desktop-break" /> intelligent systems, and experiences
           <br className="desktop-break" /> that move ideas forward.
         </p>
-        <a href="#/about" className="text-link">
+        <a href="/about" className="text-link">
           Explore the lab <span aria-hidden="true">↗</span>
         </a>
       </div>

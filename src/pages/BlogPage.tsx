@@ -240,7 +240,7 @@ export function BlogPage({ articleSlug }: BlogPageProps) {
       setSelectedSlug(slug);
       setHoveredSlug(slug);
       if (typeof window !== 'undefined') {
-        window.history.replaceState(null, '', `#/blog/${slug}`);
+        window.history.replaceState(null, '', `/blog/${slug}`);
       }
     },
     [isDrawerOpen],
@@ -255,7 +255,7 @@ export function BlogPage({ articleSlug }: BlogPageProps) {
       isAnimatingRef.current = false;
       setSelectedSlug(null);
       if (typeof window !== 'undefined') {
-        window.history.replaceState(null, '', '#/blog');
+        window.history.replaceState(null, '', '/blog');
       }
     });
   }, [selectedSlug]);
@@ -302,7 +302,7 @@ export function BlogPage({ articleSlug }: BlogPageProps) {
         Skip to content
       </a>
       <div className="blog-cabinet-header">
-        <Header activeRoute="#/blog" />
+        <Header activeRoute="/blog" />
       </div>
 
       <main id="main" ref={pageRef} className="blog-cabinet-page">

@@ -26,8 +26,17 @@ const context = await browser.newContext({
 
 await context.route('http://reditus.test/**', async (route) => {
   const p = new URL(route.request().url()).pathname;
-  const f = path.join(process.cwd(), 'dist', p === '/' ? 'index.html' : p);
+  let f = path.join(process.cwd(), 'dist', p === '/' ? 'index.html' : p);
   try {
+    const stat = await fs.stat(f).catch(() => null);
+    if (stat?.isDirectory()) {
+      f = path.join(f, 'index.html');
+    } else if (!stat && !path.extname(p)) {
+      const cleanPath = p.replace(/^\/+|\/+$/g, '');
+      const dirIndex = path.join(process.cwd(), 'dist', cleanPath, 'index.html');
+      const exists = await fs.stat(dirIndex).catch(() => null);
+      f = exists ? dirIndex : path.join(process.cwd(), 'dist', '404.html');
+    }
     await route.fulfill({
       body: await fs.readFile(f),
       contentType: MIME_TYPES[path.extname(f)] || 'application/octet-stream',
@@ -69,7 +78,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.waitForTimeout(250);
     await page.locator('#menu-toggle').click();
     assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'true');
-    await page.locator('#main-nav a[href="#process"]').click();
+    await page.locator('#main-nav a[href="/#process"]').click();
     assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'false');
     await page.locator('#process').screenshot({ path: path.join(SCREENSHOT_DIR, 'v4-process-mobile.png') });
   }
@@ -111,11 +120,11 @@ await page.locator('#project-form [name="message"]').fill('A digital product pro
 assert.equal(await page.locator('#project-form').evaluate((e) => e.checkValidity()), true);
 await page.locator('.contact-modal-close').first().click();
 
-for (const hash of ['#/about', '#/blog', '#/case-studies', '#/projects/saas']) {
-  await page.goto(`http://reditus.test/${hash}`, { waitUntil: 'networkidle' });
+for (const routePath of ['/about', '/blog', '/case-studies', '/projects/saas', '/privacy', '/terms', '/nonexistent-route']) {
+  await page.goto(`http://reditus.test${routePath}`, { waitUntil: 'networkidle' });
   await page.locator('main').waitFor({ state: 'visible' });
   const textLen = await page.evaluate(() => document.body.innerText.trim().length);
-  assert(textLen > 50, `Subpage ${hash} renders content`);
+  assert(textLen > 50, `Subpage ${routePath} renders content`);
 }
 
 assert.equal(errors.length, 0, errors.join(';'));

@@ -30,7 +30,7 @@ export function ServicesSection() {
       titleLines: ['Research & Emerging', 'Technology'],
       description:
         'Prototypes and feasibility studies that test new technology against real problems before you commit to building.',
-      imageSrc: './assets/services/services-research.webp',
+      imageSrc: '/assets/services/services-research.webp',
       imageAlt: 'Research and emerging technology illustration',
     },
   ];

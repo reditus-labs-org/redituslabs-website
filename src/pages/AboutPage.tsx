@@ -31,7 +31,7 @@ export function AboutPage() {
       </a>
 
       <div className="about-page-header">
-        <Header activeRoute="#/about" />
+        <Header activeRoute="/about" />
       </div>
 
       <main id="main">
@@ -150,7 +150,7 @@ export function AboutPage() {
             <p className="mono about-capabilities-kicker">Explore practice proofs</p>
             <div className="about-capabilities-row">
               {ABOUT_EDITORIAL_CONTENT.capabilityQuickLinks.map((cap) => (
-                <a key={cap.slug} href={`#/about/${cap.slug}`} className="about-cap-pill">
+                <a key={cap.slug} href={`/about/${cap.slug}`} className="about-cap-pill">
                   <span className="mono">{cap.number}</span>
                   <span>{cap.title}</span>
                   <span aria-hidden="true">↗</span>

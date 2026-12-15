@@ -5,15 +5,15 @@ import { CASE_STUDIES } from '../data/caseStudiesData';
 import { initCaseStudiesMotion } from '../lib/caseStudiesMotion';
 
 const MOUNTAIN_BACK_PLATES = [
-  './assets/shared/mountain-back.webp',
-  './assets/case-studies/cs-mountain-summit.webp',
-  './assets/shared/mountain-back.webp',
+  '/assets/shared/mountain-back.webp',
+  '/assets/case-studies/cs-mountain-summit.webp',
+  '/assets/shared/mountain-back.webp',
 ];
 
 const MOUNTAIN_FRONT_PLATES = [
-  './assets/shared/mountain-front.webp',
-  './assets/shared/mountain-back.webp',
-  './assets/shared/mountain-front.webp',
+  '/assets/shared/mountain-front.webp',
+  '/assets/shared/mountain-back.webp',
+  '/assets/shared/mountain-front.webp',
 ];
 
 export function CaseStudiesPage() {
@@ -36,7 +36,7 @@ export function CaseStudiesPage() {
       </a>
 
       <div className="cs-header-wrap">
-        <Header activeRoute="#/case-studies" />
+        <Header activeRoute="/case-studies" />
       </div>
 
       <main id="main">
@@ -72,7 +72,7 @@ export function CaseStudiesPage() {
                     <div className="cs-col-head">
                       <span className="cs-col-pill">{study.tag}</span>
                       <a
-                        href={`#/case-studies/${study.slug}`}
+                        href={`/case-studies/${study.slug}`}
                         className="cs-slant-arrow"
                         aria-label={`View full case study ${study.number}: ${study.title}`}
                         title={`Open Case Study #${study.number}`}

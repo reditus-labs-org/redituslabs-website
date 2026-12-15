@@ -22,6 +22,7 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const mountedRef = useRef(true);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -72,6 +73,7 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
         name: nameInput.value,
         email: emailInput.value,
         message: messageInput.value,
+        website: honeypotRef.current?.value.trim() || '',
       });
       if (!mountedRef.current) return;
       form.reset();
@@ -122,6 +124,15 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
         </div>
 
         <form ref={formRef} id="project-form" className="contact-modal-form" onSubmit={handleSubmit}>
+          <input
+            ref={honeypotRef}
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+          />
           <label>
             Your name
             <input ref={nameRef} name="name" autoComplete="name" maxLength={200} required />

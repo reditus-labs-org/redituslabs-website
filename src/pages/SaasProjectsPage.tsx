@@ -22,7 +22,7 @@ export function SaasProjectsPage() {
       : SAAS_PROJECTS.filter((project) => project.category === selectedCategory);
 
   return (
-    <SubpageLayout activeRoute="#services" backHref="#services" backLabel="Back to Services">
+    <SubpageLayout activeRoute="/#services" backHref="/#services" backLabel="Back to Services">
       <section className="subpage-content" aria-labelledby="saas-projects-heading">
         <SectionMarker number="04 / WORK" label="SaaS & Product Engineering" />
         <div className="subpage-hero">
@@ -39,7 +39,7 @@ export function SaasProjectsPage() {
             </p>
           </div>
           <ArtworkImage
-            src="./assets/services/service-saas.webp"
+            src="/assets/services/service-saas.webp"
             alt="SaaS & Product Engineering geometric illustration"
             className="subpage-hero-art"
           />
@@ -112,7 +112,7 @@ export function SaasProjectsPage() {
             <h2>Planning a SaaS product or platform rebuild?</h2>
             <p>Share your scope and timeline—we take products from prototype to production.</p>
           </div>
-          <a href="#contact" className="button">
+          <a href="/#contact" className="button">
             Discuss your SaaS build <ArrowIcon />
           </a>
         </div>

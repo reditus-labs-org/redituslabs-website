@@ -96,6 +96,7 @@ export interface InquiryPayload {
   name: string;
   email: string;
   message: string;
+  website?: string;
 }
 
 export interface InquiryResponse {

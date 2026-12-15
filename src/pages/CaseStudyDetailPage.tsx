@@ -48,11 +48,11 @@ export function CaseStudyDetailPage({ slug }: CaseStudyDetailPageProps) {
         Skip to content
       </a>
 
-      <Header activeRoute="#/case-studies" />
+      <Header activeRoute="/case-studies" />
 
       <main id="main" className="cs-detail-main">
         <div className="cs-detail-topbar" data-cs-reveal="">
-          <a href="#/case-studies" className="cs-back-link">
+          <a href="/case-studies" className="cs-back-link">
             <span aria-hidden="true">←</span> Back to all case studies
           </a>
           <span className="cs-col-pill">
@@ -80,7 +80,7 @@ export function CaseStudyDetailPage({ slug }: CaseStudyDetailPageProps) {
                 TIMELINE · {study.timeline} ({study.year})
               </span>
             </div>
-            <img src="./assets/case-studies/cs-detail-peak.webp" alt="Mountain summit illustration" width={1024} height={1024} loading="lazy" decoding="async" />
+            <img src="/assets/case-studies/cs-detail-peak.webp" alt="Mountain summit illustration" width={1024} height={1024} loading="lazy" decoding="async" />
           </aside>
         </section>
 
@@ -132,18 +132,18 @@ export function CaseStudyDetailPage({ slug }: CaseStudyDetailPageProps) {
         <nav className="cs-detail-pagination" aria-label="Case study pagination" data-cs-reveal="">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {prevStudy && (
-              <a href={`#/case-studies/${prevStudy.slug}`} className="cs-detail-pagelink">
+              <a href={`/case-studies/${prevStudy.slug}`} className="cs-detail-pagelink">
                 ← Case #{String(prevStudy.number).padStart(2, '0')}
               </a>
             )}
             {nextStudy && (
-              <a href={`#/case-studies/${nextStudy.slug}`} className="cs-detail-pagelink">
+              <a href={`/case-studies/${nextStudy.slug}`} className="cs-detail-pagelink">
                 Case #{String(nextStudy.number).padStart(2, '0')} →
               </a>
             )}
           </div>
 
-          <a href="#contact" className="cs-detail-cta">
+          <a href="/#contact" className="cs-detail-cta">
             Discuss a similar build <span aria-hidden="true">↗</span>
           </a>
         </nav>

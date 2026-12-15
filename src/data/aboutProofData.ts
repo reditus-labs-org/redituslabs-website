@@ -8,7 +8,7 @@ export const CAPABILITY_PROOFS: CapabilityProof[] = [
     headline: 'Grounded AI workflows built for measurable operational accuracy.',
     thesis:
       'We engineer retrieval, classification, and decision-support pipelines directly into existing team tooling—with strict citations, audit logs, and deterministic fallbacks.',
-    imageSrc: './assets/services/service-ai.webp',
+    imageSrc: '/assets/services/service-ai.webp',
     metrics: [
       { value: '99.4%', label: 'Grounded answer citation rate across internal knowledge bases' },
       { value: '42%', label: 'Reduction in manual analyst triage time during pilot rollouts' },
@@ -40,7 +40,7 @@ export const CAPABILITY_PROOFS: CapabilityProof[] = [
     headline: 'From initial concept to multi-tenant products built to grow.',
     thesis:
       'We pair product scoping, rapid architecture, and full-stack delivery so early releases feel cohesive and scale smoothly as adoption accelerates.',
-    imageSrc: './assets/services/service-saas.webp',
+    imageSrc: '/assets/services/service-saas.webp',
     metrics: [
       { value: '6 wks', label: 'Typical concept-to-pilot production release cadence' },
       { value: '4.2×', label: 'Faster team onboarding compared to legacy spreadsheet workflows' },
@@ -72,7 +72,7 @@ export const CAPABILITY_PROOFS: CapabilityProof[] = [
     headline: 'Clean, tested backends, APIs, and resilient automation.',
     thesis:
       'Maintainability is a feature. We write strongly typed services, predictable schemas, and automated verification suites your internal team can own.',
-    imageSrc: './assets/services/service-software.webp',
+    imageSrc: '/assets/services/service-software.webp',
     metrics: [
       { value: '99.98%', label: 'Sustained API availability across production deployments' },
       { value: '0', label: 'Unreviewed manual hotfixes required post-handover' },
@@ -104,7 +104,7 @@ export const CAPABILITY_PROOFS: CapabilityProof[] = [
     headline: 'Editorial clarity and tactile interaction that simplify complex tools.',
     thesis:
       'Complex software does not need visual noise. We build accessible design systems, motion choreography, and responsive layouts grounded in real user workflows.',
-    imageSrc: './assets/services/service-uiux.webp',
+    imageSrc: '/assets/services/service-uiux.webp',
     metrics: [
       { value: '100', label: 'Lighthouse accessibility & contrast compliance target across builds' },
       { value: '60fps', label: 'GPU-composited scroll & micro-interaction frame budget' },

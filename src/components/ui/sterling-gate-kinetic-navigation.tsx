@@ -382,7 +382,7 @@ export function Component({
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span className="nav-link-text">
-                          {item.href === "#home" && (
+                          {(item.href === "/" || item.href === "#home") && (
                             <Home className="nav-link-home-icon" strokeWidth={1.75} aria-hidden="true" />
                           )}
                           {item.label}

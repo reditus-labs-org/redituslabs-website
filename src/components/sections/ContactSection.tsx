@@ -57,7 +57,7 @@ export function ContactSection() {
       <div className="contact-bg" aria-hidden="true">
         <div className="contact-sun" />
         <img
-          src="./assets/shared/mountain-back.webp"
+          src="/assets/shared/mountain-back.webp"
           alt=""
           width={1448}
           height={1448}
@@ -66,7 +66,7 @@ export function ContactSection() {
           className="contact-mountain contact-mountain--back"
         />
         <img
-          src="./assets/hero/mountain-summit.webp"
+          src="/assets/hero/mountain-summit.webp"
           alt=""
           width={1448}
           height={1448}
@@ -75,7 +75,7 @@ export function ContactSection() {
           className="contact-mountain contact-mountain--summit"
         />
         <img
-          src="./assets/shared/mountain-front.webp"
+          src="/assets/shared/mountain-front.webp"
           alt=""
           width={1448}
           height={1448}
@@ -172,7 +172,7 @@ export function ContactSection() {
             onScheduled={(summary) =>
               triggerTooltip(
                 'booking',
-                `Your call (${summary}) is confirmed and our sales team will connect with you shortly.`,
+                `Your call request (${summary}) has been received — our sales team will send a calendar invite shortly.`,
               )
             }
           />

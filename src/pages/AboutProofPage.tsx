@@ -25,7 +25,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
       : CAPABILITY_PROOFS.filter((item) => item.slug === selectedSlug);
 
   return (
-    <SubpageLayout activeRoute="#/about" backHref="#/about" backLabel="Back to About Us">
+    <SubpageLayout activeRoute="/about" backHref="/about" backLabel="Back to About Us">
       <section className="subpage-content" aria-labelledby="about-proof-heading">
         <SectionMarker number="02 / PROOF" label="About — Capabilities in Practice" />
         <div className="subpage-hero">
@@ -42,7 +42,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             </p>
           </div>
           <ArtworkImage
-            src="./assets/about/about-collage.webp"
+            src="/assets/about/about-collage.webp"
             alt="Mountains and engineering drawings woven into a human profile"
             className="subpage-hero-art"
           />
@@ -50,7 +50,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
 
         <nav className="filter-bar" aria-label="Capability proof filter">
           <a
-            href="#/about/all"
+            href="/about/all"
             aria-current={selectedSlug === 'all' ? 'page' : undefined}
             className={`filter-pill${selectedSlug === 'all' ? ' is-active' : ''}`}
             onClick={() => setSelectedSlug('all')}
@@ -60,7 +60,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
           {CAPABILITY_PROOFS.map((item) => (
             <a
               key={item.slug}
-              href={`#/about/${item.slug}`}
+              href={`/about/${item.slug}`}
               aria-current={selectedSlug === item.slug ? 'page' : undefined}
               className={`filter-pill${selectedSlug === item.slug ? ' is-active' : ''}`}
               onClick={() => setSelectedSlug(item.slug)}
@@ -123,7 +123,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             <h2>Ready to validate your next build?</h2>
             <p>Tell us which problem you are solving and we will scope the first iteration.</p>
           </div>
-          <a href="#contact" className="button">
+          <a href="/#contact" className="button">
             Start a conversation <ArrowIcon />
           </a>
         </div>

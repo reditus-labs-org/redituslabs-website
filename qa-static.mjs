@@ -28,6 +28,9 @@ let blogDetailHtml = '';
 let caseStudiesHtml = '';
 let caseStudyDetailHtml = '';
 let saasProjectsHtml = '';
+let privacyHtml = '';
+let termsHtml = '';
+let notFoundHtml = '';
 
 try {
   const { App } = await vite.ssrLoadModule('/src/App.tsx');
@@ -37,6 +40,9 @@ try {
   const { CaseStudiesPage } = await vite.ssrLoadModule('/src/pages/CaseStudiesPage.tsx');
   const { CaseStudyDetailPage } = await vite.ssrLoadModule('/src/pages/CaseStudyDetailPage.tsx');
   const { SaasProjectsPage } = await vite.ssrLoadModule('/src/pages/SaasProjectsPage.tsx');
+  const { PrivacyPage } = await vite.ssrLoadModule('/src/pages/PrivacyPage.tsx');
+  const { TermsPage } = await vite.ssrLoadModule('/src/pages/TermsPage.tsx');
+  const { NotFoundPage } = await vite.ssrLoadModule('/src/pages/NotFoundPage.tsx');
 
   page = renderToStaticMarkup(React.createElement(App));
   aboutPageHtml = renderToStaticMarkup(React.createElement(AboutPage));
@@ -52,6 +58,9 @@ try {
     React.createElement(CaseStudyDetailPage, { slug: 'vanguard-field-companion' }),
   );
   saasProjectsHtml = renderToStaticMarkup(React.createElement(SaasProjectsPage));
+  privacyHtml = renderToStaticMarkup(React.createElement(PrivacyPage));
+  termsHtml = renderToStaticMarkup(React.createElement(TermsPage));
+  notFoundHtml = renderToStaticMarkup(React.createElement(NotFoundPage));
 } finally {
   await vite.close();
 }
@@ -95,16 +104,19 @@ assert(aboutProofHtml.includes('Proof behind'), 'About proof renders');
 assert(blogListHtml.includes('reditus labs files'), 'Blog filing cabinet renders');
 assert(blogDetailHtml.includes('Key Engineering Takeaways'), 'Blog article reader renders');
 assert(caseStudiesHtml.includes('Case Studies') && caseStudiesHtml.includes('data-case-number="10"'), 'Case Studies renders 1..10 horizontal showcase');
-assert(caseStudiesHtml.includes('./assets/case-studies/cs-mountain-summit.webp') && !caseStudiesHtml.includes('./assets/hero/'), 'Case Studies uses separate man-free mountain assets');
+assert(caseStudiesHtml.includes('/assets/case-studies/cs-mountain-summit.webp') && !caseStudiesHtml.includes('/assets/hero/'), 'Case Studies uses separate man-free mountain assets');
 assert(caseStudyDetailHtml.includes('Unified Editorial Design System') || caseStudyDetailHtml.includes('Offline-First Inspection Companion'), 'Case Study detail page renders full article');
-assert(!caseStudyDetailHtml.includes('./assets/contact/'), 'Case Study detail uses separate asset directory');
+assert(!caseStudyDetailHtml.includes('/assets/contact/'), 'Case Study detail uses separate asset directory');
 assert(saasProjectsHtml.includes('Meridian Ops'), 'SaaS projects page renders');
+assert(privacyHtml.includes('Privacy') && privacyHtml.includes('Information we collect'), 'Privacy page renders');
+assert(termsHtml.includes('Terms') && termsHtml.includes('Acceptance of terms'), 'Terms page renders');
+assert(notFoundHtml.includes('Page not') && notFoundHtml.includes('Return Home'), '404 page renders');
 
-const allHtml = [page, aboutPageHtml, aboutProofHtml, blogListHtml, blogDetailHtml, caseStudiesHtml, caseStudyDetailHtml, saasProjectsHtml].join('\n');
+const allHtml = [page, aboutPageHtml, aboutProofHtml, blogListHtml, blogDetailHtml, caseStudiesHtml, caseStudyDetailHtml, saasProjectsHtml, privacyHtml, termsHtml, notFoundHtml].join('\n');
 assert(!allHtml.includes('docs.google.com/spreadsheets'), 'No spreadsheet link in markup');
 assert(!allHtml.includes('redtiduslabs'), 'No typo email in markup');
 
-for (const m of allHtml.matchAll(/src="\.\/assets\/([^"]+)"/g)) {
+for (const m of allHtml.matchAll(/src="\/assets\/([^"]+)"/g)) {
   assert(fs.existsSync(path.join('public/assets', m[1])), 'Public asset ' + m[1]);
   assert(fs.existsSync(path.join('dist/assets', m[1])), 'Built asset ' + m[1]);
 }
@@ -135,10 +147,16 @@ assert(
 );
 
 const html = fs.readFileSync('dist/index.html', 'utf8');
-for (const m of html.matchAll(/(?:src|href)="\.\/([^\"]+)"/g)) {
-  assert(fs.existsSync(path.join('dist', m[1])), 'Build resource ' + m[1]);
+for (const m of html.matchAll(/(?:src|href)="\/(js|css|assets)\/([^\"]+)"/g)) {
+  assert(fs.existsSync(path.join('dist', m[1], m[2])), 'Build resource ' + m[1] + '/' + m[2]);
 }
+assert(fs.existsSync('dist/about/index.html'), 'Prerendered /about exists');
+assert(fs.existsSync('dist/privacy/index.html'), 'Prerendered /privacy exists');
+assert(fs.existsSync('dist/terms/index.html'), 'Prerendered /terms exists');
+assert(fs.existsSync('dist/404.html'), 'Prerendered 404.html exists');
+assert(fs.existsSync('dist/sitemap.xml'), 'Generated dist/sitemap.xml exists');
+assert(fs.existsSync('dist/robots.txt'), 'dist/robots.txt exists');
 
 console.log(
-  'PASS: Home + About + Blog + CaseStudies + SaasProjects TSX renders, separate per-section assets, modular CSS, structured dist/, and build resources.',
+  'PASS: Home + About + Blog + CaseStudies + SaasProjects + Privacy + Terms + 404 TSX renders, prerendered HTML, sitemap, and build resources.',
 );
