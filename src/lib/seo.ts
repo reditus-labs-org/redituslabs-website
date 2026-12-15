@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from '../data/landingData';
 import type { AppRoute } from './router';
 
 export const SITE_URL = 'https://reditus-labs.netlify.app';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/about/about-hero-studio.webp`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/brand/og-cover.jpg`;
 
 export interface RouteSeo {
   title: string;
