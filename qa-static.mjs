@@ -21,18 +21,25 @@ const vite = await createServer({
 });
 
 let page = '';
+let aboutPageHtml = '';
 let aboutProofHtml = '';
 let blogListHtml = '';
 let blogDetailHtml = '';
+let caseStudiesHtml = '';
+let caseStudyDetailHtml = '';
 let saasProjectsHtml = '';
 
 try {
   const { App } = await vite.ssrLoadModule('/src/App.tsx');
+  const { AboutPage } = await vite.ssrLoadModule('/src/pages/AboutPage.tsx');
   const { AboutProofPage } = await vite.ssrLoadModule('/src/pages/AboutProofPage.tsx');
   const { BlogPage } = await vite.ssrLoadModule('/src/pages/BlogPage.tsx');
+  const { CaseStudiesPage } = await vite.ssrLoadModule('/src/pages/CaseStudiesPage.tsx');
+  const { CaseStudyDetailPage } = await vite.ssrLoadModule('/src/pages/CaseStudyDetailPage.tsx');
   const { SaasProjectsPage } = await vite.ssrLoadModule('/src/pages/SaasProjectsPage.tsx');
 
   page = renderToStaticMarkup(React.createElement(App));
+  aboutPageHtml = renderToStaticMarkup(React.createElement(AboutPage));
   aboutProofHtml = renderToStaticMarkup(
     React.createElement(AboutProofPage, { initialCapability: 'intelligent-systems' }),
   );
@@ -40,22 +47,33 @@ try {
   blogDetailHtml = renderToStaticMarkup(
     React.createElement(BlogPage, { articleSlug: 'debugging-grounded-retrieval-pipelines' }),
   );
+  caseStudiesHtml = renderToStaticMarkup(React.createElement(CaseStudiesPage));
+  caseStudyDetailHtml = renderToStaticMarkup(
+    React.createElement(CaseStudyDetailPage, { slug: 'vanguard-field-companion' }),
+  );
   saasProjectsHtml = renderToStaticMarkup(React.createElement(SaasProjectsPage));
 } finally {
   await vite.close();
 }
 
 assert.equal((page.match(/<header\b/g) || []).length, 1, 'Exactly one header');
-assert.equal((page.match(/<section\b/g) || []).length, 6, 'Six sections');
-for (const id of ['home', 'about', 'mission', 'services', 'process', 'contact']) {
+assert.equal((page.match(/<section\b/g) || []).length, 4, 'Four main landing sections (About/Mission moved to dedicated page)');
+for (const id of ['home', 'services', 'process', 'contact']) {
   assert(page.includes(`id="${id}"`), id);
 }
+assert(!page.includes('id="about-heading"'), 'About section removed from main landing page');
+assert(!page.includes('id="mission-heading"'), 'Mission section removed from main landing page');
 const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of page.matchAll(/href="#([^"]+)"/g)) {
   const target = m[1];
   if (target.startsWith('/')) {
     assert(
-      target === '/blog' || target.startsWith('/about/') || target === '/projects/saas',
+      target === '/about' ||
+        target === '/blog' ||
+        target === '/case-studies' ||
+        target.startsWith('/about/') ||
+        target.startsWith('/case-studies/') ||
+        target === '/projects/saas',
       'Known subpage route ' + target,
     );
   } else {
@@ -69,12 +87,20 @@ for (const field of ['name', 'email', 'message']) {
 assert(page.includes('type="email"'));
 assert(page.includes('role="status"'));
 
+assert(aboutPageHtml.includes('about-hero-visual'), 'About Us hero image section renders');
+assert(aboutPageHtml.includes('about-editorial'), 'About Us dark editorial section renders');
+assert(aboutPageHtml.includes('Purpose drives'), 'Purpose drives progress section renders on About Us page');
+assert(aboutPageHtml.includes('about-team-grid'), 'About Us team grid section renders');
 assert(aboutProofHtml.includes('Proof behind'), 'About proof renders');
-assert(blogListHtml.includes('Notes from'), 'Blog list renders');
+assert(blogListHtml.includes('reditus labs files'), 'Blog filing cabinet renders');
 assert(blogDetailHtml.includes('Key Engineering Takeaways'), 'Blog article reader renders');
+assert(caseStudiesHtml.includes('Case Studies') && caseStudiesHtml.includes('data-case-number="10"'), 'Case Studies renders 1..10 horizontal showcase');
+assert(caseStudiesHtml.includes('./assets/case-studies/cs-mountain-summit.png') && !caseStudiesHtml.includes('./assets/hero/'), 'Case Studies uses separate man-free mountain assets');
+assert(caseStudyDetailHtml.includes('Unified Editorial Design System') || caseStudyDetailHtml.includes('Offline-First Inspection Companion'), 'Case Study detail page renders full article');
+assert(!caseStudyDetailHtml.includes('./assets/contact/'), 'Case Study detail uses separate asset directory');
 assert(saasProjectsHtml.includes('Meridian Ops'), 'SaaS projects page renders');
 
-const allHtml = [page, aboutProofHtml, blogListHtml, blogDetailHtml, saasProjectsHtml].join('\n');
+const allHtml = [page, aboutPageHtml, aboutProofHtml, blogListHtml, blogDetailHtml, caseStudiesHtml, caseStudyDetailHtml, saasProjectsHtml].join('\n');
 assert(!allHtml.includes('docs.google.com/spreadsheets'), 'No spreadsheet link in markup');
 assert(!allHtml.includes('redtiduslabs'), 'No typo email in markup');
 
@@ -114,5 +140,5 @@ for (const m of html.matchAll(/(?:src|href)="\.\/([^\"]+)"/g)) {
 }
 
 console.log(
-  'PASS: Home + AboutProof + Blog + SaasProjects TSX renders, separate per-section assets, modular CSS, structured dist/, and build resources.',
+  'PASS: Home + About + Blog + CaseStudies + SaasProjects TSX renders, separate per-section assets, modular CSS, structured dist/, and build resources.',
 );

@@ -25,7 +25,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
       : CAPABILITY_PROOFS.filter((item) => item.slug === selectedSlug);
 
   return (
-    <SubpageLayout activeRoute="#about" backHref="#about" backLabel="Back to The Lab">
+    <SubpageLayout activeRoute="#/about" backHref="#/about" backLabel="Back to About Us">
       <section className="subpage-content" aria-labelledby="about-proof-heading">
         <SectionMarker number="02 / PROOF" label="About — Capabilities in Practice" />
         <div className="subpage-hero">
@@ -50,7 +50,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
 
         <div className="filter-bar" role="tablist" aria-label="Capability proof filter">
           <a
-            href="#/about"
+            href="#/about/all"
             role="tab"
             aria-selected={selectedSlug === 'all'}
             className={`filter-pill${selectedSlug === 'all' ? ' is-active' : ''}`}

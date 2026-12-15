@@ -2,8 +2,10 @@ import type { CapabilitySlug } from '../types/content';
 
 export type AppRoute =
   | { page: 'home'; section?: string }
+  | { page: 'about' }
   | { page: 'about-proof'; capability?: CapabilitySlug }
   | { page: 'blog'; slug?: string }
+  | { page: 'case-studies'; slug?: string }
   | { page: 'saas-projects' };
 
 const VALID_CAPABILITIES = new Set<CapabilitySlug>([
@@ -23,6 +25,9 @@ export function parseRoute(hash: string): AppRoute {
   const [root, second] = segments;
 
   if (root === 'about') {
+    if (!second) {
+      return { page: 'about' };
+    }
     const capability =
       second && VALID_CAPABILITIES.has(second as CapabilitySlug)
         ? (second as CapabilitySlug)
@@ -32,6 +37,10 @@ export function parseRoute(hash: string): AppRoute {
 
   if (root === 'blog') {
     return { page: 'blog', slug: second || undefined };
+  }
+
+  if (root === 'case-studies') {
+    return { page: 'case-studies', slug: second || undefined };
   }
 
   if (root === 'projects' && second === 'saas') {

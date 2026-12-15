@@ -74,7 +74,6 @@ export function ContactSection() {
 
       <div className="contact-stage">
         <div className="contact-center reveal">
-          <SectionMarker number="06" label="Contact" />
           <h2 id="contact-heading">
             Great things start
             <br />
@@ -106,7 +105,7 @@ export function ContactSection() {
                 className="button"
                 onClick={() => setActiveModal('inquiry')}
               >
-                Send inquiry <ArrowIcon />
+                Contact Us <ArrowIcon />
               </button>
             </div>
 

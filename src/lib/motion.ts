@@ -13,7 +13,8 @@ export function initMotion(root: HTMLElement = document.body): () => void {
   const ownedTabIndexes = new Set<HTMLElement>();
   let lenis: Lenis | undefined;
 
-  root.addEventListener('click', (event) => {
+  // Listen on document so portal-rendered navigation menus still drive pin-aware Lenis scrolling.
+  document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -112,7 +113,7 @@ export function initMotion(root: HTMLElement = document.body): () => void {
       });
     }
 
-    let clearServicesSkew: (() => void) | undefined;
+    let servicesSt: ScrollTrigger | undefined;
     const services = root.querySelector<HTMLElement>('#services');
     const servicesStage = services?.querySelector<HTMLElement>('[data-services-stage]');
     const servicesViewport = services?.querySelector<HTMLElement>('[data-services-viewport]');
@@ -120,138 +121,312 @@ export function initMotion(root: HTMLElement = document.body): () => void {
     const serviceCards = servicesTrack
       ? [...servicesTrack.querySelectorAll<HTMLElement>('[data-service-card]')]
       : [];
-    const servicesCounter = services?.querySelector<HTMLElement>('[data-services-counter]');
-    const servicesStatus = services?.querySelector<HTMLElement>('[data-services-status]');
-    const servicesProgressBar = services?.querySelector<HTMLElement>('[data-services-progress]');
+    const servicesHeadline = services?.querySelector<HTMLElement>('[data-services-headline]');
+    const servicesDisplayLines = servicesHeadline
+      ? [...servicesHeadline.querySelectorAll<HTMLElement>('.services-display-line')]
+      : [];
     const servicesLocal = new AbortController();
 
     if (services && servicesStage && servicesViewport && servicesTrack && serviceCards.length > 0) {
-      const cardShells = [...servicesTrack.querySelectorAll<HTMLElement>('.service-card-shell')];
-      const getHorizontalDistance = () =>
-        Math.max(0, servicesTrack.scrollWidth - servicesViewport.clientWidth);
-      const getPinDistance = () =>
-        Math.max(Math.round(window.innerHeight * 1.15), Math.round(getHorizontalDistance() * 1.15));
+      // 1. Floating artwork preview: cursor-tracking on desktop hover + tap/active reveal on touch/mobile
+      serviceCards.forEach((card) => {
+        const preview = card.querySelector<HTMLElement>('.service-hover-preview');
+        if (!preview) return;
+        const quickX = gsap.quickTo(preview, 'x', { duration: 0.34, ease: 'power3.out' });
+        const quickY = gsap.quickTo(preview, 'y', { duration: 0.34, ease: 'power3.out' });
 
-      let activeCardIndex = -1;
-      const totalCardsLabel = String(serviceCards.length).padStart(2, '0');
-      const setSkew = cardShells.map((shell) =>
-        gsap.quickTo(shell, 'skewX', { duration: 0.45, ease: 'power3.out' }),
-      );
-      let skewResetCall: gsap.core.Tween | undefined;
-      let skewActive = false;
-
-      clearServicesSkew = () => {
-        skewResetCall?.kill();
-        setSkew.forEach((fn) => fn(0));
-        skewActive = false;
-      };
-
-      const horizontalTween = gsap.to(servicesTrack, {
-        x: () => -getHorizontalDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: servicesStage,
-          start: 'top top',
-          end: () => `+=${getPinDistance()}`,
-          pin: servicesStage,
-          pinSpacing: true,
-          scrub: 0.6,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          refreshPriority: 2,
-          onUpdate: (self) => {
-            const progress = self.progress;
-            if (servicesProgressBar) {
-              servicesProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-            }
-            const nextIndex = Math.min(
-              serviceCards.length - 1,
-              Math.floor(progress * (serviceCards.length - 0.001)),
-            );
-            if (nextIndex !== activeCardIndex) {
-              activeCardIndex = nextIndex;
-              serviceCards.forEach((card, idx) => {
-                card.classList.toggle('is-active', idx === nextIndex);
-              });
-              if (servicesCounter) {
-                servicesCounter.textContent = `${String(nextIndex + 1).padStart(2, '0')} / ${totalCardsLabel}`;
-              }
-            }
-            if (servicesStatus) {
-              servicesStatus.textContent =
-                progress > 0.94 ? 'Releasing to Process ↓' : 'Scroll horizontally →';
-            }
-
-            const skew = gsap.utils.clamp(-1.35, 1.35, self.getVelocity() / 1200);
-            if (Math.abs(skew) > 0.03) {
-              skewActive = true;
-              setSkew.forEach((fn) => fn(skew));
-              skewResetCall?.kill();
-              skewResetCall = gsap.delayedCall(0.14, () => {
-                skewActive = false;
-                setSkew.forEach((fn) => fn(0));
-              });
-            } else if (skewActive) {
-              skewActive = false;
-              setSkew.forEach((fn) => fn(0));
-            }
+        card.addEventListener(
+          'pointerenter',
+          (ev: PointerEvent) => {
+            if (ev.pointerType === 'touch' || !window.matchMedia('(min-width: 1024px)').matches) return;
+            gsap.to(preview, {
+              autoAlpha: 1,
+              scale: 1,
+              rotate: -3,
+              duration: 0.28,
+              ease: 'back.out(1.7)',
+              overwrite: 'auto',
+            });
           },
-          onLeave: clearServicesSkew,
-          onLeaveBack: clearServicesSkew,
-        },
+          { signal: servicesLocal.signal },
+        );
+
+        card.addEventListener(
+          'pointermove',
+          (ev: PointerEvent) => {
+            if (ev.pointerType === 'touch' || !window.matchMedia('(min-width: 1024px)').matches) return;
+            const rect = card.getBoundingClientRect();
+            const dx = (ev.clientX - rect.left - rect.width * 0.5) * 0.36;
+            const dy = (ev.clientY - rect.top - rect.height * 0.42) * 0.22;
+            quickX(gsap.utils.clamp(-72, 72, dx));
+            quickY(gsap.utils.clamp(-24, 24, dy));
+          },
+          { signal: servicesLocal.signal },
+        );
+
+        card.addEventListener(
+          'pointerleave',
+          (ev: PointerEvent) => {
+            if (ev.pointerType === 'touch' || !window.matchMedia('(min-width: 1024px)').matches) return;
+            gsap.to(preview, {
+              autoAlpha: 0,
+              scale: 0.72,
+              rotate: 0,
+              x: 0,
+              y: 0,
+              duration: 0.22,
+              ease: 'power2.in',
+              overwrite: 'auto',
+            });
+          },
+          { signal: servicesLocal.signal },
+        );
+
+        // Allow mobile/touch users to tap cards to expand/toggle preview
+        card.addEventListener(
+          'click',
+          () => {
+            if (window.matchMedia('(min-width: 1024px)').matches) return;
+            const isOpen = card.classList.toggle('is-preview-open');
+            serviceCards.forEach((other) => {
+              if (other !== card) other.classList.remove('is-preview-open');
+            });
+            gsap.to(preview, {
+              autoAlpha: isOpen ? 1 : 0,
+              scale: isOpen ? 1 : 0.85,
+              rotate: isOpen ? -2 : 0,
+              x: 0,
+              y: 0,
+              duration: 0.26,
+              ease: 'back.out(1.5)',
+              overwrite: 'auto',
+            });
+          },
+          { signal: servicesLocal.signal },
+        );
       });
 
-      serviceCards.forEach((card, index) => {
-        const art = card.querySelector<HTMLElement>('.service-art, .research-art');
-        if (art) {
-          gsap.fromTo(
-            art,
-            { xPercent: -7, scale: 1.06 },
-            {
-              xPercent: 7,
-              scale: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                containerAnimation: horizontalTween,
-                start: 'left right',
-                end: 'right left',
-                scrub: true,
-              },
+      // 2. Monumental word entrance (00:00 -> 00:01) + Full 7-Card Stack Choreography (Desktop + Mobile)
+      if (servicesDisplayLines.length > 0) {
+        gsap.fromTo(
+          servicesDisplayLines,
+          { yPercent: 108 },
+          {
+            yPercent: 0,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: servicesStage,
+              start: 'top 85%',
+              end: 'top 8%',
+              scrub: 0.5,
             },
+          },
+        );
+      }
+
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        const totalCards = serviceCards.length;
+        const getGridLayout = () => {
+          const vw = servicesViewport.clientWidth;
+          const vh = Math.max(460, servicesViewport.clientHeight - 26);
+          const halfH = vh / 2;
+          const stackW = Math.min(vw * 0.335, 470);
+          const stackH = Math.min(vh * 0.88, 540);
+          const stackX = (vw - stackW) / 2;
+          const stackY = Math.max(8, (vh - stackH) * 0.45);
+          return { vw, vh, halfH, stackW, stackH, stackX, stackY };
+        };
+
+        const getNaturalSlot = (idx: number) => {
+          const { vw, halfH } = getGridLayout();
+          if (idx < 4) {
+            const w = vw / 4;
+            return { x: idx * w, y: 0, w, h: halfH };
+          }
+          const w = vw / 3;
+          return { x: (idx - 4) * w, y: halfH, w, h: halfH };
+        };
+
+        const getStackDelta = (idx: number, extraY = 0) => {
+          const { stackW, stackH, stackX, stackY } = getGridLayout();
+          const slot = getNaturalSlot(idx);
+          return {
+            x: stackX - slot.x,
+            y: stackY - slot.y + extraY,
+            width: stackW,
+            height: stackH,
+          };
+        };
+
+        // Start all 7 cards queued below viewport cleanly aligned to the center stack slot
+        serviceCards.forEach((card, idx) => {
+          const d = getStackDelta(idx);
+          gsap.set(card, {
+            x: d.x,
+            y: () => d.y + getGridLayout().vh + 160,
+            width: d.width,
+            height: d.height,
+            borderLeft: '1px solid rgba(0, 52, 61, 0.16)',
+            zIndex: idx + 1,
+          });
+        });
+
+        const getPinDistance = () => Math.max(2600, Math.round(window.innerHeight * 3.8));
+
+        const master = gsap.timeline({
+          scrollTrigger: {
+            trigger: servicesStage,
+            start: 'top top',
+            end: () => `+=${getPinDistance()}`,
+            pin: servicesStage,
+            pinSpacing: true,
+            scrub: 0.65,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 2,
+            onUpdate: (self) => {
+              const p = self.progress;
+              if (p < 0.6) {
+                const deckIdx = Math.min(totalCards - 1, Math.floor((p / 0.6) * totalCards));
+                serviceCards.forEach((c, i) => c.classList.toggle('is-active', i === deckIdx));
+              } else {
+                serviceCards.forEach((c) => c.classList.remove('is-active'));
+              }
+            },
+          },
+        });
+
+        servicesSt = master.scrollTrigger;
+
+        // Phase A (0.00 -> 0.56): All 7 cards rise one-by-one into center deck while prior cards tuck subtly above
+        const stackWindowEnd = 0.56;
+        const stepDur = stackWindowEnd / totalCards;
+
+        serviceCards.forEach((card, idx) => {
+          const startAt = idx * stepDur;
+          master.to(
+            card,
+            {
+              x: () => getStackDelta(idx, 0).x,
+              y: () => getStackDelta(idx, 0).y,
+              width: () => getStackDelta(idx).width,
+              height: () => getStackDelta(idx).height,
+              duration: stepDur * 0.92,
+              ease: 'power2.out',
+            },
+            startAt,
           );
-        }
-        if (index >= 2) {
-          const shell = card.querySelector<HTMLElement>('.service-card-shell');
-          if (shell) {
-            gsap.fromTo(
-              shell,
-              { scale: 0.96, opacity: 0.72 },
+
+          // Gently tuck already-landed cards slightly higher so their index strips peek like cards in the video
+          for (let prev = Math.max(0, idx - 2); prev < idx; prev++) {
+            const depthBehind = idx - prev;
+            master.to(
+              serviceCards[prev],
               {
-                scale: 1,
-                opacity: 1,
+                y: () => getStackDelta(prev, -depthBehind * 16).y,
+                backgroundColor: depthBehind === 1 ? '#f0ebdc' : '#ece6d5',
+                duration: stepDur * 0.8,
                 ease: 'power2.out',
-                scrollTrigger: {
-                  trigger: card,
-                  containerAnimation: horizontalTween,
-                  start: 'left 96%',
-                  end: 'left 68%',
-                  scrub: true,
-                },
               },
+              startAt + stepDur * 0.15,
             );
           }
+        });
+
+        // Phase B (0.58 -> 0.80): All 7 cards simultaneously unfold from center deck into 2-row 7-card architectural grid
+        serviceCards.forEach((card, idx) => {
+          master.to(
+            card,
+            {
+              x: 0,
+              y: 0,
+              width: () => getNaturalSlot(idx).w,
+              height: () => getNaturalSlot(idx).h,
+              backgroundColor: '#f5f1e5',
+              duration: 0.22,
+              ease: 'power3.inOut',
+            },
+            0.58,
+          );
+        });
+
+        if (servicesHeadline) {
+          master.to(
+            servicesHeadline,
+            { yPercent: -78, duration: 0.2, ease: 'power3.inOut' },
+            0.56,
+          );
         }
-      });
+
+        // Phase C (0.80 -> 1.00): Clean pause with all 7 spread capabilities visible before unpinning to Process
+        master.to({}, { duration: 0.2 }, 0.8);
+      } else {
+        // Mobile & Tablet (< 1024px): Pin stage & run identical stacked card rising deck (1..7) over headline
+        const totalCards = serviceCards.length;
+        serviceCards.forEach((card, idx) => {
+          gsap.set(card, {
+            xPercent: -50,
+            yPercent: 128,
+            zIndex: idx + 1,
+          });
+        });
+
+        const getMobilePinDistance = () => Math.max(1900, Math.round(window.innerHeight * 2.6));
+        const mobileMaster = gsap.timeline({
+          scrollTrigger: {
+            trigger: servicesStage,
+            start: 'top top',
+            end: () => `+=${getMobilePinDistance()}`,
+            pin: servicesStage,
+            pinSpacing: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: 2,
+            onUpdate: (self) => {
+              const p = self.progress;
+              const activeIdx = Math.min(totalCards - 1, Math.floor(Math.min(0.999, p / 0.86) * totalCards));
+              serviceCards.forEach((c, i) => c.classList.toggle('is-active', i === activeIdx));
+            },
+          },
+        });
+
+        servicesSt = mobileMaster.scrollTrigger;
+        const mobileStepDur = 0.84 / totalCards;
+        serviceCards.forEach((card, idx) => {
+          const startAt = idx * mobileStepDur;
+          mobileMaster.to(
+            card,
+            {
+              yPercent: 0,
+              duration: mobileStepDur * 0.9,
+              ease: 'power2.out',
+            },
+            startAt,
+          );
+          for (let prev = Math.max(0, idx - 2); prev < idx; prev++) {
+            const depthBehind = idx - prev;
+            mobileMaster.to(
+              serviceCards[prev],
+              {
+                yPercent: -depthBehind * 4,
+                backgroundColor: depthBehind === 1 ? '#f0ebdc' : '#ece6d5',
+                duration: mobileStepDur * 0.78,
+                ease: 'power2.out',
+              },
+              startAt + mobileStepDur * 0.15,
+            );
+          }
+        });
+
+        mobileMaster.to({}, { duration: 0.16 }, 0.84);
+      }
 
       const handleFocusCard = (event: FocusEvent) => {
         const card = (event.target as Element | null)?.closest<HTMLElement>('[data-service-card]');
-        if (!card || !horizontalTween.scrollTrigger || !lenis) return;
-        const idx = serviceCards.indexOf(card);
-        if (idx < 0 || serviceCards.length <= 1) return;
-        const st = horizontalTween.scrollTrigger;
-        const ratio = idx / (serviceCards.length - 1);
-        const targetScroll = st.start + (st.end - st.start) * ratio;
+        if (!card || !servicesSt || !lenis) return;
+        const targetScroll = servicesSt.start + (servicesSt.end - servicesSt.start) * 0.86;
         lenis.scrollTo(targetScroll, { duration: 0.65 });
       };
       servicesTrack.addEventListener('focusin', handleFocusCard, {
@@ -261,7 +436,6 @@ export function initMotion(root: HTMLElement = document.body): () => void {
 
     return () => {
       servicesLocal.abort();
-      clearServicesSkew?.();
       textSplits.forEach((split) => {
         split.kill();
         split.revert();
@@ -272,7 +446,7 @@ export function initMotion(root: HTMLElement = document.body): () => void {
     };
   }, root);
 
-  media.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+  media.add('(prefers-reduced-motion: no-preference)', () => {
     const addedProgress: HTMLElement[] = [];
     let heroProgress = 0;
     const hero = root.querySelector<HTMLElement>('#home');

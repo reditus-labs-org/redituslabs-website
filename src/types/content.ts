@@ -3,6 +3,14 @@ export interface NavItem {
   label: string;
 }
 
+export type SocialPlatform = 'instagram' | 'linkedin' | 'x';
+
+export interface SocialLink {
+  platform: SocialPlatform;
+  label: string;
+  href: string;
+}
+
 export type CapabilitySlug =
   | 'intelligent-systems'
   | 'digital-products'
@@ -35,6 +43,8 @@ export interface CapabilityProof {
 
 export interface BlogArticle {
   slug: string;
+  fileNumber?: string;
+  tabLabel?: string;
   category: 'Intelligent Systems' | 'Product & SaaS' | 'Engineering' | 'Design Systems';
   date: string;
   readTime: string;
@@ -94,3 +104,22 @@ export interface InquiryResponse {
 }
 
 export type FormSubmissionState = 'idle' | 'pending' | 'success' | 'error';
+
+export interface CaseStudy {
+  number: number;
+  slug: string;
+  tag: string;
+  title: string;
+  client: string;
+  year: string;
+  timeline: string;
+  challengeBrief: string;
+  systemBrief: string;
+  outcomeBrief: string;
+  summary: string;
+  challengeDetail: string[];
+  architectureDetail: string[];
+  deliverables: string[];
+  metrics: Array<{ value: string; label: string }>;
+  stack: string[];
+}

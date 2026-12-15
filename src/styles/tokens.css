@@ -18,5 +18,40 @@
   --line: #b2b4a747;
   --body: #586b74;
   --gutter: clamp(24px, 5vw, 96px);
+  --background: var(--paper);
+  --foreground: #08151d;
+  --card: #faf7ee;
+  --card-foreground: #08151d;
+  --primary: var(--dark-teal);
+  --primary-foreground: var(--paper);
+  --muted: #ece6d5;
+  --muted-foreground: var(--body);
+  --accent: var(--orange);
+  --border: var(--line);
+  --color-dark: var(--dark-teal);
+  --color-neutral-100: var(--paper);
+  --color-neutral-200: #ece6d5;
+  --color-neutral-300: #a2bbc4;
+  --color-neutral-800: #08151d;
+  --size-container: 1400px;
+  --container-padding: 2em;
+  --section-padding: 4em;
+  --gap: 1.5em;
+  --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
   scroll-padding-top: 28px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --font-display: Manrope, Arial, sans-serif;
+  --font-serif: Manrope, Arial, sans-serif;
 }
