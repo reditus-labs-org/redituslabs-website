@@ -1,44 +1,57 @@
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  --c-ink: #090a0b;
-  --c-ink-surface: #101214;
-  --c-ink-border: rgba(255, 255, 255, 0.09);
-  
-  --c-graphite: #181a1c;
-  --c-graphite-card: #202326;
-  --c-graphite-border: rgba(255, 255, 255, 0.12);
+  font-family: Manrope, Arial, sans-serif;
+  color: #08151d;
+  background: var(--paper);
+  font-synthesis: none;
+  --paper: #f5f1e5;
+  --teal: #005466;
+  --dark-teal: #00343d;
+  --orange: #ff581b;
+  --line: #b2b4a747;
+  --body: #586b74;
+  --gutter: clamp(24px, 5vw, 96px);
+  --background: var(--paper);
+  --foreground: #08151d;
+  --card: #faf7ee;
+  --card-foreground: #08151d;
+  --primary: var(--dark-teal);
+  --primary-foreground: var(--paper);
+  --muted: #ece6d5;
+  --muted-foreground: var(--body);
+  --accent: var(--orange);
+  --border: var(--line);
+  --color-dark: var(--dark-teal);
+  --color-neutral-100: var(--paper);
+  --color-neutral-200: #ece6d5;
+  --color-neutral-300: #a2bbc4;
+  --color-neutral-800: #08151d;
+  --size-container: 1400px;
+  --container-padding: 2em;
+  --section-padding: 4em;
+  --gap: 1.5em;
+  --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
+  scroll-padding-top: 28px;
+}
 
-  --c-bone: #f4f2eb;
-  --c-bone-warm: #f7f5f0;
-  --c-bone-surface: #ebe8df;
-  --c-bone-border: rgba(18, 20, 22, 0.12);
-  --c-bone-subtle: rgba(18, 20, 22, 0.05);
-
-  --c-petrol: #12242a;
-  --c-petrol-light: #1b3842;
-  
-  --c-seafoam: #38bfa0;
-  --c-brass: #c9965d;
-
-  --fw-light: 300;
-  --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-bold: 700;
-  --fw-black: 900;
-
-  --wght-light: 80;
-  --wght-regular: 110;
-  --wght-medium: 140;
-  --wght-bold: 185;
-  --wght-black: 600;
-
-  --font-display: 'Albra Display', 'Albra', Georgia, serif;
-  --font-serif: 'Albra Display', 'Albra', Georgia, serif;
-  --font-sans: 'Albra Display', 'Albra', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Space Grotesk', monospace;
-
-  --container-max: 1440px;
-  --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section-spacing-y: clamp(5rem, 9vw, 9rem);
-
-  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --font-display: Manrope, Arial, sans-serif;
+  --font-serif: Manrope, Arial, sans-serif;
 }

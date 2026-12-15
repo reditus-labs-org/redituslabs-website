@@ -1,0 +1,266 @@
+import type { BlogArticle } from '../types/content';
+
+export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: 'debugging-grounded-retrieval-pipelines',
+    fileNumber: '01',
+    tabLabel: 'retrieval debug',
+    category: 'Intelligent Systems',
+    date: 'December 2026',
+    readTime: '6 min read',
+    title: 'Designing Retrieval Pipelines That Engineers Can Actually Debug',
+    excerpt:
+      'Why production AI features fail silently without intermediate trace inspection, deterministic chunking, and strict citation checks.',
+    author: 'Reditus Engineering',
+    role: 'Systems Architecture',
+    takeaways: [
+      'Log retrieved chunk IDs, scores, and rerank deltas alongside every generated response.',
+      'Separate extraction prompts from answer synthesis so schema errors fail fast.',
+      'Pair semantic embeddings with exact lexical matching for part codes, IDs, and acronyms.',
+    ],
+    body: [
+      'Most AI prototypes fail not because the base model lacks reasoning ability, but because teams treat the retrieval layer as an opaque black box. When an assistant gives a subtly outdated answer, engineers need to inspect which documents entered the context window in seconds.',
+      'Across our client deployments at Reditus Labs, we structure every intelligent workflow as three testable stages: deterministic document normalization, hybrid vector plus BM25 retrieval, and citation-verified synthesis.',
+      'By capturing intermediate retrieval scores and enforcing schema checks before displaying output, teams gain real observability. Product leads can trace every claim back to its source paragraph, and engineers can add regression tests whenever an edge case appears.',
+    ],
+  },
+  {
+    slug: 'eval-harnesses-for-agentic-workflows',
+    fileNumber: '02',
+    tabLabel: 'agent evals',
+    category: 'Intelligent Systems',
+    date: 'December 2026',
+    readTime: '5 min read',
+    title: 'Building Offline Eval Harnesses Before Shipping Agent Workflows',
+    excerpt:
+      'Turning regression fixtures and structured rubrics into fast CI gates before prompts reach customer workspaces.',
+    author: 'Reditus AI Lab',
+    role: 'Applied ML Systems',
+    takeaways: [
+      'Version evaluation datasets alongside prompt templates inside the repository.',
+      'Score tool call argument validity independently from prose fluency.',
+      'Track latency percentiles and token budgets on every model swap.',
+    ],
+    body: [
+      'Shipping multi-step model workflows without repeatable evaluation suites turns every prompt refinement into guesswork. Even a benign wording tweak can silently regress edge-case tool extraction.',
+      'We construct compact, domain-representative golden suites on week one so product engineers can diff output accuracy across commits with zero guesswork.',
+    ],
+  },
+  {
+    slug: 'hybrid-vector-lexical-indexing',
+    fileNumber: '03',
+    tabLabel: 'hybrid search',
+    category: 'Intelligent Systems',
+    date: 'November 2026',
+    readTime: '6 min read',
+    title: 'Pairing Dense Vectors With Exact Lexical Indexes in Technical Docs',
+    excerpt:
+      'Why pure semantic similarity misses error codes, SKUs, and API flags—and how reciprocal rank fusion fixes it.',
+    author: 'Reditus Engineering',
+    role: 'Search & Retrieval',
+    takeaways: [
+      'Boost exact token matches on error codes and identifiers above dense neighbors.',
+      'Normalize heading hierarchies cleanly into every stored chunk metadata payload.',
+      'Measure recall@5 per document type before tuning generative prompts.',
+    ],
+    body: [
+      'Dense embeddings excel at paraphrased intent, yet routinely fumble literal strings such as ECONNRESET or invoice reference numbers. Combining lightweight BM25 scoring with vector similarity eliminates blind spots without heavy search clusters.',
+    ],
+  },
+  {
+    slug: 'tenancy-boundaries-from-day-one',
+    fileNumber: '04',
+    tabLabel: 'day-one tenancy',
+    category: 'Product & SaaS',
+    date: 'November 2026',
+    readTime: '5 min read',
+    title: 'Why Every SaaS Prototype Needs Tenancy Boundaries From Day One',
+    excerpt:
+      'Retrofitting workspace isolation, audit trails, and role permissions after your first ten customers is ten times harder than modeling them early.',
+    author: 'Reditus Product Lab',
+    role: 'SaaS & Product Engineering',
+    takeaways: [
+      'Scope every database query and background job explicitly to a verified workspace ID.',
+      'Design RBAC around clear domain capabilities rather than ad-hoc boolean flags.',
+      'Keep billing state, feature entitlements, and seat counts decoupled from auth tokens.',
+    ],
+    body: [
+      'Founders often hear that early prototypes should cut architectural corners to ship fast. While skipping premature microservices makes total sense, skipping workspace isolation creates risk that compounds with every new table and API route.',
+      'Modeling tenant IDs, audit timestamps, and capability-based permissions cleanly in week one takes less than half a day—and prevents painful migrations when your first enterprise pilot asks for team roles or SSO.',
+      'When we build SaaS platforms from zero to one, our focus is keeping the architecture lightweight enough to iterate daily while keeping customer data boundaries rock-solid.',
+    ],
+  },
+  {
+    slug: 'billing-entitlements-state-machines',
+    fileNumber: '05',
+    tabLabel: 'plan states',
+    category: 'Product & SaaS',
+    date: 'October 2026',
+    readTime: '5 min read',
+    title: 'Modeling Subscription Upgrades Without Fragile Feature Flags',
+    excerpt:
+      'Keeping seat quotas, grace periods, and webhook retries cleanly synchronized via typed state machines.',
+    author: 'Reditus Product Lab',
+    role: 'Billing & Core API',
+    takeaways: [
+      'Derive UI capabilities from server-verified entitlement snapshots rather than plan names.',
+      'Make Stripe webhook handlers strictly idempotent using event IDs.',
+      'Provide explicit read-only grace windows before hard feature lockouts.',
+    ],
+    body: [
+      'Hardcoding checks against tier names spreads conditional sprawl across dozens of UI screens. Treating capabilities as composable server entitlements keeps pricing experiments fast and auditable.',
+    ],
+  },
+  {
+    slug: 'idempotent-queue-consumers',
+    fileNumber: '06',
+    tabLabel: 'queue jobs',
+    category: 'Product & SaaS',
+    date: 'October 2026',
+    readTime: '4 min read',
+    title: 'Designing Idempotent Background Jobs for SaaS Exports',
+    excerpt:
+      'Handling duplicate deliveries, partial failures, and progress streams cleanly across async workers.',
+    author: 'Reditus Systems',
+    role: 'Distributed Infrastructure',
+    takeaways: [
+      'Key every async mutation with a deterministic caller-supplied idempotency token.',
+      'Store progress checkpoints in SQL so retries resume rather than restart.',
+      'Separate heavy report generation from user-facing request threads.',
+    ],
+    body: [
+      'At-least-once queue delivery means every handler will eventually run twice for the same payload. Designing idempotency into job keys keeps exports and notifications rock solid.',
+    ],
+  },
+  {
+    slug: 'accessible-scroll-choreography',
+    fileNumber: '07',
+    tabLabel: 'scroll budgets',
+    category: 'Engineering',
+    date: 'November 2026',
+    readTime: '7 min read',
+    title: 'Keeping Scroll Choreography Accessible and Frame-Budget Clean',
+    excerpt:
+      'How to pair GSAP timelines, Lenis smooth scrolling, and WebGL depth without sacrificing keyboard navigation or reduced-motion users.',
+    author: 'Reditus Frontend',
+    role: 'Creative Engineering',
+    takeaways: [
+      'Always wrap scroll animations in matchMedia(prefers-reduced-motion: no-preference).',
+      'Animate compositor-friendly transform and clip-path properties instead of layout geometry.',
+      'Preserve semantic HTML landmarks and explicit focus restoration on anchor navigation.',
+    ],
+    body: [
+      'Expressive web motion should guide attention and clarify hierarchy—never hijack scrolling, break screen readers, or drop frames on modest laptops.',
+      'Our approach pairs real semantic HTML structure with progressive enhancement: when reduced motion is active or WebGL is unavailable, every piece of copy, navigation, and form control remains immediately legible and functional.',
+      'By isolating heavy Three.js shaders behind IntersectionObserver and scoping ScrollTrigger timelines to desktop breakpoints, small screens stay snappy while desktop visitors get crisp parallax depth.',
+    ],
+  },
+  {
+    slug: 'resilient-automation-without-fragile-scripts',
+    fileNumber: '08',
+    tabLabel: 'back-office ops',
+    category: 'Engineering',
+    date: 'October 2026',
+    readTime: '5 min read',
+    title: 'Automating Back-Office Operations Without Fragile Glue Scripts',
+    excerpt:
+      'Practical patterns for idempotent webhooks, lock-safe spreadsheet sync, and zero-infrastructure internal bridges.',
+    author: 'Reditus Systems',
+    role: 'Automation & Integrations',
+    takeaways: [
+      'Guard shared write targets with explicit execution locks and input sanitization.',
+      'Always decouple public form endpoints from private storage links and credentials.',
+      'Pair silent automated logging with immediate actionable notifications.',
+    ],
+    body: [
+      'Internal operations often run on brittle manual copy-pasting or sprawling no-code chains that break silently whenever an API field changes.',
+      'We design lightweight, defensive integrations—complete with input validation, formula-injection sanitization, lock-safe writes, and instant team alerts—so teams get dependable automation without heavy infrastructure overhead.',
+    ],
+  },
+  {
+    slug: 'streaming-sse-over-polling',
+    fileNumber: '09',
+    tabLabel: 'streaming sse',
+    category: 'Engineering',
+    date: 'September 2026',
+    readTime: '4 min read',
+    title: 'Choosing Server-Sent Events Over Heavy Socket Brokers',
+    excerpt:
+      'Why standard HTTP streams outperform complex WebSocket meshes for one-way AI output and telemetry.',
+    author: 'Reditus Frontend',
+    role: 'Realtime Systems',
+    takeaways: [
+      'Leverage native EventSource reconnection semantics for unidirectional updates.',
+      'Keep heartbeat frames small to prevent intermediate proxy idle timeouts.',
+      'Pair AbortController cleanup with React component unmounts cleanly.',
+    ],
+    body: [
+      'Most modern status feeds and token streams flow in one direction only. Standard Server-Sent Events reuse existing HTTP/2 auth, proxies, and load balancers with minimal operational friction.',
+    ],
+  },
+  {
+    slug: 'zero-downtime-schema-migrations',
+    fileNumber: '10',
+    tabLabel: 'safe schemas',
+    category: 'Engineering',
+    date: 'September 2026',
+    readTime: '6 min read',
+    title: 'Expand-and-Contract Migrations for Zero-Downtime Releases',
+    excerpt:
+      'Sequencing database column changes across rolling app deploys without table locks or failed requests.',
+    author: 'Reditus Engineering',
+    role: 'Database Architecture',
+    takeaways: [
+      'Introduce nullable columns first and backfill in small bounded batches.',
+      'Deploy dual-write readers before dropping legacy column names.',
+      'Never hold an ACCESS EXCLUSIVE lock behind unindexed backfills.',
+    ],
+    body: [
+      'Rolling container deployments temporarily run old and new application code side by side. Expand-and-contract steps ensure neither version crashes mid-release.',
+    ],
+  },
+  {
+    slug: 'clarity-over-ornamental-chrome',
+    fileNumber: '11',
+    tabLabel: 'editorial ui',
+    category: 'Design Systems',
+    date: 'October 2026',
+    readTime: '4 min read',
+    title: 'Editorial Interfaces: Why Clarity Beats Ornamental Chrome',
+    excerpt:
+      'Drawing from technical drafting manuals and print folios to build software interfaces that stay calm under complex workflows.',
+    author: 'Reditus Design',
+    role: 'Interface & Experience Design',
+    takeaways: [
+      'Use typographic hierarchy and crisp hairline rules before reaching for heavy cards.',
+      'Reserve high-chroma accent color strictly for focal status cues and primary actions.',
+      'Verify readability across extreme zoom levels from 320px mobile up to ultrawide displays.',
+    ],
+    body: [
+      'Modern SaaS interfaces often drown users in nested cards, drop shadows, and competing badges. When everything is boxed and highlighted, nothing actually stands out.',
+      'By borrowing spacing discipline from editorial print—generous margins, disciplined type scales, quiet monospace metadata, and deliberate bursts of Terminal orange—complex workflows become effortlessly scannable.',
+      'Clarity isn’t minimalism for its own sake; it is removing friction between the user’s question and the system’s answer.',
+    ],
+  },
+  {
+    slug: 'design-token-architecture-tailwind-v4',
+    fileNumber: '12',
+    tabLabel: 'design tokens',
+    category: 'Design Systems',
+    date: 'September 2026',
+    readTime: '5 min read',
+    title: 'Mapping Semantic Tokens Across CSS Layers Without Specificity Drift',
+    excerpt:
+      'Structuring color variables and typographic scales across native stylesheets and utility layers.',
+    author: 'Reditus Design',
+    role: 'Design Systems',
+    takeaways: [
+      'Isolate element resets cleanly inside @layer base so utilities stay predictable.',
+      'Declare semantic foreground/surface tokens at theme scope boundaries.',
+      'Test high-contrast and reduced-motion variants across every release build.',
+    ],
+    body: [
+      'As codebases mix bespoke editorial CSS and component primitives, unlayered resets silently break utility spacing. Explicit cascade layers and semantic tokens keep components portable across themes.',
+    ],
+  },
+];

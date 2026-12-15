@@ -1,29 +1,49 @@
-import React from 'react';
-import { Hero } from '../components/Hero/Hero';
-import { TrustedBar } from '../components/TrustedBar/TrustedBar';
-import { Capabilities } from '../components/Capabilities/Capabilities';
-import { TechAgnostic } from '../components/TechAgnostic/TechAgnostic';
-import { RealImpact } from '../components/RealImpact/RealImpact';
-import { QuoteBanner } from '../components/QuoteBanner/QuoteBanner';
-import { PreFooterCTA } from '../components/PreFooterCTA/PreFooterCTA';
-import { HomeFooter } from '../components/Footer/HomeFooter';
+import { useEffect, useRef } from 'react';
+import { ContactSection } from '../components/sections/ContactSection';
+import { HeroSection } from '../components/sections/HeroSection';
+import { ProcessSection } from '../components/sections/ProcessSection';
+import { ServicesSection } from '../components/sections/ServicesSection';
+import { initMotion } from '../lib/motion';
 
 interface HomePageProps {
-  onNavigate?: (page: string) => void;
-  onOpenConversation?: () => void;
+  targetSection?: string;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenConversation }) => {
+export function HomePage({ targetSection }: HomePageProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    return initMotion(root);
+  }, []);
+
+  useEffect(() => {
+    if (!targetSection) return;
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => {
+        const target = document.getElementById(targetSection);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+      });
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+    };
+  }, [targetSection]);
+
   return (
-    <div className="page-view home-page-view">
-      <Hero onOpenConversation={onOpenConversation} onNavigate={onNavigate} />
-      <TrustedBar />
-      <Capabilities />
-      <TechAgnostic />
-      <RealImpact />
-      <QuoteBanner />
-      <PreFooterCTA onStartConversation={onOpenConversation} />
-      <HomeFooter onNavigate={onNavigate} />
+    <div ref={rootRef}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <main id="main">
+        <HeroSection />
+        <ServicesSection />
+        <ProcessSection />
+        <ContactSection />
+      </main>
     </div>
   );
-};
+}
