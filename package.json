@@ -7,8 +7,8 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node qa-static.mjs && node qa-browser.mjs",
-    "inspect": "node preview-browser.mjs"
+    "test": "node scripts/qa-static.mjs && node scripts/qa-browser.mjs",
+    "inspect": "node scripts/preview-browser.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",

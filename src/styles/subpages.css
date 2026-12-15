@@ -403,3 +403,85 @@
   font-size: 16px;
   margin-top: 6px;
 }
+
+/* Legal Pages (Privacy & Terms) */
+.legal-stack {
+  display: grid;
+  gap: 20px;
+  margin-top: 40px;
+  max-width: 920px;
+}
+
+.legal-card {
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--card);
+}
+
+.legal-card .mono {
+  font-size: 11px;
+  color: var(--teal);
+}
+
+.legal-card h2 {
+  font-size: clamp(22px, 2.3vw, 28px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin-top: 8px;
+}
+
+.legal-card p {
+  margin-top: 12px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+.legal-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--body);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.legal-table-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  text-align: left;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+}
+
+.legal-table th {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dark-teal);
+  border-bottom: 1px solid var(--dark-teal);
+}
+
+.legal-link {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-link:hover {
+  color: var(--dark-teal);
+}

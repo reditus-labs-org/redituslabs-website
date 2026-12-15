@@ -24,7 +24,7 @@ npm run dev
 | `npm run dev` | Start Vite dev server at `127.0.0.1:5173` |
 | `npm run build` | Run `tsc --noEmit`, Vite production build, and static prerendering (`scripts/prerender.mjs`) |
 | `npm run preview` | Preview the `dist/` production build locally |
-| `npm test` | Run static SSR assertions (`qa-static.mjs`) and Playwright Chromium checks (`qa-browser.mjs`) |
+| `npm test` | Run static SSR assertions (`scripts/qa-static.mjs`) and Playwright Chromium checks (`scripts/qa-browser.mjs`) |
 | `npm run inspect` | Open an isolated Chromium preview window at `reditus.test` |
 
 ---
@@ -33,13 +33,17 @@ npm run dev
 
 ```text
 ├── apps-script/          # Google Apps Script handler (Code.gs) for inquiry & call-request emails/sheets
+├── docs/                 # Engineering audit report and legal policy source documents
 ├── netlify.toml          # Netlify build, security headers (CSP, X-Frame-Options), and cache rules
 ├── public/
 │   ├── assets/           # Optimized WebP artwork, brand SVG/OG cover, and self-hosted woff2 fonts
 │   ├── robots.txt        # Crawler directives pointing to sitemap.xml
 │   └── sitemap.xml       # Base sitemap (expanded during build by scripts/prerender.mjs)
 ├── scripts/
-│   └── prerender.mjs     # Generates static HTML for all 33 routes, 404.html, and dist/sitemap.xml
+│   ├── prerender.mjs     # Generates static HTML for all 33 routes, 404.html, and dist/sitemap.xml
+│   ├── preview-browser.mjs # Isolated Chromium preview at reditus.test
+│   ├── qa-static.mjs     # SSR markup, asset existence, and prerendered output checks
+│   └── qa-browser.mjs    # Playwright checks across 320px–1440px, motion, menu, forms, and routes
 ├── src/
 │   ├── components/       # Common primitives, layout chrome, home sections, contact modals, kinetic nav
 │   ├── data/             # Typed content modules (landing, about, proof, case studies, blog, SaaS)
@@ -48,8 +52,6 @@ npm run dev
 │   ├── services/         # Contact form submission client (VITE_CONTACT_ENDPOINT)
 │   ├── styles/           # Modular CSS tokens, base, layout, sections, subpages, and responsive rules
 │   └── types/            # Shared TypeScript interfaces
-├── qa-static.mjs         # SSR markup, asset existence, and prerendered output checks
-└── qa-browser.mjs        # Playwright checks across 320px–1440px, motion, menu, forms, and routes
 ```
 
 ---

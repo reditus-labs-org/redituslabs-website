@@ -108,8 +108,8 @@ assert(caseStudiesHtml.includes('/assets/case-studies/cs-mountain-summit.webp') 
 assert(caseStudyDetailHtml.includes('Unified Editorial Design System') || caseStudyDetailHtml.includes('Offline-First Inspection Companion'), 'Case Study detail page renders full article');
 assert(!caseStudyDetailHtml.includes('/assets/contact/'), 'Case Study detail uses separate asset directory');
 assert(saasProjectsHtml.includes('Meridian Ops'), 'SaaS projects page renders');
-assert(privacyHtml.includes('Privacy') && privacyHtml.includes('Information we collect'), 'Privacy page renders');
-assert(termsHtml.includes('Terms') && termsHtml.includes('Acceptance of terms'), 'Terms page renders');
+assert(privacyHtml.includes('Privacy') && privacyHtml.includes('1. Who we are'), 'Privacy page renders');
+assert(termsHtml.includes('Terms') && termsHtml.includes('2. Using the site means accepting these terms'), 'Terms page renders');
 assert(notFoundHtml.includes('Page not') && notFoundHtml.includes('Return Home'), '404 page renders');
 
 const allHtml = [page, aboutPageHtml, aboutProofHtml, blogListHtml, blogDetailHtml, caseStudiesHtml, caseStudyDetailHtml, saasProjectsHtml, privacyHtml, termsHtml, notFoundHtml].join('\n');
