@@ -8,7 +8,7 @@ export function HeroSection() {
       <div className="hero-art" data-hero-art="" aria-hidden="true">
         <div className="hero-sun" />
         <img
-          src="./assets/hero/mountain-back.png"
+          src="./assets/shared/mountain-back.png"
           alt=""
           className="mountain-layer mountain-back"
         />
@@ -18,7 +18,7 @@ export function HeroSection() {
           className="mountain-layer mountain-summit"
         />
         <img
-          src="./assets/hero/mountain-front.png"
+          src="./assets/shared/mountain-front.png"
           alt=""
           className="mountain-layer mountain-front"
         />

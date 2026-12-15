@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowIcon } from '../common/ArrowIcon';
-import { SectionMarker } from '../common/SectionMarker';
 import { BookCallModal } from '../contact/BookCallModal';
 import { SendInquiryModal } from '../contact/SendInquiryModal';
 import { Footer } from '../layout/Footer';
@@ -55,7 +54,7 @@ export function ContactSection() {
       <div className="contact-bg" aria-hidden="true">
         <div className="contact-sun" />
         <img
-          src="./assets/hero/mountain-back.png"
+          src="./assets/shared/mountain-back.png"
           alt=""
           className="contact-mountain contact-mountain--back"
         />
@@ -65,7 +64,7 @@ export function ContactSection() {
           className="contact-mountain contact-mountain--summit"
         />
         <img
-          src="./assets/hero/mountain-front.png"
+          src="./assets/shared/mountain-front.png"
           alt=""
           className="contact-mountain contact-mountain--front"
         />

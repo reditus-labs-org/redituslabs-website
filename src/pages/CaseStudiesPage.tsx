@@ -5,15 +5,15 @@ import { CASE_STUDIES } from '../data/caseStudiesData';
 import { initCaseStudiesMotion } from '../lib/caseStudiesMotion';
 
 const MOUNTAIN_BACK_PLATES = [
-  './assets/case-studies/cs-mountain-back.png',
+  './assets/shared/mountain-back.png',
   './assets/case-studies/cs-mountain-summit.png',
-  './assets/case-studies/cs-mountain-back.png',
+  './assets/shared/mountain-back.png',
 ];
 
 const MOUNTAIN_FRONT_PLATES = [
-  './assets/case-studies/cs-mountain-front.png',
-  './assets/case-studies/cs-mountain-back.png',
-  './assets/case-studies/cs-mountain-front.png',
+  './assets/shared/mountain-front.png',
+  './assets/shared/mountain-back.png',
+  './assets/shared/mountain-front.png',
 ];
 
 export function CaseStudiesPage() {

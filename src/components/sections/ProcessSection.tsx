@@ -1,7 +1,6 @@
 import { PROCESS_STEPS } from '../../data/landingData';
 import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
-import { SectionMarker } from '../common/SectionMarker';
 
 export function ProcessSection() {
   return (
