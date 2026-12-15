@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 
-const SCREENSHOT_DIR = 'screenshots';
+const SCREENSHOT_DIR = path.join('test-results', 'screenshots');
 await fs.mkdir(SCREENSHOT_DIR, { recursive: true });
 
 const MIME_TYPES = {
@@ -140,6 +140,6 @@ const result = {
   formValidation: true,
   subpages: true,
 };
-await fs.writeFile('validation-results.json', JSON.stringify(result, null, 2));
+await fs.writeFile(path.join('test-results', 'validation-results.json'), JSON.stringify(result, null, 2));
 console.log(JSON.stringify({ ...result, mountainMotion: true }));
 await browser.close();
