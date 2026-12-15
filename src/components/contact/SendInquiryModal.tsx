@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CONTACT_EMAIL } from '../../data/landingData';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { submitInquiry } from '../../services/contactService';
 import type { FormSubmissionState } from '../../types/content';
 import { ArrowIcon } from '../common/ArrowIcon';
@@ -16,6 +17,7 @@ interface SendInquiryModalProps {
 }
 
 export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -32,16 +34,16 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
     };
   }, []);
 
+  useFocusTrap(isOpen, modalRef, nameRef);
+
   useEffect(() => {
     if (!isOpen) return;
     setStatus({ state: 'idle', text: '' });
-    const frame = window.requestAnimationFrame(() => nameRef.current?.focus());
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isSubmitting) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.cancelAnimationFrame(frame);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, isSubmitting, onClose]);
@@ -97,6 +99,7 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
       }}
     >
       <div
+        ref={modalRef}
         className="contact-modal"
         role="dialog"
         aria-modal="true"

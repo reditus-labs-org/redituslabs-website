@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CONTACT_EMAIL } from '../../data/landingData';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { submitInquiry } from '../../services/contactService';
 import { ArrowIcon } from '../common/ArrowIcon';
 
@@ -47,7 +48,10 @@ function formatReadableDate(date: Date): string {
 
 export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalProps) {
   const mountedRef = useRef(true);
+  const modalRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+
+  useFocusTrap(isOpen, modalRef);
 
   const [today] = useState(() => startOfDay(new Date()));
   const [viewMonth, setViewMonth] = useState(
@@ -213,6 +217,7 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
       }}
     >
       <div
+        ref={modalRef}
         className="contact-modal booking-modal"
         role="dialog"
         aria-modal="true"

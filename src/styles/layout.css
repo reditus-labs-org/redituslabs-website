@@ -136,6 +136,26 @@
   height: 100%;
 }
 
+.menu-toggle-svg {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-toggle-svg.is-open {
+  transform: rotate(-45deg);
+}
+
+.menu-toggle-path {
+  stroke-dasharray: 12 63;
+  transition-property: stroke-dasharray, stroke-dashoffset;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-toggle-svg.is-open .menu-toggle-path {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42px;
+}
+
 .header-cta {
   font-size: 14px;
   padding: 13px 21px;

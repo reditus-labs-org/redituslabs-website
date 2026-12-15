@@ -17,7 +17,7 @@ export const SAAS_PROJECTS: SaasProject[] = [
       { value: '180+', label: 'Enterprise teams onboarded' },
       { value: '99.97%', label: 'Sustained uptime' },
     ],
-    imageSrc: './assets/services/service-saas.png',
+    imageSrc: './assets/services/service-saas.webp',
   },
   {
     id: 'verve-ledger',
@@ -35,7 +35,7 @@ export const SAAS_PROJECTS: SaasProject[] = [
       { value: '99.95%', label: 'Webhook delivery reliability' },
       { value: '82%', label: 'Less manual close effort' },
     ],
-    imageSrc: './assets/services/service-software.png',
+    imageSrc: './assets/services/service-software.webp',
   },
   {
     id: 'kestrel-studio',
@@ -53,7 +53,7 @@ export const SAAS_PROJECTS: SaasProject[] = [
       { value: '99.4%', label: 'Cited requirement traceability' },
       { value: '< 45ms', label: 'P95 interaction response' },
     ],
-    imageSrc: './assets/services/service-ai.png',
+    imageSrc: './assets/services/service-ai.webp',
   },
   {
     id: 'beacon-flow',
@@ -71,6 +71,6 @@ export const SAAS_PROJECTS: SaasProject[] = [
       { value: '60%', label: 'Lower onboarding drop-off' },
       { value: '9 days', label: 'Median customer go-live' },
     ],
-    imageSrc: './assets/services/service-automation.png',
+    imageSrc: './assets/services/service-automation.webp',
   },
 ];

@@ -6,6 +6,7 @@ import { Home } from "lucide-react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 import { MenuToggleIcon } from "@/components/ui/menu-toggle-icon";
+import { useFocusTrap } from "@/lib/useFocusTrap";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(CustomEase);
@@ -60,6 +61,8 @@ export function Component({
   hideOnScroll = false,
 }: SterlingGateKineticNavigationProps) {
   const menuRootRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement>(null);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const hasMountedRef = useRef(false);
 
@@ -242,6 +245,8 @@ export function Component({
     return () => ctx.revert();
   }, [isMenuOpen, portalTarget]);
 
+  useFocusTrap(isMenuOpen, drawerRef, drawerCloseRef, toggleButtonRef);
+
   // Escape key closes drawer and restores focus cleanly to the header Menu button.
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -281,7 +286,7 @@ export function Component({
 
       <div data-nav={isMenuOpen ? "open" : "closed"} className="nav-overlay-wrapper">
         <div className="overlay" onClick={closeMenu} />
-        <div className="menu-content">
+        <div ref={drawerRef} className="menu-content">
           <div className="menu-bg" aria-hidden="true">
             <div className="backdrop-layer first" />
             <div className="backdrop-layer second" />
@@ -349,6 +354,7 @@ export function Component({
             <div className="menu-drawer-topbar">
               <span className="menu-drawer-kicker mono">Navigation</span>
               <button
+                ref={drawerCloseRef}
                 type="button"
                 className="floating-menu-btn floating-menu-btn--drawer is-visible"
                 onClick={closeMenu}

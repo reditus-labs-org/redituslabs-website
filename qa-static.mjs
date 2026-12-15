@@ -95,7 +95,7 @@ assert(aboutProofHtml.includes('Proof behind'), 'About proof renders');
 assert(blogListHtml.includes('reditus labs files'), 'Blog filing cabinet renders');
 assert(blogDetailHtml.includes('Key Engineering Takeaways'), 'Blog article reader renders');
 assert(caseStudiesHtml.includes('Case Studies') && caseStudiesHtml.includes('data-case-number="10"'), 'Case Studies renders 1..10 horizontal showcase');
-assert(caseStudiesHtml.includes('./assets/case-studies/cs-mountain-summit.png') && !caseStudiesHtml.includes('./assets/hero/'), 'Case Studies uses separate man-free mountain assets');
+assert(caseStudiesHtml.includes('./assets/case-studies/cs-mountain-summit.webp') && !caseStudiesHtml.includes('./assets/hero/'), 'Case Studies uses separate man-free mountain assets');
 assert(caseStudyDetailHtml.includes('Unified Editorial Design System') || caseStudyDetailHtml.includes('Offline-First Inspection Companion'), 'Case Study detail page renders full article');
 assert(!caseStudyDetailHtml.includes('./assets/contact/'), 'Case Study detail uses separate asset directory');
 assert(saasProjectsHtml.includes('Meridian Ops'), 'SaaS projects page renders');

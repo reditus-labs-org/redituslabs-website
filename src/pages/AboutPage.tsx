@@ -40,6 +40,10 @@ export function AboutPage() {
           <img
             src={ABOUT_HERO_IMAGE.src}
             alt={ABOUT_HERO_IMAGE.alt}
+            width={1024}
+            height={576}
+            decoding="async"
+            fetchPriority="high"
             className="about-hero-visual-img"
             data-about-hero-img=""
           />
@@ -100,6 +104,10 @@ export function AboutPage() {
                 <img
                   src={ABOUT_EDITORIAL_CONTENT.storyImage.src}
                   alt={ABOUT_EDITORIAL_CONTENT.storyImage.alt}
+                  width={864}
+                  height={1152}
+                  loading="lazy"
+                  decoding="async"
                   className="about-story-photo"
                   data-about-story-photo=""
                 />
@@ -182,6 +190,10 @@ export function AboutPage() {
               <img
                 src={topRightMember.imageSrc}
                 alt={`${topRightMember.name}, ${topRightMember.role}`}
+                width={900}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="team-portrait"
                 data-team-portrait=""
               />
@@ -211,6 +223,10 @@ export function AboutPage() {
               <img
                 src={midCenterMember.imageSrc}
                 alt={`${midCenterMember.name}, ${midCenterMember.role}`}
+                width={900}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="team-portrait"
                 data-team-portrait=""
               />
@@ -225,6 +241,10 @@ export function AboutPage() {
               <img
                 src={bottomLeftMember.imageSrc}
                 alt={`${bottomLeftMember.name}, ${bottomLeftMember.role}`}
+                width={900}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="team-portrait"
                 data-team-portrait=""
               />
@@ -243,6 +263,10 @@ export function AboutPage() {
               <img
                 src={bottomRightMember.imageSrc}
                 alt={`${bottomRightMember.name}, ${bottomRightMember.role}`}
+                width={900}
+                height={900}
+                loading="lazy"
+                decoding="async"
                 className="team-portrait"
                 data-team-portrait=""
               />

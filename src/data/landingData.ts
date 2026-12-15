@@ -70,13 +70,13 @@ export const SERVICES: ServiceItem[] = [
     titleLines: ['AI & Intelligent', 'Systems'],
     description:
       'Custom AI features, assistants, and decision-support tools, built to fit your workflows and data instead of bolted on as a gimmick.',
-    imageSrc: './assets/services/service-ai.png',
+    imageSrc: './assets/services/service-ai.webp',
   },
   {
     titleLines: ['SaaS & Product', 'Engineering'],
     description:
       'From first prototype to production platform. We shape the product, build the architecture, and scale it as your users grow.',
-    imageSrc: './assets/services/service-saas.png',
+    imageSrc: './assets/services/service-saas.webp',
     href: '#/projects/saas',
     ctaLabel: 'View projects',
   },
@@ -84,25 +84,25 @@ export const SERVICES: ServiceItem[] = [
     titleLines: ['Web & Applications'],
     description:
       'Fast, accessible websites and applications across web and mobile, built on maintainable foundations.',
-    imageSrc: './assets/services/service-web.png',
+    imageSrc: './assets/services/service-web.webp',
   },
   {
     titleLines: ['Automation &', 'Integrations'],
     description:
       'We connect your tools, remove repetitive work, and turn manual processes into reliable, automated systems.',
-    imageSrc: './assets/services/service-automation.png',
+    imageSrc: './assets/services/service-automation.webp',
   },
   {
     titleLines: ['Software', 'Engineering'],
     description:
       'Clean, tested, well-documented code. Backend services, APIs, and infrastructure our team can own and extend.',
-    imageSrc: './assets/services/service-software.png',
+    imageSrc: './assets/services/service-software.webp',
   },
   {
     titleLines: ['UI/UX & Digital', 'Experiences'],
     description:
       'Research-led interface and interaction design that makes complex products feel simple.',
-    imageSrc: './assets/services/service-uiux.png',
+    imageSrc: './assets/services/service-uiux.webp',
   },
 ];
 

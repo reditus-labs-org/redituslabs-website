@@ -8,18 +8,29 @@ export function HeroSection() {
       <div className="hero-art" data-hero-art="" aria-hidden="true">
         <div className="hero-sun" />
         <img
-          src="./assets/shared/mountain-back.png"
+          src="./assets/shared/mountain-back.webp"
           alt=""
+          width={1448}
+          height={1448}
+          decoding="async"
           className="mountain-layer mountain-back"
         />
         <img
-          src="./assets/hero/mountain-summit.png"
+          src="./assets/hero/mountain-summit.webp"
           alt=""
+          width={1448}
+          height={1448}
+          decoding="async"
+          fetchPriority="high"
           className="mountain-layer mountain-summit"
         />
         <img
-          src="./assets/shared/mountain-front.png"
+          src="./assets/shared/mountain-front.webp"
           alt=""
+          width={1448}
+          height={1448}
+          decoding="async"
+          fetchPriority="high"
           className="mountain-layer mountain-front"
         />
         <canvas id="hero-webgl" aria-hidden="true" />

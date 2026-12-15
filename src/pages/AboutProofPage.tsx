@@ -42,17 +42,16 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             </p>
           </div>
           <ArtworkImage
-            src="./assets/about/about-collage.png"
+            src="./assets/about/about-collage.webp"
             alt="Mountains and engineering drawings woven into a human profile"
             className="subpage-hero-art"
           />
         </div>
 
-        <div className="filter-bar" role="tablist" aria-label="Capability proof filter">
+        <nav className="filter-bar" aria-label="Capability proof filter">
           <a
             href="#/about/all"
-            role="tab"
-            aria-selected={selectedSlug === 'all'}
+            aria-current={selectedSlug === 'all' ? 'page' : undefined}
             className={`filter-pill${selectedSlug === 'all' ? ' is-active' : ''}`}
             onClick={() => setSelectedSlug('all')}
           >
@@ -62,15 +61,14 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             <a
               key={item.slug}
               href={`#/about/${item.slug}`}
-              role="tab"
-              aria-selected={selectedSlug === item.slug}
+              aria-current={selectedSlug === item.slug ? 'page' : undefined}
               className={`filter-pill${selectedSlug === item.slug ? ' is-active' : ''}`}
               onClick={() => setSelectedSlug(item.slug)}
             >
               <span className="mono">{item.number}</span> {item.title}
             </a>
           ))}
-        </div>
+        </nav>
 
         <div className="proof-stack">
           {visibleProofs.map((item) => (

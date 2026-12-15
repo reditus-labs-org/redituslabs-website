@@ -5,15 +5,15 @@ import { CASE_STUDIES } from '../data/caseStudiesData';
 import { initCaseStudiesMotion } from '../lib/caseStudiesMotion';
 
 const MOUNTAIN_BACK_PLATES = [
-  './assets/shared/mountain-back.png',
-  './assets/case-studies/cs-mountain-summit.png',
-  './assets/shared/mountain-back.png',
+  './assets/shared/mountain-back.webp',
+  './assets/case-studies/cs-mountain-summit.webp',
+  './assets/shared/mountain-back.webp',
 ];
 
 const MOUNTAIN_FRONT_PLATES = [
-  './assets/shared/mountain-front.png',
-  './assets/shared/mountain-back.png',
-  './assets/shared/mountain-front.png',
+  './assets/shared/mountain-front.webp',
+  './assets/shared/mountain-back.webp',
+  './assets/shared/mountain-front.webp',
 ];
 
 export function CaseStudiesPage() {
@@ -122,6 +122,10 @@ export function CaseStudiesPage() {
                       key={`back-${idx}`}
                       src={src}
                       alt=""
+                      width={1448}
+                      height={1448}
+                      loading="lazy"
+                      decoding="async"
                       className="cs-mountain-plate"
                       style={{
                         transform: idx % 2 === 1 ? 'scaleX(-1)' : undefined,
@@ -140,6 +144,10 @@ export function CaseStudiesPage() {
                       key={`front-${idx}`}
                       src={src}
                       alt=""
+                      width={1448}
+                      height={1448}
+                      loading="lazy"
+                      decoding="async"
                       className="cs-mountain-plate"
                       style={{
                         transform: idx % 2 === 1 ? 'scaleX(-1)' : undefined,

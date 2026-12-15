@@ -80,7 +80,7 @@ export function CaseStudyDetailPage({ slug }: CaseStudyDetailPageProps) {
                 TIMELINE · {study.timeline} ({study.year})
               </span>
             </div>
-            <img src="./assets/case-studies/cs-detail-peak.png" alt="Mountain summit illustration" />
+            <img src="./assets/case-studies/cs-detail-peak.webp" alt="Mountain summit illustration" width={1024} height={1024} loading="lazy" decoding="async" />
           </aside>
         </section>
 

@@ -39,7 +39,7 @@ export function SaasProjectsPage() {
             </p>
           </div>
           <ArtworkImage
-            src="./assets/services/service-saas.png"
+            src="./assets/services/service-saas.webp"
             alt="SaaS & Product Engineering geometric illustration"
             className="subpage-hero-art"
           />

@@ -113,6 +113,7 @@ await page.locator('.contact-modal-close').first().click();
 
 for (const hash of ['#/about', '#/blog', '#/case-studies', '#/projects/saas']) {
   await page.goto(`http://reditus.test/${hash}`, { waitUntil: 'networkidle' });
+  await page.locator('main').waitFor({ state: 'visible' });
   const textLen = await page.evaluate(() => document.body.innerText.trim().length);
   assert(textLen > 50, `Subpage ${hash} renders content`);
 }
