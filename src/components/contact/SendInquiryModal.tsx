@@ -160,7 +160,13 @@ export function SendInquiryModal({ isOpen, onClose, onSubmitted }: SendInquiryMo
           >
             {isSubmitting ? 'Sending…' : <>Send inquiry <ArrowIcon /></>}
           </button>
-          <p className="form-note">Sends directly to our team — no email app needed.</p>
+          <p className="form-note">
+            Sends directly to our team — no email app needed.{' '}
+            <a href="/privacy" target="_blank" rel="noopener noreferrer" className="legal-link">
+              Privacy Policy
+            </a>
+            .
+          </p>
           <p
             id="form-status"
             role="status"
