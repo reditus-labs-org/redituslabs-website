@@ -31,7 +31,7 @@ export function MissionSection() {
           </p>
         </div>
         <ArtworkImage
-          src="./assets/mission/mission-eye.png"
+          src="/assets/mission/mission-eye.webp"
           alt="An eye rendered as an engineering collage"
           className="mission-art"
         />
