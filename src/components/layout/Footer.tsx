@@ -36,7 +36,7 @@ export function Footer() {
       </p>
       <footer className="site-footer">
         <div>
-          <a href="#home" className="brand" aria-label="Redituslabs home">
+          <a href="/" className="brand" aria-label="Redituslabs home">
             <BrandMark />
           </a>
           <p>Creative engineering. Real impact.</p>
@@ -58,7 +58,9 @@ export function Footer() {
           </nav>
           <div>
             <p>© {new Date().getFullYear()} Redituslabs</p>
-            <a href="#home">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms &amp; Conditions</a>
+            <a href="/">
               Back to top <span aria-hidden="true">↑</span>
             </a>
           </div>

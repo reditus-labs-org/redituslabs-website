@@ -25,7 +25,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
       : CAPABILITY_PROOFS.filter((item) => item.slug === selectedSlug);
 
   return (
-    <SubpageLayout activeRoute="#/about" backHref="#/about" backLabel="Back to About Us">
+    <SubpageLayout activeRoute="/about" backHref="/about" backLabel="Back to About Us">
       <section className="subpage-content" aria-labelledby="about-proof-heading">
         <SectionMarker number="02 / PROOF" label="About — Capabilities in Practice" />
         <div className="subpage-hero">
@@ -42,17 +42,16 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             </p>
           </div>
           <ArtworkImage
-            src="./assets/about/about-collage.png"
+            src="/assets/about/about-collage.webp"
             alt="Mountains and engineering drawings woven into a human profile"
             className="subpage-hero-art"
           />
         </div>
 
-        <div className="filter-bar" role="tablist" aria-label="Capability proof filter">
+        <nav className="filter-bar" aria-label="Capability proof filter">
           <a
-            href="#/about/all"
-            role="tab"
-            aria-selected={selectedSlug === 'all'}
+            href="/about/all"
+            aria-current={selectedSlug === 'all' ? 'page' : undefined}
             className={`filter-pill${selectedSlug === 'all' ? ' is-active' : ''}`}
             onClick={() => setSelectedSlug('all')}
           >
@@ -61,16 +60,15 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
           {CAPABILITY_PROOFS.map((item) => (
             <a
               key={item.slug}
-              href={`#/about/${item.slug}`}
-              role="tab"
-              aria-selected={selectedSlug === item.slug}
+              href={`/about/${item.slug}`}
+              aria-current={selectedSlug === item.slug ? 'page' : undefined}
               className={`filter-pill${selectedSlug === item.slug ? ' is-active' : ''}`}
               onClick={() => setSelectedSlug(item.slug)}
             >
               <span className="mono">{item.number}</span> {item.title}
             </a>
           ))}
-        </div>
+        </nav>
 
         <div className="proof-stack">
           {visibleProofs.map((item) => (
@@ -125,7 +123,7 @@ export function AboutProofPage({ initialCapability }: AboutProofPageProps) {
             <h2>Ready to validate your next build?</h2>
             <p>Tell us which problem you are solving and we will scope the first iteration.</p>
           </div>
-          <a href="#contact" className="button">
+          <a href="/#contact" className="button">
             Start a conversation <ArrowIcon />
           </a>
         </div>
