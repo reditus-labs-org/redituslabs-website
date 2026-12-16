@@ -1,7 +1,6 @@
 import { PROCESS_STEPS } from '../../data/landingData';
 import { ArtworkImage } from '../common/ArtworkImage';
 import { Folio } from '../common/Folio';
-import { SectionMarker } from '../common/SectionMarker';
 
 export function ProcessSection() {
   return (
@@ -36,7 +35,7 @@ export function ProcessSection() {
         <div className="road-wrap">
           <div className="road-scene">
             <ArtworkImage
-              src="./assets/process/process-road.png"
+              src="/assets/process/process-road.webp"
               alt="One explorer centered on a winding mountain road"
               className="process-art"
             />

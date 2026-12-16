@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowIcon } from '../common/ArrowIcon';
-import { SectionMarker } from '../common/SectionMarker';
-import { BookCallModal } from '../contact/BookCallModal';
 import { SendInquiryModal } from '../contact/SendInquiryModal';
 import { Footer } from '../layout/Footer';
+
+const BookCallModal = lazy(() =>
+  import('../contact/BookCallModal').then((m) => ({ default: m.BookCallModal })),
+);
 
 const TOOLTIP_DURATION_MS = 5000;
 
@@ -55,18 +57,30 @@ export function ContactSection() {
       <div className="contact-bg" aria-hidden="true">
         <div className="contact-sun" />
         <img
-          src="./assets/hero/mountain-back.png"
+          src="/assets/shared/mountain-back.webp"
           alt=""
+          width={1448}
+          height={1448}
+          loading="lazy"
+          decoding="async"
           className="contact-mountain contact-mountain--back"
         />
         <img
-          src="./assets/hero/mountain-summit.png"
+          src="/assets/hero/mountain-summit.webp"
           alt=""
+          width={1448}
+          height={1448}
+          loading="lazy"
+          decoding="async"
           className="contact-mountain contact-mountain--summit"
         />
         <img
-          src="./assets/hero/mountain-front.png"
+          src="/assets/shared/mountain-front.webp"
           alt=""
+          width={1448}
+          height={1448}
+          loading="lazy"
+          decoding="async"
           className="contact-mountain contact-mountain--front"
         />
         <div className="contact-scrim" />
@@ -150,16 +164,20 @@ export function ContactSection() {
         }
       />
 
-      <BookCallModal
-        isOpen={activeModal === 'booking'}
-        onClose={() => setActiveModal('none')}
-        onScheduled={(summary) =>
-          triggerTooltip(
-            'booking',
-            `Your call (${summary}) is confirmed and our sales team will connect with you shortly.`,
-          )
-        }
-      />
+      {activeModal === 'booking' && (
+        <Suspense fallback={null}>
+          <BookCallModal
+            isOpen={true}
+            onClose={() => setActiveModal('none')}
+            onScheduled={(summary) =>
+              triggerTooltip(
+                'booking',
+                `Your call request (${summary}) has been received — our sales team will send a calendar invite shortly.`,
+              )
+            }
+          />
+        </Suspense>
+      )}
 
       <Footer />
     </section>

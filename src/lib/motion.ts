@@ -16,9 +16,12 @@ export function initMotion(root: HTMLElement = document.body): () => void {
   // Listen on document so portal-rendered navigation menus still drive pin-aware Lenis scrolling.
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    const anchor = event.target.closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]');
     if (!anchor || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    const hash = anchor.getAttribute('href');
+    const rawHref = anchor.getAttribute('href');
+    if (!rawHref) return;
+    if (rawHref.startsWith('/#') && window.location.pathname !== '/') return;
+    const hash = rawHref.startsWith('/#') ? rawHref.slice(1) : rawHref;
     if (!hash || hash === '#' || hash.startsWith('#/')) return;
     let id: string;
     try {

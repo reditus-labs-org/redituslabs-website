@@ -17,7 +17,7 @@ export interface TeamMemberSlot {
 }
 
 export const ABOUT_HERO_IMAGE = {
-  src: './assets/about/about-hero-studio.jpg',
+  src: '/assets/about/about-hero-studio.webp',
   alt: 'Alpine skier wearing black helmet and mirrored amber goggles overlooking snowy peaks',
 };
 
@@ -29,7 +29,7 @@ export const ABOUT_EDITORIAL_CONTENT = {
   ],
   readMoreLabel: 'READ MORE',
   storyImage: {
-    src: './assets/about/about-story-bw.jpg',
+    src: '/assets/about/about-story-bw.webp',
     alt: 'Monochrome architectural photograph of Reditus Labs studio',
   },
   manifestoLead: 'We bring together the perfect blend of deep technical ',
@@ -54,31 +54,31 @@ export const ABOUT_EDITORIAL_CONTENT = {
 
 export const ABOUT_TEAM_MEMBERS: TeamMemberSlot[] = [
   {
-    name: 'Aarav Nair',
-    role: 'Systems Architect',
+    name: 'Rahul B',
+    role: 'CEO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-1.jpg',
+    imageSrc: '/assets/about/team-2.webp',
     placement: 'top-right',
   },
   {
-    name: 'Meera Kapoor',
-    role: 'Founding Designer',
+    name: 'Ronnie A Jeffrey',
+    role: 'CTO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-2.jpg',
+    imageSrc: '/assets/about/team-1.webp',
     placement: 'mid-center',
   },
   {
-    name: 'Rohan Verma',
-    role: 'Principal Engineer',
+    name: 'John Jusvin',
+    role: 'COO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-3.jpg',
+    imageSrc: '/assets/about/team-3.webp',
     placement: 'bottom-left',
   },
   {
-    name: 'Ananya Rao',
-    role: 'Product Lead',
+    name: 'Aswath',
+    role: 'Creative Director',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-4.jpg',
+    imageSrc: '/assets/about/team-4.webp',
     placement: 'bottom-right',
   },
 ];

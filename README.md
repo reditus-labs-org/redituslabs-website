@@ -1,58 +1,78 @@
-# Reditus Labs — continuous landing page
+# Reditus Labs — Website
 
-A full-width, continuous landing page built with React, TypeScript (`.tsx`), Vite, Tailwind CSS, GSAP, Lenis, and Three.js using the approved cream, petrol teal, and Terminal orange identity. Sections: Hero, About, Mission, Capabilities, Process, Contact, and Footer. There is one header in the hero and no enclosing section cards.
+![Reditus Labs](public/assets/brand/og-cover.jpg)
 
-## Project Structure
+Official website for **Reditus Labs** (`https://reditus-labs.netlify.app/`), a creative engineering lab building digital products, intelligent systems, SaaS platforms, and interfaces.
 
-- `index.html` — Minimal HTML shell loading `/src/main.tsx`
-- `src/main.tsx` — Entry spine mounting `<App />` and importing `./style.css`
-- `src/App.tsx` — Application root component
-- `src/pages/HomePage.tsx` — Landing page composition and motion lifecycle hook
-- `src/pages/AboutProofPage.tsx` — Dedicated About Proof page (`#/about/:slug`) showcasing proof for capabilities `01`–`04`
-- `src/pages/BlogPage.tsx` — Dedicated Lab Journal & article reader page (`#/blog`, `#/blog/:slug`)
-- `src/pages/SaasProjectsPage.tsx` — Dedicated SaaS & Product Engineering portfolio page (`#/projects/saas`)
-- `src/components/common/` — Reusable UI primitives (`ArrowIcon.tsx`, `ArtworkImage.tsx`, `BrandMark.tsx`, `Folio.tsx`, `SectionMarker.tsx`)
-- `src/components/layout/` — Site chrome (`Header.tsx`, `Footer.tsx`, `SubpageLayout.tsx`)
-- `src/components/sections/` — Page sections (`HeroSection.tsx`, `AboutSection.tsx`, `MissionSection.tsx`, `ServicesSection.tsx`, `ProcessSection.tsx`, `ContactSection.tsx`)
-- `src/data/` — Structured landing, proof, blog, and SaaS project content (`landingData.ts`, `aboutProofData.ts`, `blogData.ts`, `projectsData.ts`)
-- `src/services/contactService.ts` — Contact form API client (`VITE_CONTACT_ENDPOINT`)
-- `src/lib/` — Hash routing, animation, and WebGL orchestration (`router.ts`, `motion.ts`, `heroWebgl.ts`)
-- `src/styles/` — Modular CSS (`tokens.css`, `base.css`, `layout.css`, `sections.css`, `subpages.css`, `responsive.css`) imported via the `src/style.css` spine
-- `src/types/content.ts` — Shared TypeScript interfaces
-- `public/assets/` — Dedicated per-section high-resolution images, vector brand mark, and fonts (`brand/`, `fonts/`, `hero/`, `about/`, `mission/`, `services/`, `process/`, `contact/`)
-- `apps-script/Code.gs` — Bound Google Apps Script handler for inquiry storage and email notification
+Built with React 19, TypeScript, Vite 7, GSAP 3, Lenis, and native WebGL, with static HTML prerendering for all routes.
 
-## Run
+---
 
-Requires Node.js 22 or later.
+## Quick Start
+
+Requires **Node.js 22+** and Google Chrome (for Playwright browser QA).
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Production: `npm run build` outputs an organized static bundle into `dist/`:
-- `dist/index.html`
-- `dist/css/` — Bundled stylesheets
-- `dist/js/` — Application and lazy WebGL chunks
-- `dist/assets/` — Static images and fonts
+### Available Scripts
 
-Deploy the contents of `dist/` to a static host.
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start Vite dev server at `127.0.0.1:5173` |
+| `npm run build` | Run `tsc --noEmit`, Vite production build, and static prerendering (`scripts/prerender.mjs`) |
+| `npm run preview` | Preview the `dist/` production build locally |
+| `npm test` | Run static SSR assertions (`scripts/qa-static.mjs`) and Playwright Chromium checks (`scripts/qa-browser.mjs`) |
+| `npm run inspect` | Open an isolated Chromium preview window at `reditus.test` |
 
-## Subject motion
+---
 
-The hero uses a transparent three-layer mountain sprite and an independent textured orange sun. The explorer is part of his supporting summit layer so he remains grounded. GSAP controls different movement rates and a short desktop pinned sequence. About assembles four complementary collage pieces; the eye and service illustrations have their own reveals. The Process scene pins on desktop, progresses through four stages, and moves an orange marker along the road using MotionPath. A single explorer stays centered on the road. The Contact illustration settles into place independently.
+## Project Structure
 
-Lenis is synchronized with GSAP. SplitText animates headline lines. Three.js adds restrained scroll-responsive atmosphere. Small screens use natural flow with shorter artwork reveals. Reduced-motion mode removes the cinematic animation. Artwork is decorative; all copy, navigation, and form fields are real HTML.
+```text
+├── apps-script/          # Google Apps Script handler (Code.gs) for inquiry & call-request emails/sheets
+├── docs/                 # Engineering audit report and legal policy source documents
+├── netlify.toml          # Netlify build, security headers (CSP, X-Frame-Options), and cache rules
+├── public/
+│   ├── assets/           # Optimized WebP artwork, brand SVG/OG cover, and self-hosted woff2 fonts
+│   ├── robots.txt        # Crawler directives pointing to sitemap.xml
+│   └── sitemap.xml       # Base sitemap (expanded during build by scripts/prerender.mjs)
+├── scripts/
+│   ├── prerender.mjs     # Generates static HTML for all 33 routes, 404.html, and dist/sitemap.xml
+│   ├── preview-browser.mjs # Isolated Chromium preview at reditus.test
+│   ├── qa-static.mjs     # SSR markup, asset existence, and prerendered output checks
+│   └── qa-browser.mjs    # Playwright checks across 320px–1440px, motion, menu, forms, and routes
+├── src/
+│   ├── components/       # Common primitives, layout chrome, home sections, contact modals, kinetic nav
+│   ├── data/             # Typed content modules (landing, about, proof, case studies, blog, SaaS)
+│   ├── lib/              # Pathname router, SEO/JSON-LD builders, GSAP/Lenis motion, native WebGL, focus trap
+│   ├── pages/            # Lazy-loaded route views (Home, About, AboutProof, Blog, CaseStudies, SaaS, Legal, 404)
+│   ├── services/         # Contact form submission client (VITE_CONTACT_ENDPOINT)
+│   ├── styles/           # Modular CSS tokens, base, layout, sections, subpages, and responsive rules
+│   └── types/            # Shared TypeScript interfaces
+```
 
-## Contact
+---
 
-The form validates the client's name, email, and project details, then submits them directly in-page via `POST` to the configured Google Apps Script Web App endpoint (`VITE_CONTACT_ENDPOINT`, defaulting to the deployed Reditus Labs endpoint) without navigating away or opening an email client. The bound script in `apps-script/Code.gs` stores each inquiry (`Timestamp`, `Name`, `Email`, `Project Details`) in a private, restricted Google Sheet owned exclusively by **redituslabs@gmail.com** (without placing any spreadsheet link or ID on the website) and immediately sends an email notification to **redituslabs@gmail.com** with `Reply-To` set to the client's address. A direct **redituslabs@gmail.com** email link is also provided.
+## Routes & SEO
 
-## Checks and preview
+Subpages use clean History API pathname routing with full static HTML prerendering in `dist/`:
 
-`npm run test` runs structural and isolated Chromium browser checks. Google Chrome must be installed for the browser checks. They cover five widths (320,375,768,1024,1440), horizontal overflow, one header, six sections, menu operation, anchor navigation, validation, actual mountain movement, two desktop pins, Process progress and JavaScript errors. Desktop/mobile and Process screenshots were visually reviewed and defects corrected.
+- `/` — Home (Hero, Capabilities, Process, Contact)
+- `/about` & `/about/:capability` — Lab story, mission, team, and capability proofs
+- `/case-studies` & `/case-studies/:slug` — Case study showcase and technical breakdowns
+- `/blog` & `/blog/:slug` — Engineering journal and article reader
+- `/projects/saas` — SaaS & product engineering portfolio
+- `/privacy` & `/terms` — Privacy Policy and Terms & Conditions
 
-`npm run inspect` opens a separate Chrome window via Playwright. It serves the production files through local request interception at reditus.test; this is a local preview, not a published address. Close that window to end the preview.
+Each prerendered route includes a canonical URL, Open Graph / Twitter Card metadata, and JSON-LD structured data (`Organization`, `ProfessionalService`, `BlogPosting`, `Article`, `BreadcrumbList`).
 
-The design is adapted from the approved raster concept into a responsive, continuous landing page. It is not a pixel-for-pixel copy of the six-panel presentation board, nor a clone of the reference websites' proprietary effects.
+---
+
+## Contact Form & Environment
+
+- Inquiries and discovery call requests submit via `POST` (`text/plain`) to `VITE_CONTACT_ENDPOINT` (defaulting to the deployed Reditus Labs Google Apps Script Web App in `src/services/contactService.ts`).
+- Both forms include a hidden `website` honeypot field validated server-side in `apps-script/Code.gs`.
+- Re-deploy `apps-script/Code.gs` in Google Apps Script whenever modifying server-side validation.

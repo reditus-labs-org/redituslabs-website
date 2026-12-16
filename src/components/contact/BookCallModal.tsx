@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { CONTACT_EMAIL } from '../../data/landingData';
+import { useFocusTrap } from '../../lib/useFocusTrap';
 import { submitInquiry } from '../../services/contactService';
 import { ArrowIcon } from '../common/ArrowIcon';
 
@@ -47,7 +48,10 @@ function formatReadableDate(date: Date): string {
 
 export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalProps) {
   const mountedRef = useRef(true);
+  const modalRef = useRef<HTMLDivElement>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+
+  useFocusTrap(isOpen, modalRef);
 
   const [today] = useState(() => startOfDay(new Date()));
   const [viewMonth, setViewMonth] = useState(
@@ -60,6 +64,7 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
   const [email, setEmail] = useState('');
   const [channel, setChannel] = useState<CallChannel>('google-meet');
   const [phone, setPhone] = useState('');
+  const [website, setWebsite] = useState('');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [showTermsNote, setShowTermsNote] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -189,6 +194,7 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
         name: cleanName,
         email: cleanEmail,
         message: bookingMessage,
+        website: website.trim(),
       });
       if (!mountedRef.current) return;
       onClose();
@@ -213,6 +219,7 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
       }}
     >
       <div
+        ref={modalRef}
         className="contact-modal booking-modal"
         role="dialog"
         aria-modal="true"
@@ -360,6 +367,16 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
             data-booking-step="details"
             onSubmit={handleScheduleSubmit}
           >
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }}
+            />
             <div className="booking-summary-bar">
               <div>
                 <strong>
@@ -466,15 +483,21 @@ export function BookCallModal({ isOpen, onClose, onScheduled }: BookCallModalPro
                   required
                 />
                 <span>
-                  I accept the <strong>Terms &amp; Conditions</strong> and{' '}
-                  <strong>Privacy Policy</strong>. My details are used solely to coordinate this
-                  scheduled call.{' '}
+                  I accept the{' '}
+                  <a href="/terms" target="_blank" rel="noopener noreferrer" className="booking-terms-toggle">
+                    Terms &amp; Conditions
+                  </a>{' '}
+                  and{' '}
+                  <a href="/privacy" target="_blank" rel="noopener noreferrer" className="booking-terms-toggle">
+                    Privacy Policy
+                  </a>
+                  . My details are used solely to coordinate this scheduled call.{' '}
                   <button
                     type="button"
                     className="booking-terms-toggle"
                     onClick={() => setShowTermsNote((prev) => !prev)}
                   >
-                    {showTermsNote ? 'Hide details' : 'View notice'}
+                    {showTermsNote ? 'Hide summary' : 'Quick summary'}
                   </button>
                 </span>
               </label>

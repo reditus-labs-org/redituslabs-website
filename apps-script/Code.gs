@@ -89,6 +89,9 @@ function doPost(e) {
   try {
     lock.waitLock(10000);
     const data = parsePayload(e);
+    if (String(data.website || '').trim()) {
+      return jsonResponse({ ok: true });
+    }
     const name = String(data.name || '').trim();
     const email = String(data.email || '').trim();
     const message = String(data.message || '').trim();
