@@ -54,31 +54,31 @@ export const ABOUT_EDITORIAL_CONTENT = {
 
 export const ABOUT_TEAM_MEMBERS: TeamMemberSlot[] = [
   {
-    name: 'Aarav Nair',
-    role: 'Systems Architect',
+    name: 'Rahul B',
+    role: 'CEO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-1.jpg',
+    imageSrc: './assets/about/team-2.png',
     placement: 'top-right',
   },
   {
-    name: 'Meera Kapoor',
-    role: 'Founding Designer',
+    name: 'Ronnie A Jeffrey',
+    role: 'CTO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-2.jpg',
+    imageSrc: './assets/about/team-1.jpg',
     placement: 'mid-center',
   },
   {
-    name: 'Rohan Verma',
-    role: 'Principal Engineer',
+    name: 'John Jusvin',
+    role: 'COO',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-3.jpg',
+    imageSrc: './assets/about/team-3.png',
     placement: 'bottom-left',
   },
   {
-    name: 'Ananya Rao',
-    role: 'Product Lead',
+    name: 'Aswath',
+    role: 'Creative Director',
     handle: '@Redituslabs',
-    imageSrc: './assets/about/team-4.jpg',
+    imageSrc: './assets/about/team-4.png',
     placement: 'bottom-right',
   },
 ];
