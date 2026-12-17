@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 0;
   width: 100%;
   margin: 0;
   height: 92px;
@@ -530,4 +530,77 @@
     color-mix(in oklab, var(--teal) 48%, transparent),
     transparent 92%
   );
+}
+
+/* ---------- Volumetric White Alpine Cloud Section Transitions ---------- */
+.alpine-cloud-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  pointer-events: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+.alpine-cloud-divider--hero {
+  z-index: 5;
+  height: clamp(190px, 25svh, 255px);
+}
+
+.alpine-cloud-divider--case-studies {
+  z-index: 5;
+  height: clamp(128px, 18.5svh, 186px);
+}
+
+.alpine-cloud-canvas {
+  position: absolute;
+  left: -3%;
+  bottom: 0;
+  width: 106%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center bottom;
+  animation: alpineCloudDriftSlow 28s ease-in-out infinite alternate;
+}
+
+.alpine-cloud-apron {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 241, 229, 0) 0%,
+    rgba(245, 241, 229, 0.78) 65%,
+    var(--paper) 100%
+  );
+}
+
+@keyframes alpineCloudDriftSlow {
+  0% {
+    transform: translate3d(-1%, 0, 0);
+  }
+  100% {
+    transform: translate3d(1%, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .alpine-cloud-divider--hero {
+    height: clamp(135px, 34%, 175px);
+  }
+
+  .alpine-cloud-divider--case-studies {
+    height: clamp(92px, 15.5svh, 134px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alpine-cloud-canvas {
+    animation: none;
+  }
 }

@@ -6,9 +6,10 @@ import { ABOUT_EDITORIAL_CONTENT, ABOUT_HERO_IMAGE, ABOUT_TEAM_MEMBERS } from '.
 import { initAboutMotion } from '../lib/aboutMotion';
 
 /**
- * Dedicated About Us page routed via #/about with four full-bleed bands:
- * 1. Expanded hero image, 2. Dark ABOUT US editorial details & staggered bento metrics,
- * 3. Purpose drives progress (Mission & Vision), 4. Swiss grid Team showcase.
+ * Dedicated About Us page routed via /about with five distinct bands:
+ * 1. Expanded hero image, 2. Dedicated ABOUT US editorial story & studio frame,
+ * 3. Dedicated staggered bento metrics & manifesto grid with flowing contours,
+ * 4. Purpose drives progress (Mission & Vision), 5. Swiss grid Team showcase.
  */
 export function AboutPage() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -49,25 +50,8 @@ export function AboutPage() {
           />
         </section>
 
-        {/* Band 2: Dark obsidian ABOUT US editorial & staggered bento metrics */}
+        {/* Band 2: Dedicated ABOUT US editorial story & studio frame */}
         <section className="about-editorial" aria-labelledby="about-editorial-heading">
-          <svg
-            className="about-editorial-waves"
-            viewBox="0 0 1440 420"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
-              <path
-                key={idx}
-                d={`M -40 ${250 + idx * 14} C 320 ${130 + idx * 10}, 620 ${410 - idx * 8}, 1020 ${255 + idx * 11} S 1320 ${125 + idx * 9}, 1490 ${260 + idx * 12}`}
-                fill="none"
-                stroke="rgba(162, 187, 196, 0.08)"
-                strokeWidth="1.2"
-              />
-            ))}
-          </svg>
-
           <div className="about-editorial-inner">
             <div className="about-editorial-top">
               <h1 id="about-editorial-heading" className="about-monolith">
@@ -82,7 +66,6 @@ export function AboutPage() {
                     />
                   </svg>
                 </span>
-                <span className="sr-only">U</span>
                 <span className="about-monolith-t" data-about-monolith-letter="">
                   T
                 </span>
@@ -113,7 +96,33 @@ export function AboutPage() {
                 />
               </div>
             </div>
+          </div>
+        </section>
 
+        {/* Band 3: Separate staggered bento metrics & manifesto grid section */}
+        <section
+          id="about-metrics"
+          className="about-metrics-section"
+          aria-label="Engineering manifesto and studio metrics"
+        >
+          <svg
+            className="about-editorial-waves"
+            viewBox="0 0 1440 420"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
+              <path
+                key={idx}
+                d={`M -40 ${250 + idx * 14} C 320 ${130 + idx * 10}, 620 ${410 - idx * 8}, 1020 ${255 + idx * 11} S 1320 ${125 + idx * 9}, 1490 ${260 + idx * 12}`}
+                fill="none"
+                stroke="rgba(162, 187, 196, 0.14)"
+                strokeWidth="1.2"
+              />
+            ))}
+          </svg>
+
+          <div className="about-metrics-inner">
             <div className="about-editorial-mosaic">
               <div className="about-manifesto" data-about-manifesto="">
                 <p>

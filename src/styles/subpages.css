@@ -27,7 +27,6 @@
   gap: 48px;
   align-items: center;
   padding-bottom: 42px;
-  border-bottom: 1px solid var(--line);
 }
 
 .subpage-hero-compact {
@@ -99,12 +98,10 @@
 
 .proof-block {
   padding-top: 40px;
-  border-top: 1px solid var(--line);
 }
 
 .proof-block:first-child {
   padding-top: 0;
-  border-top: 0;
 }
 
 .proof-header {
@@ -141,8 +138,6 @@
   gap: 24px;
   margin: 28px 0;
   padding: 22px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .metric-cell {

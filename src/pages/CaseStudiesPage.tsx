@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { AlpineCloudDivider } from '../components/common/AlpineCloudDivider';
 import { Footer } from '../components/layout/Footer';
 import { Header } from '../components/layout/Header';
 import { CASE_STUDIES } from '../data/caseStudiesData';
@@ -157,9 +158,9 @@ export function CaseStudiesPage() {
                 })}
               </div>
             </div>
-
-            <div className="cs-mountains-basefloor" aria-hidden="true" />
           </div>
+
+          <AlpineCloudDivider variant="case-studies" />
         </section>
 
         <div className="cs-footer-wrap">
