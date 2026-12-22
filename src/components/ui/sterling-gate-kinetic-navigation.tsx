@@ -285,7 +285,7 @@ export function Component({
       </button>
 
       <div data-nav={isMenuOpen ? "open" : "closed"} className="nav-overlay-wrapper">
-        <div className="overlay" onClick={closeMenu} />
+        <button type="button" className="overlay" onClick={closeMenu} />
         <div ref={drawerRef} className="menu-content">
           <div className="menu-bg" aria-hidden="true">
             <div className="backdrop-layer first" />

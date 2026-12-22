@@ -1,3 +1,4 @@
+import { AlpineCloudDivider } from '../common/AlpineCloudDivider';
 import { Folio } from '../common/Folio';
 import { Header } from '../layout/Header';
 
@@ -34,6 +35,7 @@ export function HeroSection() {
           className="mountain-layer mountain-front"
         />
         <canvas id="hero-webgl" aria-hidden="true" />
+        <AlpineCloudDivider variant="hero" />
       </div>
       <div className="hero-copy reveal">
         <h1 id="hero-heading">
