@@ -32,11 +32,11 @@ export function Footer() {
   return (
     <>
       <p className="footer-wordmark" aria-hidden="true">
-        Redituslabs
+        ReditusLabs
       </p>
       <footer className="site-footer">
         <div>
-          <a href="/" className="brand" aria-label="Redituslabs home">
+          <a href="/" className="brand" aria-label="ReditusLabs home">
             <BrandMark />
           </a>
           <p>Creative engineering. Real impact.</p>
@@ -57,7 +57,7 @@ export function Footer() {
             ))}
           </nav>
           <div>
-            <p>© {new Date().getFullYear()} Redituslabs</p>
+            <p>© {new Date().getFullYear()} ReditusLabs</p>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms &amp; Conditions</a>
             <a href="/">

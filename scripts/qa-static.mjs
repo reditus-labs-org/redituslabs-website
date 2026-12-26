@@ -72,6 +72,9 @@ for (const id of ['home', 'services', 'process', 'contact']) {
 }
 assert(!page.includes('id="about-heading"'), 'About section removed from main landing page');
 assert(!page.includes('id="mission-heading"'), 'Mission section removed from main landing page');
+assert(page.includes('class="services-heading"') && page.includes('id="services-heading">Capabilities</h2>'), 'Capabilities heading renders as a standalone heading');
+assert(page.includes('class="services-count" aria-label="7 areas of expertise"'), 'Capabilities count is a sibling badge');
+assert(page.includes('class="services-grid"'), 'Capabilities render in a responsive grid');
 const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 for (const m of page.matchAll(/href="#([^"]+)"/g)) {
   const target = m[1];
@@ -90,8 +93,9 @@ for (const m of page.matchAll(/href="#([^"]+)"/g)) {
   }
 }
 assert.equal((page.match(/<footer\b/g) || []).length, 1);
-assert(page.includes('ReditusLabs'), 'Footer wordmark uses ReditusLabs capitalization');
-assert(!page.includes('Redituslabs'), 'Footer has no lowercase l in ReditusLabs');
+assert(page.includes('class="footer-wordmark" aria-hidden="true">ReditusLabs</p>'), 'Footer wordmark uses ReditusLabs capitalization');
+assert(page.includes('aria-label="ReditusLabs home"'), 'Footer home label uses ReditusLabs capitalization');
+assert(!page.includes('>Redituslabs</p>'), 'Footer copyright and wordmark use a capital L');
 for (const field of ['name', 'email', 'message']) {
   assert(page.includes(`name="${field}"`));
 }

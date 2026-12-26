@@ -58,7 +58,7 @@ for (const id of ['home', 'services', 'process', 'contact']) {
   await page.locator(`#${id}`).screenshot({ path: path.join(SCREENSHOT_DIR, `v4-${id}.png`) });
 }
 
-for (const width of [320, 375, 768, 1024, 1440]) {
+for (const width of [320, 375, 390, 768, 1024, 1440]) {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('http://reditus.test/', { waitUntil: 'networkidle' });
   const m = await page.evaluate(() => ({
@@ -66,11 +66,51 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     scrollWidth: document.documentElement.scrollWidth,
     headers: document.querySelectorAll('header').length,
     sections: document.querySelectorAll('main > section').length,
+    capabilityLayout: (() => {
+      const heading = document.querySelector('#services-heading');
+      const stage = document.querySelector('.services-stage');
+      const grid = document.querySelector('.services-grid');
+      const cards = [...document.querySelectorAll('.services-grid > .service-item')];
+      const rectangles = cards.map((card) => card.getBoundingClientRect());
+      const overlaps = rectangles.some((a, index) =>
+        rectangles.slice(index + 1).some(
+          (b) =>
+            a.left < b.right - 1 &&
+            a.right > b.left + 1 &&
+            a.top < b.bottom - 1 &&
+            a.bottom > b.top + 1,
+        ),
+      );
+      return {
+        cardCount: cards.length,
+        headingFits: Boolean(heading && heading.scrollWidth <= heading.clientWidth + 1),
+        countIsSibling: Boolean(heading?.parentElement?.querySelector('.services-count')),
+        gridDisplay: grid ? getComputedStyle(grid).display : '',
+        stageOverflow: stage ? getComputedStyle(stage).overflowY : '',
+        stageMinHeight: stage ? getComputedStyle(stage).minHeight : '',
+        gridHeight: grid?.getBoundingClientRect().height ?? 0,
+        firstCardBelowHeading: Boolean(
+          heading &&
+            rectangles[0] &&
+            rectangles[0].top >= heading.getBoundingClientRect().bottom,
+        ),
+        overlaps,
+      };
+    })(),
   }));
   metrics.push(m);
   assert(m.scrollWidth <= width, `overflow ${width}`);
   assert.equal(m.headers, 1);
   assert.equal(m.sections, 4);
+  assert.equal(m.capabilityLayout.cardCount, 7, `all capability cards render at ${width}px`);
+  assert(m.capabilityLayout.headingFits, `capabilities headline fits at ${width}px`);
+  assert(m.capabilityLayout.countIsSibling, `capabilities count is separate at ${width}px`);
+  assert.equal(m.capabilityLayout.gridDisplay, 'grid', `capabilities use grid at ${width}px`);
+  assert.equal(m.capabilityLayout.stageOverflow, 'visible', `capabilities are not clipped at ${width}px`);
+  assert.equal(m.capabilityLayout.stageMinHeight, '0px', `capabilities grow with content at ${width}px`);
+  assert(m.capabilityLayout.gridHeight > 0, `capability cards have visible height at ${width}px`);
+  assert(m.capabilityLayout.firstCardBelowHeading, `cards follow the heading in document flow at ${width}px`);
+  assert.equal(m.capabilityLayout.overlaps, false, `capability cards do not overlap at ${width}px`);
 
   if (width === 375) {
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'current-mobile.png') });
@@ -109,7 +149,7 @@ const marker = await page.locator('.journey-marker').evaluate((e) => ({
   box: e.getBoundingClientRect().toJSON(),
 }));
 assert(marker.transform, 'Marker follows path');
-assert.equal(await page.locator('.pin-spacer').count(), 3, 'Hero, Services, and Process pin on desktop');
+assert.equal(await page.locator('.pin-spacer').count(), 2, 'Hero and Process pin on desktop');
 
 await page.locator('#open-inquiry-btn').click();
 await page.locator('#project-form [name="name"]').fill('Preview reviewer');
@@ -156,7 +196,7 @@ const result = {
   menu: true,
   processStage: stage,
   marker,
-  pins: 3,
+  pins: 2,
   formValidation: true,
   subpages: true,
 };

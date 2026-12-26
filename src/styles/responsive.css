@@ -254,55 +254,6 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-  .services-stage {
-    height: 100svh;
-    min-height: 620px;
-    justify-content: flex-end;
-    padding: 50px 0 28px;
-    overflow: hidden;
-  }
-
-  .services-display-backdrop {
-    position: absolute;
-    inset: clamp(64px, 8svh, 90px) var(--gutter) auto;
-  }
-
-  .services-display-line {
-    font-size: clamp(46px, 8.8vw, 76px);
-  }
-
-  .services-viewport {
-    position: relative;
-    height: clamp(380px, 58svh, 480px);
-    padding-top: 22px;
-    overflow: visible;
-  }
-
-  .services-track,
-  .services-grid {
-    display: block;
-    position: relative;
-    height: 100%;
-  }
-
-  .service-item {
-    position: absolute;
-    left: 50%;
-    top: 22px;
-    width: min(74vw, 440px);
-    height: clamp(340px, 53svh, 430px);
-    border-top: 1px solid rgba(0, 52, 61, 0.22);
-    border-left: 1px solid rgba(0, 52, 61, 0.16);
-    border-right: 1px solid rgba(0, 52, 61, 0.16);
-    border-bottom: 1px solid rgba(0, 52, 61, 0.2);
-  }
-
-  .service-item.is-active .service-hover-preview,
-  .service-item.is-preview-open .service-hover-preview {
-    opacity: 1;
-    visibility: visible;
-    transform: scale(0.95) rotate(-2deg);
-  }
 }
 
 @media (max-width: 767px) {
@@ -636,70 +587,9 @@
     overflow-x: clip;
   }
 
-  .services-stage {
-    height: 100svh;
-    min-height: 580px;
-    justify-content: flex-end;
-    padding: 46px 0 24px;
-    overflow: hidden;
-  }
-
-  .services-display-backdrop {
-    position: absolute;
-    inset: clamp(58px, 7.5svh, 84px) var(--gutter) auto;
-  }
-
-  .services-display-line {
-    font-size: clamp(23px, 8.4vw, 48px);
-  }
-
-  .services-display-row--end {
-    padding-right: 0;
-  }
-
-  .services-viewport {
-    position: relative;
-    height: clamp(360px, 58svh, 460px);
-    padding-top: 20px;
-    overflow: visible;
-  }
-
-  .services-track,
-  .services-grid {
-    display: block;
-    position: relative;
-    height: 100%;
-  }
-
-  .service-item {
-    position: absolute;
-    left: 50%;
-    top: 20px;
-    width: min(calc(100vw - 28px), 430px);
-    height: clamp(335px, 53svh, 430px);
-    border-top: 1px solid rgba(0, 52, 61, 0.22);
-    border-left: 1px solid rgba(0, 52, 61, 0.16);
-    border-right: 1px solid rgba(0, 52, 61, 0.16);
-    border-bottom: 1px solid rgba(0, 52, 61, 0.2);
-  }
-
   .service-card-shell {
     padding: 18px 18px 24px;
     gap: 10px;
-  }
-
-  .service-hover-preview {
-    width: 132px;
-    margin-left: -66px;
-    margin-top: -49px;
-    top: 34%;
-  }
-
-  .service-item.is-active .service-hover-preview,
-  .service-item.is-preview-open .service-hover-preview {
-    opacity: 1;
-    visibility: visible;
-    transform: scale(0.92) rotate(-2deg);
   }
 
   .service-item h3 {
@@ -1012,11 +902,6 @@
     font-size: 12.5px;
   }
 
-  .service-item {
-    width: calc(100vw - 24px);
-    min-height: 0;
-  }
-
   .contact h2 {
     font-size: 35px;
   }
@@ -1055,56 +940,5 @@
 
   .journey-overlay {
     display: none;
-  }
-
-  .services-stage {
-    height: auto;
-    min-height: 0;
-    max-height: none;
-    overflow: visible;
-    padding: 56px var(--gutter);
-    gap: 28px;
-  }
-
-  .services-display-backdrop {
-    position: relative;
-    inset: auto;
-  }
-
-  .services-viewport {
-    width: 100%;
-    height: auto;
-    margin-inline: 0;
-    overflow: visible;
-  }
-
-  .services-track {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    width: 100%;
-    height: auto;
-    padding-inline: 0;
-    gap: 20px;
-  }
-
-  .service-item {
-    flex: none;
-    width: auto;
-    border-left: 1px solid rgba(0, 52, 61, 0.16);
-    transform: none;
-  }
-
-  .service-card-shell {
-    height: auto;
-    min-height: 240px;
-  }
-
-  .service-hover-preview {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    margin: 12px 0;
-    box-shadow: none;
   }
 }

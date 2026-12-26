@@ -39,26 +39,17 @@ export function ServicesSection() {
 
   return (
     <section id="services" className="paper services" aria-labelledby="services-heading">
-      <div className="services-stage" data-services-stage="">
-        {/* Giant background display typography (mirrors SUNNY'S / SIGNATURE / KEYNOTE / TALKS(3)) */}
-        <h2 id="services-heading" className="services-display-backdrop" data-services-headline="">
-          <span className="services-display-mask services-display-row--left">
-            <span className="services-display-line">REDITUS</span>
+      <div className="services-stage">
+        <div className="services-heading">
+          <h2 id="services-heading">Capabilities</h2>
+          <span className="services-count" aria-label={`${totalCount} areas of expertise`}>
+            <strong>{String(totalCount).padStart(2, '0')}</strong>
+            <span>Areas of expertise</span>
           </span>
-          <span className="services-display-mask services-display-row--right">
-            <span className="services-display-line">CORE STUDIO</span>
-          </span>
-          <span className="services-display-mask services-display-row--left">
-            <span className="services-display-line">CAPABILITIES</span>
-          </span>
-          <span className="services-display-mask services-display-row--end">
-            <span className="services-display-line">BUILD({totalCount})</span>
-          </span>
-        </h2>
+        </div>
 
-        {/* Rising Stacked Deck (All 7 Cards) -> Edge-to-Edge 2-Row Bento Grid (Zero Horizontal Scroll) */}
-        <div className="services-viewport" data-services-viewport="">
-          <div className="services-track services-grid" data-services-track="">
+        <div className="services-viewport">
+          <div className="services-grid">
             {capabilityCards.map((card, idx) => {
               const titleText = card.titleLines.join(' ');
               const cardContent = (
@@ -100,8 +91,7 @@ export function ServicesSection() {
                   <a
                     key={titleText}
                     href={card.href}
-                    className={`service-item service-item-link service-card--slot-${idx + 1}`}
-                    data-service-card={card.number}
+                    className="service-item service-item-link"
                   >
                     {cardContent}
                   </a>
@@ -111,8 +101,7 @@ export function ServicesSection() {
               return (
                 <article
                   key={titleText}
-                  className={`service-item service-card--slot-${idx + 1}`}
-                  data-service-card={card.number}
+                  className="service-item"
                 >
                   {cardContent}
                 </article>
