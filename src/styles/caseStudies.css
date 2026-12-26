@@ -577,6 +577,57 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cs-stage {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .cs-topbar {
+    padding-right: var(--gutter);
+  }
+
+  .cs-viewport {
+    flex: initial;
+    overflow: visible;
+    padding-right: var(--gutter);
+  }
+
+  .cs-scroller-canvas,
+  .cs-columns-track {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .cs-columns-track {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .cs-col {
+    flex: 1 1 33.333%;
+    min-width: min(100%, 300px);
+    min-height: 440px;
+    height: auto;
+    padding-bottom: 24px;
+  }
+
+  .cs-col:not(:first-child) {
+    border-left: 0;
+  }
+
+  .cs-mountains-layer {
+    display: none;
+  }
+
+  .alpine-cloud-divider--case-studies {
+    position: relative;
+    margin-top: 18px;
+  }
+
   .cs-slant-arrow,
   .cs-back-link,
   .cs-detail-pagelink,

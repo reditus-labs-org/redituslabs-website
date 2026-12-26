@@ -405,6 +405,20 @@
   gap: 20px;
   margin-top: 40px;
   max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.legal-page .section-marker,
+.legal-page .subpage-hero,
+.legal-page .subpage-cta-band {
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.legal-page .subpage-hero {
+  padding-bottom: 42px;
 }
 
 .legal-card {

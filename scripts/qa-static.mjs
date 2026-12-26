@@ -90,6 +90,8 @@ for (const m of page.matchAll(/href="#([^"]+)"/g)) {
   }
 }
 assert.equal((page.match(/<footer\b/g) || []).length, 1);
+assert(page.includes('ReditusLabs'), 'Footer wordmark uses ReditusLabs capitalization');
+assert(!page.includes('Redituslabs'), 'Footer has no lowercase l in ReditusLabs');
 for (const field of ['name', 'email', 'message']) {
   assert(page.includes(`name="${field}"`));
 }
@@ -101,8 +103,8 @@ assert(aboutPageHtml.includes('about-editorial'), 'About Us dark editorial secti
 assert(aboutPageHtml.includes('Purpose drives'), 'Purpose drives progress section renders on About Us page');
 assert(aboutPageHtml.includes('about-team-grid'), 'About Us team grid section renders');
 assert(aboutProofHtml.includes('Proof behind'), 'About proof renders');
-assert(blogListHtml.includes('reditus labs files'), 'Blog filing cabinet renders');
-assert(blogDetailHtml.includes('Key Engineering Takeaways'), 'Blog article reader renders');
+assert(blogListHtml.includes('Latest thinking') && blogListHtml.includes('journal-filters'), 'Editorial blog listing and filters render');
+assert(blogDetailHtml.includes('Key takeaways') && blogDetailHtml.includes('journal-prose'), 'Editorial blog article renders');
 assert(caseStudiesHtml.includes('Case Studies') && caseStudiesHtml.includes('data-case-number="10"'), 'Case Studies renders 1..10 horizontal showcase');
 assert(caseStudiesHtml.includes('/assets/case-studies/cs-mountain-summit.webp') && !caseStudiesHtml.includes('/assets/hero/'), 'Case Studies uses separate man-free mountain assets');
 assert(caseStudyDetailHtml.includes('Unified Editorial Design System') || caseStudyDetailHtml.includes('Offline-First Inspection Companion'), 'Case Study detail page renders full article');

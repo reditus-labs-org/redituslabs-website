@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from '../data/landingData';
 export function PrivacyPage() {
   return (
     <SubpageLayout activeRoute="/privacy" backHref="/" backLabel="Back to Home">
-      <section className="subpage-content" aria-labelledby="privacy-heading">
+      <section className="subpage-content legal-page" aria-labelledby="privacy-heading">
         <SectionMarker number="06 / LEGAL" label="Reditus Labs · Last updated 15 December 2026" />
         <div className="subpage-hero subpage-hero-compact">
           <div>

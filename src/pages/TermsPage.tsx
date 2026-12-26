@@ -6,7 +6,7 @@ import { CONTACT_EMAIL } from '../data/landingData';
 export function TermsPage() {
   return (
     <SubpageLayout activeRoute="/terms" backHref="/" backLabel="Back to Home">
-      <section className="subpage-content" aria-labelledby="terms-heading">
+      <section className="subpage-content legal-page" aria-labelledby="terms-heading">
         <SectionMarker number="07 / LEGAL" label="Reditus Labs · Last updated 15 December 2026" />
         <div className="subpage-hero subpage-hero-compact">
           <div>

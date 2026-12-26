@@ -127,6 +127,26 @@ for (const routePath of ['/about', '/blog', '/case-studies', '/projects/saas', '
   assert(textLen > 50, `Subpage ${routePath} renders content`);
 }
 
+await page.goto('http://reditus.test/blog', { waitUntil: 'networkidle' });
+assert.equal(await page.locator('.journal-card').count(), 11, 'Blog lists articles without repeating its feature');
+await page.getByRole('button', { name: 'Engineering' }).click();
+assert.equal(await page.locator('.journal-card').count(), 4, 'Blog topic filter returns matching articles');
+await page.locator('.journal-card h3 a').first().click();
+await page.locator('.journal-prose').waitFor({ state: 'visible' });
+assert(await page.locator('.journal-article-heading h1').isVisible(), 'Blog article opens on its own route');
+await page.locator('.journal-back-link').click();
+
+await page.emulateMedia({ reducedMotion: 'reduce' });
+await page.goto('http://reditus.test/case-studies', { waitUntil: 'networkidle' });
+assert.equal(await page.locator('.cs-col').count(), 10, 'All case studies render with reduced motion');
+assert.equal(
+  await page.locator('.cs-viewport').evaluate((element) => getComputedStyle(element).overflowY),
+  'visible',
+  'Reduced-motion case studies are not clipped by the horizontal viewport',
+);
+await page.locator('.cs-slant-arrow').first().click();
+await page.locator('.cs-detail-title').waitFor({ state: 'visible' });
+
 assert.equal(errors.length, 0, errors.join(';'));
 
 const result = {
