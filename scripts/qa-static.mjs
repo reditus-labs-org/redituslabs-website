@@ -96,6 +96,8 @@ assert.equal((page.match(/<footer\b/g) || []).length, 1);
 assert(page.includes('class="footer-wordmark" aria-hidden="true">ReditusLabs</p>'), 'Footer wordmark uses ReditusLabs capitalization');
 assert(page.includes('aria-label="ReditusLabs home"'), 'Footer home label uses ReditusLabs capitalization');
 assert(!page.includes('>Redituslabs</p>'), 'Footer copyright and wordmark use a capital L');
+assert(page.includes('https://www.linkedin.com/company/reditus-labs/'), 'LinkedIn links to the company page');
+assert(!page.includes('https://www.linkedin.com/company/redituslabs/'), 'Broken LinkedIn URL is absent');
 for (const field of ['name', 'email', 'message']) {
   assert(page.includes(`name="${field}"`));
 }

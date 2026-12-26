@@ -22,7 +22,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/redituslabs/' },
-  { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/redituslabs/' },
+  { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/reditus-labs/' },
   { platform: 'x', label: 'X', href: 'https://x.com/redituslabs' },
 ];
 
